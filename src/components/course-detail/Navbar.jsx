@@ -1,0 +1,55 @@
+// components/Navbar.jsx
+import React, { useState } from "react";
+import { FaHome, FaBook, FaRobot, FaMoon, FaBars, FaTimes } from "react-icons/fa";
+import "../../assets/css/course-detail.module.css"
+
+export default function Navbar() {
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
+
+  const toggleDrawer = () => setDrawerOpen(!drawerOpen);
+  const toggleTheme = () => setDarkMode(!darkMode);
+
+  return (
+    <>
+      <nav className={`navbar ${darkMode ? "dark" : ""}`}>
+        <a href="/" className="logo">
+          <span className="logo-box">E</span> EVOLVE
+        </a>
+
+        <div className="nav-links">
+          <a href="/"><FaHome /> الرئيسية</a>
+          <a href="/courses"><FaBook /> الكورسات</a>
+          <a href="/sparky"><FaRobot /> المساعد الذكي</a>
+          <a href="/teachers">المعلمون</a>
+          <button className="theme-toggle" onClick={toggleTheme}>
+            <FaMoon />
+          </button>
+          <a href="/sign" className="get-started">ابدأ الآن</a>
+        </div>
+
+        <button className="menu-toggle" onClick={toggleDrawer}>
+          <FaBars />
+        </button>
+      </nav>
+
+      {drawerOpen && (
+        <div className="mobile-nav-drawer">
+          <div className="drawer-header">
+            <a href="/" className="logo">
+              <span className="logo-box">E</span> EVOLVE
+            </a>
+            <button className="drawer-close" onClick={toggleDrawer}>
+              <FaTimes />
+            </button>
+          </div>
+          <a href="/" className="drawer-link">الرئيسية</a>
+          <a href="/courses" className="drawer-link">الكورسات</a>
+          <a href="/sparky" className="drawer-link">المساعد الذكي</a>
+          <a href="/teachers" className="drawer-link">المعلمون</a>
+          <a href="/sign" className="drawer-link drawer-cta">ابدأ الآن</a>
+        </div>
+      )}
+    </>
+  );
+}
