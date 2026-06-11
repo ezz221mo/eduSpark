@@ -1,12 +1,12 @@
-import { useState } from "react";
-import Sidebar from "../components/reportAdmin/Sidebar";
-import Topbar from "../components/reportAdmin/Topbar";
-import StatsCards from "../components/reportAdmin/StatsCards";
-import RevenueChart from "../components/reportAdmin/RevenueChart";
-import UsersChart from "../components/reportAdmin/UsersChart";
-import CoursesTable from "../components/reportAdmin/CoursesTable";
-import UsersGrowthChart from "../components/reportAdmin/UsersGrowthChart";
+﻿import { useState } from "react";
 import styles from "../assets/css/ReportsPage.module.css";
+import CoursesTable from "../components/reportAdmin/CoursesTable";
+import RevenueChart from "../components/reportAdmin/RevenueChart";
+import Sidebar from "../components/reportAdmin/Sidebar";
+import StatsCards from "../components/reportAdmin/StatsCards";
+import Topbar from "../components/reportAdmin/Topbar";
+import UsersChart from "../components/reportAdmin/UsersChart";
+import UsersGrowthChart from "../components/reportAdmin/UsersGrowthChart";
 
 export default function ReportsPage() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -47,7 +47,7 @@ export default function ReportsPage() {
           >
             <div>
               <h1 style={{ fontSize: "22px", fontWeight: "900" }}>
-                تقرير شهر مارس 2025
+                تقرير شهر مارس 2026
               </h1>
 
               <p
@@ -90,11 +90,9 @@ export default function ReportsPage() {
             textAlign: "center",
             fontSize: "13px",
             color: "var(--muted)",
-            width: "calc(80vw - var(--sidebar-w))",
-
           }}
         >
-          © 2025 EVOLVE. جميع الحقوق محفوظة.
+          © 2026 ZED. جميع الحقوق محفوظة.
         </footer>
       </div>
     </>

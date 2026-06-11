@@ -6,7 +6,7 @@ export default function CartNavbar() {
   return (
     <nav>
       <div className={styles["logo"]}>
-        <span className={styles["logo-box"]}>E</span> EVOLVE
+        <span className={styles["logo-box"]}>Z</span> ZED
       </div>
 
       <button className={styles["back-link"]} onClick={() => navigate("/courses")}>

@@ -1,11 +1,11 @@
 import axios from "axios";
 
-// const BASE_URL = "hhttps://evolve.techcrafter.dev/api/v1";
+// const BASE_URL = "hhttps://zed.techcrafter.dev/api/v1";
 
 export const createCourse = async (courseData, token) => {
   try {
     const response = await axios.post(
-      `https://evolve.techcrafter.dev/api/v1/courses`,
+      `https://zed.techcrafter.dev/api/v1/courses`,
       courseData,
       {
         headers: {
@@ -24,7 +24,7 @@ export const createCourse = async (courseData, token) => {
 
 export const getCourses = async (params, token) => {
   try {
-    const response = await axios.get(`https://evolve.techcrafter.dev/api/v1/courses`, {
+    const response = await axios.get(`https://zed.techcrafter.dev/api/v1/courses`, {
       params: {
         page: params?.page || 1,
         page_size: params?.page_size || 20,

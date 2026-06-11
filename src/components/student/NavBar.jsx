@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import styles from "../../assets/css/student-style.module.css"
 
 export default function NavBar() {
@@ -9,8 +10,8 @@ export default function NavBar() {
       </div>
 
       <ul className={styles["nav-links"]}>
-        <li><a href="index.html">🏠 Home</a></li>
-        <li><a href="courses.html">📚 Courses</a></li>
+        <li><Link to="/">🏠 Home</Link></li>
+        <li><Link to="/Courses">📚 Courses</Link></li>
         <li><a href="#articles">📰 Articles</a></li>
       </ul>
     </nav>

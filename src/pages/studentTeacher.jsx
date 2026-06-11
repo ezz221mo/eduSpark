@@ -71,7 +71,7 @@ export default function StudentTeacher() {
     <>
       {/* Sidebar Overlay */}
       <div
-        className={`sidebar-overlay ${sidebarOpen ? "active" : ""}`}
+        className={`${styles["sidebar-overlay"]} ${sidebarOpen ? styles["open"] : ""}`}
         onClick={closeSidebar}
       />
 

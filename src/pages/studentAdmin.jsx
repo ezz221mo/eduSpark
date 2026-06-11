@@ -1,11 +1,11 @@
-import { useState } from "react";
-import Sidebar from "../components/studentAdmin/Sidebar";
-import Topbar from "../components/studentAdmin/Topbar";
-import StatsMini from "../components/studentAdmin/StatsMini";
+﻿import { useState } from "react";
+import styles from "../assets/css/StudentsPage.module.css";
 import FiltersBar from "../components/studentAdmin/FiltersBar";
+import Sidebar from "../components/studentAdmin/Sidebar";
+import StatsMini from "../components/studentAdmin/StatsMini";
 import StudentsTable from "../components/studentAdmin/StudentsTable";
+import Topbar from "../components/studentAdmin/Topbar";
 import { students as initialStudents } from "../data/students";
-import styles from "../assets/css/StudentsPage.module.css"
 
 export default function StudentsPage() {
   const [data] = useState(initialStudents);
@@ -50,7 +50,7 @@ export default function StudentsPage() {
         </div>
 
         <footer className={styles["footer"]}>
-          © 2025 EVOLVE. جميع الحقوق محفوظة.
+          © 2026 ZED. جميع الحقوق محفوظة.
         </footer>
       </div>
     </>

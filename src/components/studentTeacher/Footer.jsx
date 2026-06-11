@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import styles from "../../assets/css/studentTeacher.module.css"
+import styles from "../../assets/css/studentTeacher.module.css";
 
 export default function Footer() {
   const navigate = useNavigate();
@@ -14,11 +14,11 @@ export default function Footer() {
         <div>
           <div
             className={styles["f-logo"]}
-            onClick={() => navigate("/dashboard")}
+            onClick={() => navigate("/TeacherDashboard")}
           >
-            <div className={styles["f-logo-box"]}>E</div>
+            <div className={styles["f-logo-box"]}>Z</div>
             <span className={styles["f-logo-name"]}>
-              EVO<span>LVE</span>
+              Z<span>ED</span>
             </span>
           </div>
 
@@ -38,10 +38,10 @@ export default function Footer() {
         <div className={styles["footer-col"]}>
           <h4>المنصة</h4>
           <ul>
-            <li onClick={() => navigate("/courses")}>الدورات</li>
+            <li onClick={() => navigate("/Courses")}>الدورات</li>
             <li onClick={() => navigate("/students")}>الطلاب</li>
-            <li onClick={() => navigate("/sparky")}>المساعد الذكي</li>
-            <li onClick={() => navigate("/schedule")}>الجدول الدراسي</li>
+            <li onClick={() => navigate("/Sparky")}>المساعد الذكي</li>
+            <li onClick={() => navigate("/Schedule")}>الجدول الدراسي</li>
           </ul>
         </div>
 
@@ -52,7 +52,7 @@ export default function Footer() {
             <li>من نحن</li>
             <li>المدونة</li>
             <li>قصص النجاح</li>
-            <li onClick={() => navigate("/messages")}>تواصل معنا</li>
+            <li onClick={() => navigate("/Messages")}>تواصل معنا</li>
           </ul>
         </div>
 
@@ -61,7 +61,7 @@ export default function Footer() {
           <h4>الدعم</h4>
 
           <div className={styles["ci-item"]}>
-            <i className="fas fa-envelope"></i> hello@evolve.com
+            <i className="fas fa-envelope"></i> hello@zed.com
           </div>
 
           <div className={styles["ci-item"]}>
@@ -79,7 +79,7 @@ export default function Footer() {
       {/* BOTTOM */}
       <div className={styles["footer-bottom"]}>
 
-        <p>© 2025 EVOLVE. جميع الحقوق محفوظة.</p>
+        <p>© 2026 ZED. جميع الحقوق محفوظة.</p>
 
         <div className={styles["footer-links"]}>
           <span>سياسة الخصوصية</span>

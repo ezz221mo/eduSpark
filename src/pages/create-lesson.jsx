@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import Sidebar from "../components/course-builder/Sidebar";
 import Topbar from "../components/layout/Topbar";
 
@@ -79,9 +80,9 @@ const openModal = (icon, title, content, applyFn) => {
           {/* Breadcrumb + Header */}
           <div>
             <div className={styles["breadcrumb"]} style={{ marginBottom: "8px" }}>
-              <a href="teacher_dashboard.html">لوحة التحكم</a>
+              <Link to="/TeacherDashboard">لوحة التحكم</Link>
               <span>›</span>
-              <a href="courses.html">الكورسات</a>
+              <Link to="/TeacherCourses">الكورسات</Link>
               <span>›</span>
               <span style={{ color: "var(--text)", fontWeight: 600 }}>
                 إنشاء كورس

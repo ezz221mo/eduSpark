@@ -4,7 +4,7 @@ export const useCart = () => {
   const [cart, setCart] = useState([]);
 
   useEffect(() => {
-    const stored = JSON.parse(localStorage.getItem("evolve_cart")) || [];
+    const stored = JSON.parse(localStorage.getItem("zed_cart")) || [];
     setCart(stored);
   }, []);
 
@@ -12,7 +12,7 @@ export const useCart = () => {
     const updated = [...cart];
     updated.splice(index, 1);
 
-    localStorage.setItem("evolve_cart", JSON.stringify(updated));
+    localStorage.setItem("zed_cart", JSON.stringify(updated));
     setCart(updated);
   };
 

@@ -14,7 +14,7 @@ export default function SearchFilter({ onSearch }) {
       <div className={styles["search-box"]}>
         <input
           type="text"
-          placeholder="Search by name or subject..."
+          placeholder="ابحث بالاسم أو المادة..."
           value={query}
           onChange={(e) => handleChange(e.target.value)}
         />
@@ -24,7 +24,7 @@ export default function SearchFilter({ onSearch }) {
 
       <button className={styles["filter-btn"]}>
         <span>⚙️</span>
-        Filter
+        تصفية
       </button>
     </div>
   );

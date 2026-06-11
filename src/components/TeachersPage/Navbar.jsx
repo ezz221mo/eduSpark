@@ -3,11 +3,11 @@ import { useNavigate } from "react-router-dom";
 import styles from "../../assets/css/style.module.css"
 
 const links = [
-  { label: "Home", path: "/", icon: "fas fa-home" },
-  { label: "Voice", path: "/voice", icon: "fas fa-microphone" },
-  { label: "Courses", path: "/courses", icon: "fas fa-book" },
-  { label: "AI Assistant", path: "/sparky", icon: "fas fa-robot" },
-  { label: "Teachers", path: "/teachers" },
+  { label: "الرئيسية", path: "/", icon: "fas fa-home" },
+  { label: "الصوت", path: "/VoicePage", icon: "fas fa-microphone" },
+  { label: "الدورات", path: "/Courses", icon: "fas fa-book" },
+  { label: "المساعد الذكي", path: "/Sparky", icon: "fas fa-robot" },
+  { label: "المعلمون", path: "/teachers" },
 ];
 
 export default function Navbar() {
@@ -18,7 +18,7 @@ export default function Navbar() {
     <nav className={styles["navbar"]}>
       {/* Logo */}
       <a className={styles["logo"]} onClick={() => navigate("/")}>
-        <span className={styles["logo-box"]}>E</span> EVOLVE
+        <span className={styles["logo-box"]}>Z</span> ZED
       </a>
 
       {/* Mobile Toggle */}
@@ -40,13 +40,13 @@ export default function Navbar() {
         {/* Special Button */}
         <button
           className={styles["voice-btn"]}
-          onClick={() => navigate("/voice")}
+          onClick={() => navigate("/VoicePage")}
         >
-          <i className="fas fa-microphone"></i> Voice Assistant
+          <i className="fas fa-microphone"></i> المساعد الصوتي
         </button>
 
-        <a className="get-started" onClick={() => navigate("/sing")}>
-          Get Started
+        <a className="get-started" onClick={() => navigate("/Register")}>
+          ابدأ الآن
         </a>
       </div>
     </nav>

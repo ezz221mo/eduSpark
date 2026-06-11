@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 
-import Sidebar from "../components/UsersAdmin/Sidebar";
-import Topbar from "../components/UsersAdmin/Topbar";
-import StatsMini from "../components/UsersAdmin/StatsMini";
-import FiltersBar from "../components/UsersAdmin/FiltersBar";
-import UsersTable from "../components/UsersAdmin/UsersTable";
 import AddUserModal from "../components/UsersAdmin/AddUserModal";
+import FiltersBar from "../components/UsersAdmin/FiltersBar";
+import Sidebar from "../components/UsersAdmin/Sidebar";
+import StatsMini from "../components/UsersAdmin/StatsMini";
+import Topbar from "../components/UsersAdmin/Topbar";
+import UsersTable from "../components/UsersAdmin/UsersTable";
 
 import styles from "../assets/css/users.module.css";
 import { getUsers } from "../services/userService";
@@ -20,9 +20,7 @@ export default function UsersAdmin() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [theme, setTheme] = useState("light");
 
-
-
-  // ✅ FUNCTION واحدة فقط
+  // ✅ دالة واحدة فقط
   const fetchUsers = async () => {
     try {
       setLoading(true);
@@ -32,10 +30,7 @@ export default function UsersAdmin() {
         page_size: 20,
         role: role || undefined,
         email_contains: search || undefined,
-        is_active:
-          status === ""
-            ? undefined
-            : status === "active",
+        is_active: status === "" ? undefined : status === "active",
         sort_by: "created_at",
         sort_order: "desc",
       });
@@ -47,20 +42,20 @@ export default function UsersAdmin() {
       setLoading(false);
     }
   };
-const toggleSidebar = () => {
-  setSidebarOpen((prev) => !prev);
-};
-const toggleTheme = () => {
-  const newTheme = theme === "light" ? "dark" : "light";
-  setTheme(newTheme);
 
-  document.documentElement.setAttribute("data-theme", newTheme);
-};
+  const toggleSidebar = () => setSidebarOpen((prev) => !prev);
+
+  const toggleTheme = () => {
+    const newTheme = theme === "light" ? "dark" : "light";
+    setTheme(newTheme);
+    document.documentElement.setAttribute("data-theme", newTheme);
+  };
+
   // ✅ استدعاء البيانات
   useEffect(() => {
-     console.log("MODAL STATE:", open);
+    console.log("MODAL STATE:", open);
     fetchUsers();
-  }, [role, search, status , open]);
+  }, [role, search, status, open]);
 
   return (
     <>
@@ -69,11 +64,11 @@ const toggleTheme = () => {
       <Sidebar />
 
       <div className={styles["main"]}>
-       <Topbar
-        toggleSidebar={toggleSidebar}
-        toggleTheme={toggleTheme}
-        onOpenModal={() => setOpen(true)}
-      />
+        <Topbar
+          toggleSidebar={toggleSidebar}
+          toggleTheme={toggleTheme}
+          onOpenModal={() => setOpen(true)}
+        />
 
         <div className={styles["content"]}>
           <StatsMini />
@@ -85,7 +80,7 @@ const toggleTheme = () => {
           />
 
           {loading ? (
-            <p style={{ padding: 20 }}>Loading users...</p>
+            <p style={{ padding: 20 }}>جارٍ تحميل المستخدمين...</p>
           ) : (
             <UsersTable users={users} setUsers={setUsers} />
           )}
@@ -101,18 +96,18 @@ const toggleTheme = () => {
             color: "var(--muted)",
           }}
         >
-          © 2025 EVOLVE. جميع الحقوق محفوظة.
+          © 2026 ZED. جميع الحقوق محفوظة.
         </footer>
       </div>
 
       <AddUserModal
-  isOpen={open}
-  onClose={() => setOpen(false)}
-  onAddUser={() => {
-    // مؤقتًا
-    console.log("add user");
-  }}
-/>
+        isOpen={open}
+        onClose={() => setOpen(false)}
+        onAddUser={() => {
+          // مؤقتاً
+          console.log("add user");
+        }}
+      />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import styles from "../../assets/css/admin.module.css";
 
 const ActivityFeed = () => {
@@ -48,9 +49,9 @@ const ActivityFeed = () => {
     <div className={styles["card"]}>
       <div className={styles["card-header"]}>
         <span className={styles["card-title"]}>سجل النشاط</span>
-        <a href="logs.html" className={styles["card-link"]}>
+        <Link to="/SystemLogs" className={styles["card-link"]}>
           السجل الكامل
-        </a>
+        </Link>
       </div>
       <div className={styles["activity-feed"]}>
         {activities.map((act, idx) => (

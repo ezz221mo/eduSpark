@@ -1,3 +1,4 @@
+import { Link, useNavigate } from "react-router-dom";
 import Sidebar from "../components/course-builder/Sidebar";
 import Topbar from "../components/course-builder/Topbar";
 import StatsBar from "../components/course-builder/StatsBar";
@@ -9,6 +10,7 @@ import styles from "../assets/css/course-builder.module.css"
 import useCurriculum from "../hooks/useCurriculum";
 
 export default function CourseBuilder() {
+  const navigate = useNavigate();
   const curriculum = useCurriculum();
 
   return (
@@ -23,9 +25,9 @@ export default function CourseBuilder() {
         <div className={styles["content"]}>
           {/* Breadcrumb */}
           <div className={styles["breadcrumb"]}>
-            <a href="teacher_dashboard.html">لوحة التحكم</a>
+            <Link to="/TeacherDashboard">لوحة التحكم</Link>
             <i className="fas fa-chevron-left" style={{ fontSize: "9px" }}></i>
-            <a href="create-lesson.html">إنشاء كورس</a>
+            <Link to="/CreateLesson">إنشاء كورس</Link>
             <i className="fas fa-chevron-left" style={{ fontSize: "9px" }}></i>
             <span style={{ color: "var(--text)", fontWeight: 600 }}>منهج الكورس</span>
           </div>
@@ -39,7 +41,7 @@ export default function CourseBuilder() {
             <div className={styles["header-actions"]}>
               <button
                 className="btn btn-ghost"
-                onClick={() => (window.location.href = "create-lesson.html")}
+                onClick={() => navigate("/CreateLesson")}
               >
                 ← رجوع
               </button>

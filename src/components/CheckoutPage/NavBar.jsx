@@ -1,4 +1,4 @@
-import styles from "../../assets/css/Checkout.module.css"
+import styles from "../../assets/css/Checkout.module.css";
 
 export default function NavBar({ onToggleTheme, theme }) {
   return (
@@ -6,13 +6,13 @@ export default function NavBar({ onToggleTheme, theme }) {
     <nav className={styles["navbar"]}>
 
       {/* Back */}
-      <a href="/course-detail" className={styles["nav-back"]}>
+      <a href="/CourseDetail" className={styles["nav-back"]}>
         <i className="fas fa-arrow-right"></i> العودة للكورس
       </a>
 
       {/* Logo */}
       <a href="/" className={styles["nav-logo"]}>
-        <span className={styles["nav-logo-box"]}>E</span> EVOLVE
+        <span className={styles["nav-logo-box"]}>E</span> ZED
       </a>
 
       {/* Right Side */}

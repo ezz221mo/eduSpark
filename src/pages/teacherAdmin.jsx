@@ -1,11 +1,11 @@
-import { useMemo, useState } from "react";
+﻿import { useMemo, useState } from "react";
+import styles from "../assets/css/teacherAdmin.module.css";
 import Sidebar from "../components/layout/Sidebar";
-import Topbar from "../components/teacherAdmin/Topbar";
-import StatsMini from "../components/teacherAdmin/StatsMini";
 import FiltersBar from "../components/teacherAdmin/FiltersBar";
+import StatsMini from "../components/teacherAdmin/StatsMini";
 import TeachersGrid from "../components/teacherAdmin/TeachersGrid";
-import { teachers as initialTeachers } from "../data/teachers";
-import styles from "../assets/css/teacherAdmin.module.css"
+import Topbar from "../components/teacherAdmin/Topbar";
+import { teachersData as initialTeachers } from "../data/teachers";
 
 
 export default function TeachersPage() {
@@ -26,20 +26,20 @@ export default function TeachersPage() {
   }, [teachers, search, subject, status]);
 
   const stats = [
-    { icon: "👨‍🏫", value: 519, label: "إجمالي المعلمين", bg: "#e0e7ff" },
-    { icon: "✅", value: 487, label: "نشط", bg: "#d1fae5" },
-    { icon: "⏳", value: 24, label: "في الانتظار", bg: "#fef3c7" },
-    { icon: "📚", value: 1340, label: "كورس منشور", bg: "#eff6ff" }
+    { icon: "👨‍🏫", value: teachers.length, label: "إجمالي المعلمين", bg: "#e0e7ff" },
+    { icon: "✅", value: teachers.filter((t) => t.status === "active").length, label: "نشط", bg: "#d1fae5" },
+    { icon: "⏳", value: teachers.filter((t) => t.status === "pending").length, label: "في الانتظار", bg: "#fef3c7" },
+    { icon: "📑", value: teachers.reduce((sum, t) => sum + (t.courses ?? 0), 0), label: "كورس منشور", bg: "#eff6ff" },
   ];
 
   return (<>
-    <div class={styles["sidebar-overlay"]} id="overlay" onclick="closeSidebar()"></div>
+    <div className={styles["sidebar-overlay"]} id="overlay"></div>
 
       <Sidebar />
 
       <div className={styles["main"]}>
         <Topbar />
-<div class={styles["content"]}>
+<div className={styles["content"]}>
         <StatsMini stats={stats} />
 
         <FiltersBar
@@ -63,7 +63,7 @@ export default function TeachersPage() {
             color: "var(--muted)",
           }}
         >
-          © 2025 EVOLVE. جميع الحقوق محفوظة.
+          © 2026 ZED. جميع الحقوق محفوظة.
         </footer>
        </div>
     </>

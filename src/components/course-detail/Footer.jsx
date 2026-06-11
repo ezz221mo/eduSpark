@@ -8,7 +8,7 @@ const Footer = () => {
       <div className={styles["footer-container"]}>
         <div className={styles["footer-column"]}>
           <div className={styles["footer-logo"]}>
-            <span className={styles["footer-logo-icon"]}>E</span> EVOLVE
+            <span className={styles["footer-logo-icon"]}>Z</span> ZED
           </div>
           <p className={styles["footer-description"]}>
             نجعل التعلم ممتعاً وملهماً للجيل القادم من المبدعين والعلماء والقادة.
@@ -20,7 +20,7 @@ const Footer = () => {
           <ul>
             <li><a href="/courses">الكورسات</a></li>
             <li><a href="/teachers">المعلمون</a></li>
-            <li><a href="/sparky">المساعد الذكي</a></li>
+            <li><a href="/Sparky">المساعد الذكي</a></li>
           </ul>
         </div>
 
@@ -36,14 +36,14 @@ const Footer = () => {
         <div className={styles["footer-column"]}>
           <h4>الدعم الفني</h4>
           <ul>
-            <li><a href="mailto:hello@evolve.com">hello@evolve.com</a></li>
+            <li><a href="mailto:hello@zed.com">hello@zed.com</a></li>
             <li><a href="tel:+15550001234">+1 (555) 000-1234</a></li>
           </ul>
         </div>
       </div>
 
       <div className="footer-bottom" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "10px" }}>
-        <p>© 2026 EVOLVE Platform. جميع الحقوق محفوظة.</p>
+        <p>© 2026 ZED Platform. جميع الحقوق محفوظة.</p>
         <div style={{ display: "flex", gap: "20px" }}>
           <a href="#" style={{ color: "var(--text-muted)", textDecoration: "none" }}>سياسة الخصوصية</a>
           <a href="#" style={{ color: "var(--text-muted)", textDecoration: "none" }}>شروط الاستخدام</a>

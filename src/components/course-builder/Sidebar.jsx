@@ -1,68 +1,73 @@
-import styles from "../../assets/css/course-builder.module.css"
+import { Link, useLocation } from "react-router-dom";
+import styles from "../../assets/css/course-builder.module.css";
 
 export default function Sidebar() {
+  const location = useLocation();
+  const isActive = (path) => location.pathname === path;
+
   return (
     <>
-      {/* ══ SIDEBAR ══ */}
       <aside className={styles["sidebar"]} id="sidebar">
-        <a href="index.html" className={styles["sidebar-logo"]}>
-          <div className={styles["logo-box"]}>E</div>
-          <span className={styles["logo-name"]}>
-            EVO<span>LVE</span>
-          </span>
-        </a>
+        <Link to="/index" className={styles["sidebar-logo"]}>
+          <div className={styles["logo-box"]}>Z</div>
+          <span className={styles["logo-name"]}>Z<span>ED</span></span>
+        </Link>
 
         <div className={styles["sidebar-section"]}>
           <div className={styles["sidebar-label"]}>الرئيسية</div>
-          <a href="teacher_dashboard.html" className={styles["nav-item"]}>
+          <Link to="/TeacherDashboard" className={`${styles["nav-item"]} ${isActive("/TeacherDashboard") ? styles["active"] : ""}`}>
             <span className={styles["nav-icon"]}>🏠</span> لوحة التحكم
-          </a>
-          <a href="courses.html" className={styles["nav-item"]}>
+          </Link>
+          <Link to="/TeacherCourses" className={`${styles["nav-item"]} ${isActive("/TeacherCourses") ? styles["active"] : ""}`}>
             <span className={styles["nav-icon"]}>📚</span> الكورسات
-          </a>
-          <a href="students.html" className={styles["nav-item"]}>
+          </Link>
+          <Link to="/studentTeacher" className={`${styles["nav-item"]} ${isActive("/studentTeacher") ? styles["active"] : ""}`}>
             <span className={styles["nav-icon"]}>👥</span> الطلاب
-          </a>
-          <a href="schedule.html" className={styles["nav-item"]}>
+          </Link>
+          <Link to="#" className={styles["nav-item"]}>
             <span className={styles["nav-icon"]}>📅</span> الجدول
-          </a>
-          <a href="sparky.html" className={styles["nav-item"]}>
+          </Link>
+          <Link to="/Sparky" className={`${styles["nav-item"]} ${isActive("/Sparky") ? styles["active"] : ""}`}>
             <span className={styles["nav-icon"]}>🤖</span> المساعد الذكي
-          </a>
+          </Link>
+          <Link to="/Schedule" className={`${styles["nav-item"]} ${isActive("/Schedule") ? styles["active"] : ""}`}>
+            <span className={styles["nav-icon"]}>📅</span> الجدول
+          </Link>
         </div>
 
         <div className={styles["sidebar-section"]}>
           <div className={styles["sidebar-label"]}>الأدوات</div>
-          <a href="messages.html" className={styles["nav-item"]}>
+          <Link to="/Messages" className={`${styles["nav-item"]} ${isActive("/Messages") ? styles["active"] : ""}`}>
             <span className={styles["nav-icon"]}>💬</span> الرسائل
             <span className={styles["nav-badge"]}>5</span>
-          </a>
-          <a href="library.html" className={styles["nav-item"]}>
+          </Link>
+          <Link to="/Library" className={`${styles["nav-item"]} ${isActive("/Library") ? styles["active"] : ""}`}>
             <span className={styles["nav-icon"]}>📖</span> المكتبة
-          </a>
-          <a href="create-lesson.html" className={styles["nav-item"]}>
+          </Link>
+          <Link to="/CreateLesson" className={`${styles["nav-item"]} ${isActive("/CreateLesson") ? styles["active"] : ""}`}>
             <span className={styles["nav-icon"]}>✏️</span> إنشاء كورس
-          </a>
-          <a href="#" className="nav-item active">
+          </Link>
+          <Link to="/courseBuilder" className="nav-item active">
             <span className={styles["nav-icon"]}>📐</span> منهج الكورس
-          </a>
-          <a href="settings.html" className={styles["nav-item"]}>
+          </Link>
+          <Link to="/Settings" className={`${styles["nav-item"]} ${isActive("/Settings") ? styles["active"] : ""}`}>
             <span className={styles["nav-icon"]}>⚙️</span> الإعدادات
-          </a>
+          </Link>
+          <Link to="/AboutUs" className={`${styles["nav-item"]} ${isActive("/AboutUs") ? styles["active"] : ""}`}>
+            <span className={styles["nav-icon"]}>ℹ️</span> عن المنصة
+          </Link>
         </div>
 
         <div className={styles["sidebar-profile"]}>
-          <a href="profile_teacher.html" className={styles["profile-card"]}>
+          <Link to="/TeacherPage" className={styles["profile-card"]}>
             <div className={styles["p-avatar"]}>م أ</div>
             <div>
               <div style={{ fontSize: "12.5px", fontWeight: 700, color: "var(--text)" }}>
                 د. أحمد السيد
               </div>
-              <div style={{ fontSize: "10.5px", color: "var(--muted)" }}>
-                معلم
-              </div>
+              <div style={{ fontSize: "10.5px", color: "var(--muted)" }}>معلم</div>
             </div>
-          </a>
+          </Link>
         </div>
       </aside>
     </>

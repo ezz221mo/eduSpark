@@ -286,7 +286,6 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  width: calc(80vw - var(--sidebar-w));
 }
 .topbar {
   background: var(--surface);

@@ -1,98 +1,97 @@
+import { Link, useLocation } from "react-router-dom";
 import styles from "../../assets/css/CourseApprovalsPage.module.css";
-// إذا تستخدم React Router
-// import { Link } from "react-router-dom";
 
 export default function Sidebar() {
+  const location = useLocation();
+
   return (
     <aside className={styles["sidebar"]} id="sidebar">
-      
-      <a href="/" className={styles["sidebar-logo"]}>
-        <div className={styles["logo-box"]}>E</div>
+
+      <Link to="/index" className={styles["sidebar-logo"]}>
+        <div className={styles["logo-box"]}>Z</div>
         <div>
-          <span className={styles["logo-name"]}>
-            EVO<span>LVE</span>
-          </span>
+          <span className={styles["logo-name"]}>Z<span>ED</span></span>
           <span className={styles["admin-tag"]}>ADMIN</span>
         </div>
-      </a>
+      </Link>
 
-      {/* القسم الأول */}
       <div className={styles["sidebar-section"]}>
         <div className={styles["sidebar-label"]}>الرئيسية</div>
 
-        <a href="/admin_dashboard" className={styles["nav-item"]}>
+        <Link to="/AdminDashboard" className={`${styles["nav-item"]} ${location.pathname === "/AdminDashboard" ? styles["active"] : ""}`}>
           <span className={styles["nav-icon"]}>🏠</span>
           لوحة الإدارة
           <span className={`${styles["nav-badge"]} ${styles["red"]}`}>7</span>
-        </a>
+        </Link>
 
-        <a href="/users" className={styles["nav-item"]}>
+        <Link to="/UsersAdmin" className={`${styles["nav-item"]} ${location.pathname === "/UsersAdmin" ? styles["active"] : ""}`}>
           <span className={styles["nav-icon"]}>👥</span>
           المستخدمون
-        </a>
+        </Link>
 
-        <a href="/courses" className={styles["nav-item"]}>
+        <Link to="/CoursesAdmin" className={`${styles["nav-item"]} ${location.pathname === "/CoursesAdmin" ? styles["active"] : ""}`}>
           <span className={styles["nav-icon"]}>📚</span>
           الدورات
-        </a>
+        </Link>
 
-        <a href="/teachers" className={styles["nav-item"]}>
+        <Link to="/TeachersAdmin" className={`${styles["nav-item"]} ${location.pathname === "/TeachersAdmin" ? styles["active"] : ""}`}>
           <span className={styles["nav-icon"]}>👨‍🏫</span>
           المعلمون
-        </a>
+        </Link>
 
-        <a href="/students" className={styles["nav-item"]}>
+        <Link to="/StudentsPage" className={`${styles["nav-item"]} ${location.pathname === "/StudentsPage" ? styles["active"] : ""}`}>
           <span className={styles["nav-icon"]}>🎓</span>
           الطلاب
-        </a>
+        </Link>
       </div>
 
-      {/* الإدارة */}
       <div className={styles["sidebar-section"]}>
         <div className={styles["sidebar-label"]}>الإدارة</div>
 
-        <a href="/reports" className={styles["nav-item"]}>
+        <Link to="/Reports" className={`${styles["nav-item"]} ${location.pathname === "/Reports" ? styles["active"] : ""}`}>
           <span className={styles["nav-icon"]}>📊</span>
           التقارير
-        </a>
+        </Link>
 
-        <a href="/payments" className={styles["nav-item"]}>
+        <Link to="/Payments" className={styles["nav-item"]}>
           <span className={styles["nav-icon"]}>💳</span>
           المدفوعات
-          <span className="nav-badge orange">3</span>
-        </a>
+          <span className={styles["nav-badge"]}>3</span>
+        </Link>
 
-        <a href="/course-approvals" className="nav-item active">
+        <Link to="/CourseApprovalsPage" className={`${styles["nav-item"]} ${location.pathname === "/CourseApprovalsPage" ? "nav-item active" : ""}`}>
           <span className={styles["nav-icon"]}>✅</span>
           قبول الكورسات
-          <span className="nav-badge orange">5</span>
-        </a>
+          <span className={styles["nav-badge"]}>5</span>
+        </Link>
 
-        <a href="/schedule" className={styles["nav-item"]}>
+        <Link to="#" className={styles["nav-item"]}>
           <span className={styles["nav-icon"]}>📅</span>
           الجداول
-        </a>
+        </Link>
       </div>
 
-      {/* النظام */}
       <div className={styles["sidebar-section"]}>
         <div className={styles["sidebar-label"]}>النظام</div>
 
-        <a href="/settings" className={styles["nav-item"]}>
+        <Link to="/Settings" className={styles["nav-item"]}>
           <span className={styles["nav-icon"]}>⚙️</span>
           الإعدادات
-        </a>
+        </Link>
+        <Link to="/AboutUs" className={styles["nav-item"]}>
+          <span className={styles["nav-icon"]}>ℹ️</span>
+          عن المنصة
+        </Link>
       </div>
 
-      {/* البروفايل */}
       <div className={styles["sidebar-profile"]}>
-        <a href="#" className={styles["profile-card"]}>
+        <Link to="#" className={styles["profile-card"]}>
           <div className={styles["p-avatar"]}>أد</div>
           <div>
             <div className={styles["p-name"]}>أ. أحمد الإداري</div>
             <div className={styles["p-role"]}>مسؤول النظام</div>
           </div>
-        </a>
+        </Link>
       </div>
 
     </aside>
