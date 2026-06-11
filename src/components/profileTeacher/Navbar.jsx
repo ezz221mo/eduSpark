@@ -1,64 +1,43 @@
-import styles from "../../assets/css/TeacherPage.module.css"
+import { Link } from "react-router-dom";
+import styles from "../../assets/css/TeacherPage.module.css";
 
 export default function Navbar({ onMenu }) {
   return (
     <nav className={styles["navbar"]}>
-      {/* Logo */}
-      <a href="/" className={styles["logo-wrap"]}>
-        <span className={styles["logo-box"]}>E</span> EVOLVE
-      </a>
+      <Link to="/" className={styles["logo-wrap"]}>
+        <span className={styles["logo-box"]}>Z</span> ZED
+      </Link>
 
-      {/* Links */}
       <ul className={styles["nav-links"]}>
+        <li><Link to="/"><i className="fas fa-home" /> الرئيسية</Link></li>
+        <li><Link to="/Courses"><i className="fas fa-book" /> الدورات</Link></li>
         <li>
-          <a href="/"><i className="fas fa-home" /> الرئيسية</a>
-        </li>
-
-        <li>
-          <a href="/courses"><i className="fas fa-book" /> الدورات</a>
-        </li>
-
-        <li>
-          <a href="/sparky">
+          <Link to="/Sparky">
             <i className="fas fa-robot" /> المساعد الذكي{" "}
             <span className={styles["nav-badge"]}>جديد</span>
-          </a>
+          </Link>
         </li>
-
+        <li><Link to="/VoicePage"><i className="fas fa-microphone" /> المساعد الصوتي</Link></li>
         <li>
-          <a href="/voice">
-            <i className="fas fa-microphone" /> المساعد الصوتي
-          </a>
-        </li>
-
-        <li>
-          <a href="/teachers" className={styles["active"]}>
+          <Link to="/teachers" className={styles["active"]}>
             <i className="fas fa-chalkboard-teacher" /> المعلمون
-          </a>
+          </Link>
         </li>
-
-        <li>
-          <a href="/dashboard">
-            <i className="fas fa-chart-bar" /> لوحة التحكم
-          </a>
-        </li>
-
+        <li><Link to="/TeacherDashboard"><i className="fas fa-chart-bar" /> لوحة التحكم</Link></li>
         <li>
           <button
             className={styles["nav-ask-sparky"]}
-            onClick={() => (window.location.href = "/sparky")}
+            onClick={() => (window.location.href = "/Sparky")}
           >
             🤖 اسأل سباركي
           </button>
         </li>
       </ul>
 
-      {/* Right actions */}
       <button className={styles["nav-schedule"]} id="headerSchedule">
         📅 الجدول
       </button>
 
-      {/* Mobile menu button */}
       <button
         className={styles["menu-toggle"]}
         onClick={onMenu}

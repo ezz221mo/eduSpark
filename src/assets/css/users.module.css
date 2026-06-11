@@ -304,7 +304,6 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-      width: calc(80vw - var(--sidebar-w)); 
 
 }
 .topbar {

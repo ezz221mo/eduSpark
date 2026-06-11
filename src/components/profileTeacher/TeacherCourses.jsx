@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import styles from "../../assets/css/TeacherPage.module.css"
 
 const courses = [
@@ -32,9 +33,9 @@ export default function TeacherCourses() {
       {/* Header */}
       <div className={styles["card-header"]}>
         <h2>دوراتي</h2>
-        <a className={styles["view-all"]} href="courses.html">
+        <Link className={styles["view-all"]} to="/Courses">
           ← عرض الكل
-        </a>
+        </Link>
       </div>
 
       {/* Grid */}

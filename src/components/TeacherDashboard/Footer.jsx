@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
-import styles from "../../assets/css/TeacherDashboard.module.css"
+import styles from "../../assets/css/TeacherDashboard.module.css";
 
 const platformLinks = [
-  { label: "الدورات", path: "/courses" },
+  { label: "الدورات", path: "/Courses" },
   { label: "المعلمون", path: "/teachers" },
-  { label: "المساعد الذكي", path: "/sparky" },
-  { label: "مسار التعلم", path: "/learning-path" },
+  { label: "المساعد الذكي", path: "/Sparky" },
+  { label: "مسار التعلم", path: "/TeacherDashboard" },
 ];
 
 const companyLinks = [
@@ -22,9 +22,9 @@ export default function Footer() {
         {/* Logo + Description */}
         <div>
           <Link to="/" className={styles["f-logo"]}>
-            <div className={styles["f-logo-box"]}>E</div>
+            <div className={styles["f-logo-box"]}>Z</div>
             <span className={styles["f-logo-name"]}>
-              EVO<span>LVE</span>
+              Z<span>ED</span>
             </span>
           </Link>
 
@@ -70,7 +70,7 @@ export default function Footer() {
 
           <div className={styles["ci-item"]}>
             <i className="fas fa-envelope" />
-            hello@evolve.com
+            hello@zed.com
           </div>
 
           <div className={styles["ci-item"]}>
@@ -87,7 +87,7 @@ export default function Footer() {
 
       {/* Bottom */}
       <div className={styles["footer-bottom"]}>
-        <p>© 2025 EVOLVE. جميع الحقوق محفوظة.</p>
+        <p>© 2026 ZED. جميع الحقوق محفوظة.</p>
 
         <div className={styles["footer-links"]}>
           <Link to="/privacy">سياسة الخصوصية</Link>

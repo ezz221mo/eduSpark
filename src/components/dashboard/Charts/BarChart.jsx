@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import styles from "../../../assets/css/admin.module.css";
 
 const BarChart = () => {
@@ -14,7 +15,7 @@ const BarChart = () => {
     <div className={styles["card"]}>
       <div className={styles["card-header"]}>
         <span className={styles["card-title"]}>نمو المستخدمين والإيرادات</span>
-        <a href="reports.html" className={styles["card-link"]}>التقرير الكامل</a>
+        <Link to="/Reports" className={styles["card-link"]}>التقرير الكامل</Link>
       </div>
       <div className={styles["card-body"]}>
         <div className={styles["chart-bars"]} id="chartBars">

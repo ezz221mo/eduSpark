@@ -35,7 +35,7 @@ export default function Footer() {
         {/* Brand */}
         <div className={styles["footer-col"]}>
           <div className={styles["footer-logo-row"]}>
-            <span className={styles["footer-logo-box"]}>E</span> EVOLVE
+            <span className={styles["footer-logo-box"]}>Z</span> ZED
           </div>
 
           <p className={styles["footer-description"]}>
@@ -87,7 +87,7 @@ export default function Footer() {
 
       {/* Bottom */}
       <div className={styles["footer-bottom"]}>
-        <p>© 2026 Evolve Platform. جميع الحقوق محفوظة.</p>
+        <p>© 2026 ZED Platform. جميع الحقوق محفوظة.</p>
 
         <div className={styles["footer-bottom-links"]}>
           <a href="#">سياسة الخصوصية</a>

@@ -1,35 +1,49 @@
+import { Link } from "react-router-dom";
+import styles from "../../assets/css/teacherAdmin.module.css";
+
 export default function Sidebar() {
   return (
-<aside className="sidebar" id="sidebar">
-    <a href="index.html" className="sidebar-logo">
-        <div className="logo-box">E</div>
-        <div><span className="logo-name">EVO<span>LVE</span></span><span className="admin-tag">ADMIN</span></div>
-    </a>
-    <div className="sidebar-section">
-        <div className="sidebar-label">الرئيسية</div>
-        <a href="admin_dashboard.html" className="nav-item"><span className="nav-icon">🏠</span> لوحة الإدارة<span className="nav-badge red">7</span></a>
-        <a href="users.html" className="nav-item"><span className="nav-icon">👥</span> المستخدمون</a>
-        <a href="courses.html" className="nav-item"><span className="nav-icon">📚</span> الدورات</a>
-        <a href="teachers.html" className="nav-item active"><span className="nav-icon">👨‍🏫</span> المعلمون</a>
-        <a href="students.html" className="nav-item"><span className="nav-icon">🎓</span> الطلاب</a>
-    </div>
-    <div className="sidebar-section">
-        <div className="sidebar-label">الإدارة</div>
-        <a href="reports.html" className="nav-item"><span className="nav-icon">📊</span> التقارير</a>
-        <a href="payments.html" className="nav-item"><span className="nav-icon">💳</span> المدفوعات<span className="nav-badge orange">3</span></a>
-        <a href="course_approvals.html" className="nav-item"><span className="nav-icon">✅</span> قبول الكورسات</a>
-        <a href="schedule.html" className="nav-item"><span className="nav-icon">📅</span> الجداول</a>
-    </div>
-    <div className="sidebar-section">
-        <div className="sidebar-label">النظام</div>
-        <a href="settings.html" className="nav-item"><span className="nav-icon">⚙️</span> الإعدادات</a>
-    </div>
-    <div className="sidebar-profile">
-        <a href="#" className="profile-card">
-            <div className="p-avatar">أد</div>
-            <div><div className="p-name">أ. أحمد الإداري</div><div className="p-role">مسؤول النظام</div></div>
-        </a>
-    </div>
-</aside>
+    <aside className={styles["sidebar"]} id="sidebar">
+      <Link to="/AdminDashboard" className={styles["sidebar-logo"]}>
+        <div className={styles["logo-box"]}>E</div>
+        <div>
+          <span className={styles["logo-name"]}>ZED<span></span></span>
+          <span className={styles["admin-tag"]}>ADMIN</span>
+        </div>
+      </Link>
+
+      <div className={styles["sidebar-section"]}>
+        <div className={styles["sidebar-label"]}>الرئيسية</div>
+        <Link to="/AdminDashboard" className={styles["nav-item"]}><span className={styles["nav-icon"]}>🏠</span> لوحة الإدارة<span className="nav-badge red">7</span></Link>
+        <Link to="/UsersAdmin" className={styles["nav-item"]}><span className={styles["nav-icon"]}>👥</span> المستخدمون</Link>
+        <Link to="/CoursesAdmin" className={styles["nav-item"]}><span className={styles["nav-icon"]}>📚</span> الدورات</Link>
+        <Link to="/TeachersAdmin" className={`${styles["nav-item"]} ${styles["active"]}`}><span className={styles["nav-icon"]}>👨‍🏫</span> المعلمون</Link>
+        <Link to="/StudentsPage" className={styles["nav-item"]}><span className={styles["nav-icon"]}>🎓</span> الطلاب</Link>
+      </div>
+
+      <div className={styles["sidebar-section"]}>
+        <div className={styles["sidebar-label"]}>الإدارة</div>
+        <Link to="/Reports" className={styles["nav-item"]}><span className={styles["nav-icon"]}>📊</span> التقارير</Link>
+        <Link to="/Payments" className={styles["nav-item"]}><span className={styles["nav-icon"]}>💳</span> المدفوعات<span className="nav-badge orange">3</span></Link>
+        <Link to="/CourseApprovalsPage" className={styles["nav-item"]}><span className={styles["nav-icon"]}>✅</span> قبول الكورسات</Link>
+        <Link to="/Schedule" className={styles["nav-item"]}><span className={styles["nav-icon"]}>📅</span> الجداول</Link>
+      </div>
+
+      <div className={styles["sidebar-section"]}>
+        <div className={styles["sidebar-label"]}>النظام</div>
+        <Link to="/Settings" className={styles["nav-item"]}><span className={styles["nav-icon"]}>⚙️</span> الإعدادات</Link>
+        <Link to="/AboutUs" className={styles["nav-item"]}><span className={styles["nav-icon"]}>ℹ️</span> عن المنصة</Link>
+      </div>
+
+      <div className={styles["sidebar-profile"]}>
+        <Link to="/ProfileAdmin" className={styles["profile-card"]}>
+          <div className={styles["p-avatar"]}>أد</div>
+          <div>
+            <div className={styles["p-name"]}>أ. أحمد الإداري</div>
+            <div className={styles["p-role"]}>مسؤول النظام</div>
+          </div>
+        </Link>
+      </div>
+    </aside>
   );
 }

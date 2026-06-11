@@ -8,7 +8,7 @@ export default function TeacherCard({ teacher }) {
 
         <div className={styles["teacher-basic-info"]}>
           <div className={styles["teacher-rating"]}>
-            ⭐ {teacher.rating} • {teacher.students} students
+            ⭐ {teacher.rating} • {teacher.students} طالب
           </div>
         </div>
       </div>
@@ -24,11 +24,11 @@ export default function TeacherCard({ teacher }) {
       </div>
 
       <div className={styles["teacher-stats"]}>
-        📚 {teacher.courses} Courses
+        📚 {teacher.courses} دورة
       </div>
 
       <button className={styles["btn-view-profile"]}>
-        View Profile
+        عرض الملف الشخصي
       </button>
     </div>
   );

@@ -71,7 +71,6 @@ nav {
     top: 0;
     z-index: 1000;
     transition: background 0.3s ease, box-shadow 0.3s ease;
-                width: calc(180vw - var(--sidebar-w));
 
 }
 
@@ -258,7 +257,7 @@ nav {
             border-radius: 50%;
         }
 
-        /* --- Why Choose EVOLVE Section  --- */
+        /* --- Why Choose ZED Section  --- */
         .why-section {
             padding: 100px 8%;
             text-align: center;

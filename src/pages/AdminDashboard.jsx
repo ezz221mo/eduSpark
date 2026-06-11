@@ -1,20 +1,20 @@
+import Footer from "../components/layout/Footer";
 import Sidebar from "../components/layout/Sidebar";
 import Topbar from "../components/layout/Topbar";
-import Footer from "../components/layout/Footer";
 
-import StatsRow from "../components/dashboard/StatsRow";
+import ActivityFeed from "../components/dashboard/ActivityFeed";
+import Alerts from "../components/dashboard/Alerts";
 import BarChart from "../components/dashboard/Charts/BarChart";
 import DonutChart from "../components/dashboard/Charts/DonutChart";
 import HealthBars from "../components/dashboard/Charts/HealthBars";
-import UsersTable from "../components/dashboard/UsersTable";
-import ActivityFeed from "../components/dashboard/ActivityFeed";
-import Alerts from "../components/dashboard/Alerts";
 import QuickActions from "../components/dashboard/QuickActions";
+import StatsRow from "../components/dashboard/StatsRow";
+import UsersTable from "../components/dashboard/UsersTable";
 
 import { useSidebar } from "../hooks/useSidebar";
 
-import styles from "../assets/css/admin.module.css";
 import { Fragment } from "react/jsx-runtime";
+import styles from "../assets/css/admin.module.css";
 export default function AdminDashboard() {
   const { isOpen, toggleSidebar, closeSidebar } = useSidebar();
   return (
@@ -32,7 +32,7 @@ export default function AdminDashboard() {
               <p>مرحباً، أحمد! النظام يعمل بشكل طبيعي. لديك 7 تنبيهات تحتاج إلى مراجعة.</p>
             </div>
             <div className={styles["greeting-badges"]}>
-              <div className={styles["greeting-badge"]}><span>📅</span> الأربعاء، 5 مارس 2025</div>
+              <div className={styles["greeting-badge"]}><span>📅</span> الأربعاء، 5 مارس 2026</div>
               <div className={`${styles["greeting-badge"]} ${styles["info-badge"]}`}><span>🟢</span> النظام يعمل</div>
             </div>
           </div>

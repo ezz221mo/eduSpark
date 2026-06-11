@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import styles from "../../assets/css/studentTeacher.module.css"
 
 export default function ProfileModal({
@@ -5,6 +6,7 @@ export default function ProfileModal({
   onClose,
   student
 }) {
+  const navigate = useNavigate();
   if (!isOpen || !student) return null;
 
   const initials = student.name
@@ -113,9 +115,7 @@ export default function ProfileModal({
           <button
             className={styles["btn-submit"]}
             onClick={() =>
-              (window.location.href = `messages.html?to=${encodeURIComponent(
-                student.name
-              )}`)
+              navigate(`/Messages?to=${encodeURIComponent(student.name)}`)
             }
           >
             💬 مراسلة

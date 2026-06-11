@@ -1,4 +1,4 @@
-import styles from "../../assets/css/ParentDashboard.module.css"
+import styles from "../../assets/css/ParentDashboard.module.css";
 const Footer = () => {
   return (
     <footer>
@@ -63,7 +63,7 @@ const Footer = () => {
       </div>
 
       <div className={styles["footer-bottom"]}>
-        <p>© 2025 EduSpark Platform. جميع الحقوق محفوظة</p>
+        <p>© 2026 EduSpark Platform. جميع الحقوق محفوظة</p>
         <div className={styles["footer-bottom-links"]}>
           <a href="#">سياسة الخصوصية</a>
           <a href="#">شروط الاستخدام</a>

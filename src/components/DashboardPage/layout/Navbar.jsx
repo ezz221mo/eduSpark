@@ -1,23 +1,17 @@
 import { Link } from "react-router-dom";
-import styles from "../../../assets/css/dashboard.module.css"
+import styles from "../../../assets/css/dashboard.module.css";
 
 export default function Navbar() {
   return (
     <nav className={styles["navbar"]}>
-      {/* Logo */}
       <Link to="/" className={styles["logo-wrap"]}>
         <span className={styles["logo-box"]}>E</span> إيفولف
       </Link>
 
-      {/* Mobile Button */}
-      <button
-        className={styles["menu-toggle"]}
-        aria-label="فتح القائمة"
-      >
+      <button className={styles["menu-toggle"]} aria-label="فتح القائمة">
         <i className="fas fa-bars"></i>
       </button>
 
-      {/* Nav Links */}
       <ul className={styles["nav-links"]}>
         <li>
           <Link to="/">
@@ -26,19 +20,19 @@ export default function Navbar() {
         </li>
 
         <li>
-          <Link to="/courses">
+          <Link to="/Courses">
             <i className="fas fa-book"></i> الكورسات
           </Link>
         </li>
 
         <li>
-          <Link to="/sparky">
+          <Link to="/Sparky">
             <i className="fas fa-robot"></i> مساعد الذكاء
           </Link>
         </li>
 
         <li>
-          <Link to="/voice">
+          <Link to="/VoicePage">
             <i className="fas fa-microphone"></i> المساعد الصوتي
           </Link>
         </li>
@@ -50,7 +44,7 @@ export default function Navbar() {
         </li>
 
         <li>
-          <Link to="/dashboard" className="active">
+          <Link to="/TeacherDashboard" className="active">
             <i className="fas fa-chart-bar"></i> لوحة التحكم
           </Link>
         </li>
@@ -58,7 +52,7 @@ export default function Navbar() {
         <li>
           <button
             className={styles["nav-ask-sparky"]}
-            onClick={() => (window.location.href = "/sparky")}
+            onClick={() => (window.location.href = "/Sparky")}
           >
             🤖 اسأل سباركي
           </button>

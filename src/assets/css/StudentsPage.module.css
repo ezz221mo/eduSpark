@@ -303,7 +303,6 @@ body {
   top: 0;
   z-index: 200;
   gap: 14px;
-  width: calc(80vw - var(--sidebar-w));
 }
 .topbar-left {
   display: flex;

@@ -1,14 +1,15 @@
 // components/Breadcrumb.jsx
 import React from "react";
+import { Link } from "react-router-dom";
 import { FaChevronLeft } from "react-icons/fa";
 import styles from "../../assets/css/course-detail.module.css"
 
 export default function Breadcrumb({ category = "غير محدد", title = "غير محدد" }) {
   return (
     <div className={styles["breadcrumb"]}>
-      <a href="index.html">الرئيسية</a>
+      <Link to="/">الرئيسية</Link>
       <FaChevronLeft />
-      <a href="courses.html">الكورسات</a>
+      <Link to="/Courses">الكورسات</Link>
       <FaChevronLeft />
       <span id="breadcrumbCategory">{category}</span>
       <FaChevronLeft />

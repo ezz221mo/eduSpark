@@ -3,11 +3,10 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useState } from "react";
 
 const navItems = [
-  { label: "الرئيسية", icon: "🏠", path: "/" },
-  { label: "الدورات", icon: "📚", path: "/courses" },
-  { label: "الذكاء الاصطناعي", icon: "🤖", path: "/sparky" },
-  { label: "المعلم", icon: "👨‍🏫", path: "/dashboard" },
-  { label: "الطالب", icon: "🎓", path: "/students" },
+  { label: "الرئيسية",      icon: "🏠", path: "/TeacherDashboard" },
+  { label: "الدورات",       icon: "📚", path: "/TeacherCourses" },
+  { label: "المساعد الذكي", icon: "🤖", path: "/Sparky" },
+  { label: "الطلاب",        icon: "🎓", path: "/studentTeacher" },
 ];
 
 export default function Topbar({ onToggleSidebar }) {
@@ -72,14 +71,14 @@ export default function Topbar({ onToggleSidebar }) {
         <button
           className={styles["icon-btn"]}
           title="الجدول الدراسي"
-          onClick={() => navigate("/schedule")}
+          onClick={() => navigate("/Schedule")}
         >
           📅
         </button>
 
         <button
           className={styles["create-btn"]}
-          onClick={() => navigate("/create-lesson")}
+          onClick={() => navigate("/CreateLesson")}
         >
           <span>＋</span>
           <span className={styles["btn-label"]}>إنشاء درس</span>

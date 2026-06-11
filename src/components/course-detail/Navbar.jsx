@@ -14,18 +14,18 @@ export default function Navbar() {
     <>
       <nav className={`navbar ${darkMode ? "dark" : ""}`}>
         <a href="/" className="logo">
-          <span className="logo-box">E</span> EVOLVE
+          <span className="logo-box">Z</span> ZED
         </a>
 
         <div className="nav-links">
           <a href="/"><FaHome /> الرئيسية</a>
-          <a href="/courses"><FaBook /> الكورسات</a>
-          <a href="/sparky"><FaRobot /> المساعد الذكي</a>
-          <a href="/teachers">المعلمون</a>
+          <a href="/Courses"><FaBook /> الكورسات</a>
+          <a href="/Sparky"><FaRobot /> المساعد الذكي</a>
+          <a href="/TeachersPage">المعلمون</a>
           <button className="theme-toggle" onClick={toggleTheme}>
             <FaMoon />
           </button>
-          <a href="/sign" className="get-started">ابدأ الآن</a>
+          <a href="/Register" className="get-started">ابدأ الآن</a>
         </div>
 
         <button className="menu-toggle" onClick={toggleDrawer}>
@@ -37,17 +37,17 @@ export default function Navbar() {
         <div className="mobile-nav-drawer">
           <div className="drawer-header">
             <a href="/" className="logo">
-              <span className="logo-box">E</span> EVOLVE
+              <span className="logo-box">Z</span> ZED
             </a>
             <button className="drawer-close" onClick={toggleDrawer}>
               <FaTimes />
             </button>
           </div>
           <a href="/" className="drawer-link">الرئيسية</a>
-          <a href="/courses" className="drawer-link">الكورسات</a>
-          <a href="/sparky" className="drawer-link">المساعد الذكي</a>
-          <a href="/teachers" className="drawer-link">المعلمون</a>
-          <a href="/sign" className="drawer-link drawer-cta">ابدأ الآن</a>
+          <a href="/Courses" className="drawer-link">الكورسات</a>
+          <a href="/Sparky" className="drawer-link">المساعد الذكي</a>
+          <a href="/TeachersPage" className="drawer-link">المعلمون</a>
+          <a href="/Register" className="drawer-link drawer-cta">ابدأ الآن</a>
         </div>
       )}
     </>

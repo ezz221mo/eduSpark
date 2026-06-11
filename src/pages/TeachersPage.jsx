@@ -24,8 +24,8 @@ export default function TeachersPage() {
     <div className={styles["container"]}>
       {/* Header */}
       <div className={styles["page-header"]}>
-        <h1>Meet Our Teachers</h1>
-            <p>Selected from the top 1% of applicants, our teachers aren't just experts—they're mentors who care about your child's growth.</p>
+        <h1>تعرّف على معلمينا</h1>
+            <p>مختارون من أفضل 1% من المتقدمين، معلمونا ليسوا خبراء فحسب — بل مرشدون يهتمون بنمو طفلك.</p>
       </div>
 
       {/* Search */}

@@ -1,4 +1,4 @@
-import { useNavigate, useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import styles from "../../assets/css/course-editor-teacher.module.css";
 
 const Sidebar = () => {
@@ -6,17 +6,18 @@ const Sidebar = () => {
   const location = useLocation();
 
   const mainLinks = [
-    { label: "لوحة التحكم", icon: "🏠", path: "/teacher_dashboard" },
-    { label: "الدورات", icon: "📚", path: "/courses" },
-    { label: "الطلاب", icon: "👥", path: "/students" },
-    { label: "الجدول الدراسي", icon: "📅", path: "/schedule" },
-    { label: "المساعد الذكي", icon: "🤖", path: "/sparky" },
+    { label: "لوحة التحكم", icon: "🏠", path: "/TeacherDashboard" },
+    { label: "الدورات", icon: "📚", path: "/TeacherCourses" },
+    { label: "الطلاب", icon: "👥", path: "/studentTeacher" },
+    { label: "الجدول الدراسي", icon: "📅", path: "/Schedule" },
+    { label: "المساعد الذكي", icon: "🤖", path: "/Sparky" },
   ];
 
   const toolLinks = [
-    { label: "الرسائل", icon: "💬", path: "/messages", badge: 5 },
-    { label: "المكتبة", icon: "📖", path: "/library" },
-    { label: "الإعدادات", icon: "⚙️", path: "/settings" },
+    { label: "الرسائل", icon: "💬", path: "/Messages", badge: 5 },
+    { label: "المكتبة", icon: "📖", path: "/Library" },
+    { label: "الإعدادات", icon: "⚙️", path: "/Settings" },
+    { label: "عن المنصة", icon: "ℹ️", path: "/AboutUs" },
   ];
 
   const renderNavItem = (item) => {
@@ -41,9 +42,9 @@ const Sidebar = () => {
     <aside className={styles["sidebar"]}>
       {/* Logo */}
       <div className={styles["sidebar-logo"]} onClick={() => navigate("/")}>
-        <div className={styles["logo-box"]}>E</div>
+        <div className={styles["logo-box"]}>Z</div>
         <span className={styles["logo-name"]}>
-          EVO<span>LVE</span>
+          ZED<span></span>
         </span>
       </div>
 
@@ -63,7 +64,7 @@ const Sidebar = () => {
       <div className={styles["sidebar-profile"]}>
         <div
           className={styles["profile-card"]}
-          onClick={() => navigate("/profile_teacher")}
+          onClick={() => navigate("/TeacherPage")}
         >
           <div className={styles["p-avatar"]}>مأ</div>
           <div>

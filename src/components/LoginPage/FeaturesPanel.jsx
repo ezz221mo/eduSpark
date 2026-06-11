@@ -9,19 +9,21 @@ export default function FeaturesPanel() {
   ];
 
   return (
-    <div className={styles["illustration-content"]}>
+    <div className={styles["auth-illustration"]}>
+      <div className={styles["illustration-content"]}>
 
-      <h3>✨ تعلّم ذكي ينتظرك</h3>
+        <h3>✨ تعلّم ذكي ينتظرك</h3>
 
-      <ul className={styles["features-list"]}>
-        {features.map((f, i) => (
-          <li key={i}>
-            <i className="fas fa-check-circle"></i>
-            {f}
-          </li>
-        ))}
-      </ul>
+        <ul className={styles["features-list"]}>
+          {features.map((f, i) => (
+            <li key={i}>
+              <i className="fas fa-check-circle"></i>
+              {f}
+            </li>
+          ))}
+        </ul>
 
+      </div>
     </div>
   );
 }

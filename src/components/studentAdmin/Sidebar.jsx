@@ -1,92 +1,82 @@
-import styles from "../../assets/css/StudentsPage.module.css"
+import { Link, useLocation } from "react-router-dom";
+import styles from "../../assets/css/StudentsPage.module.css";
+
+const menu = [
+  {
+    section: "الرئيسية",
+    items: [
+      { label: "لوحة الإدارة",  icon: "🏠", to: "/AdminDashboard",      badge: 7,  badgeColor: "red" },
+      { label: "المستخدمون",    icon: "👥", to: "/UsersAdmin" },
+      { label: "الدورات",       icon: "📚", to: "/CoursesAdmin" },
+      { label: "المعلمون",      icon: "👨‍🏫", to: "/TeachersAdmin" },
+      { label: "الطلاب",        icon: "🎓", to: "/StudentsPage" },
+    ],
+  },
+  {
+    section: "الإدارة",
+    items: [
+      { label: "التقارير",       icon: "📊", to: "/Reports" },
+      { label: "المدفوعات",      icon: "💳", to: "#",                    badge: 3, badgeColor: "orange" },
+      { label: "قبول الكورسات", icon: "✅", to: "/CourseApprovalsPage" },
+      { label: "الجداول",        icon: "📅", to: "/Schedule" },
+    ],
+  },
+  {
+    section: "النظام",
+    items: [
+      { label: "الإعدادات", icon: "⚙️", to: "/Settings" },
+      { label: "عن المنصة", icon: "ℹ️", to: "/AboutUs" },
+    ],
+  },
+];
 
 const Sidebar = () => {
-
-  const menu = [
-    {
-      section: "الرئيسية",
-      items: [
-        { label: "لوحة الإدارة", icon: "🏠", href: "admin_dashboard.html", badge: 7, color: "red", active: true },
-        { label: "المستخدمون", icon: "👥", href: "users.html" },
-        { label: "الدورات", icon: "📚", href: "courses.html" },
-        { label: "المعلمون", icon: "👨‍🏫", href: "teachers.html" },
-        { label: "الطلاب", icon: "🎓", href: "students.html" }
-      ]
-    },
-    {
-      section: "الإدارة",
-      items: [
-        { label: "التقارير", icon: "📊", href: "reports.html" },
-        { label: "المدفوعات", icon: "💳", href: "payments.html", badge: 3, color: "orange" },
-        { label: "قبول الكورسات", icon: "✅", href: "course_approvals.html" },
-        { label: "الجداول", icon: "📅", href: "schedule.html" }
-      ]
-    },
-    {
-      section: "النظام",
-      items: [
-        { label: "الإعدادات", icon: "⚙️", href: "settings.html" }
-      ]
-    }
-  ];
+  const location = useLocation();
 
   return (
     <aside className={styles["sidebar"]} id="sidebar">
 
-      {/* Logo */}
-      <a href="index.html" className={styles["sidebar-logo"]}>
-        <div className={styles["logo-box"]}>E</div>
+      <Link to="/index" className={styles["sidebar-logo"]}>
+        <div className={styles["logo-box"]}>Z</div>
         <div>
-          <span className={styles["logo-name"]}>
-            EVO<span>LVE</span>
-          </span>
+          <span className={styles["logo-name"]}>Z<span>ED</span></span>
           <span className={styles["admin-tag"]}>ADMIN</span>
         </div>
-      </a>
+      </Link>
 
-      {/* Menu */}
-      {menu.map((section, i) => (
-        <div className={styles["sidebar-section"]} key={i}>
+      {menu.map((section) => (
+        <div className={styles["sidebar-section"]} key={section.section}>
+          <div className={styles["sidebar-label"]}>{section.section}</div>
 
-          <div className={styles["sidebar-label"]}>
-            {section.section}
-          </div>
-
-          {section.items.map((item, j) => (
-            <a
-              key={j}
-              href={item.href}
-              className={`nav-item ${item.active ? "active" : ""}`}
-            >
-              <span className={styles["nav-icon"]}>{item.icon}</span>
-
-              {item.label}
-
-              {item.badge && (
-                <span className={`nav-badge ${item.color}`}>
-                  {item.badge}
-                </span>
-              )}
-            </a>
-          ))}
-
+          {section.items.map((item) => {
+            const isActive = location.pathname === item.to;
+            return (
+              <Link
+                key={item.label}
+                to={item.to}
+                className={`${styles["nav-item"]} ${isActive ? styles["active"] : ""}`}
+              >
+                <span className={styles["nav-icon"]}>{item.icon}</span>
+                {item.label}
+                {item.badge && (
+                  <span className={`${styles["nav-badge"]} ${item.badgeColor ? styles[item.badgeColor] : ""}`}>
+                    {item.badge}
+                  </span>
+                )}
+              </Link>
+            );
+          })}
         </div>
       ))}
 
-      {/* Profile */}
       <div className={styles["sidebar-profile"]}>
-
-        <a href="#" className={styles["profile-card"]}>
-
+        <Link to="/ProfileAdmin" className={styles["profile-card"]}>
           <div className={styles["p-avatar"]}>أد</div>
-
           <div>
             <div className={styles["p-name"]}>أ. أحمد الإداري</div>
             <div className={styles["p-role"]}>مسؤول النظام</div>
           </div>
-
-        </a>
-
+        </Link>
       </div>
 
     </aside>
