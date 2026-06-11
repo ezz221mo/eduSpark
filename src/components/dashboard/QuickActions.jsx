@@ -1,11 +1,14 @@
+import { useNavigate } from "react-router-dom";
 import styles from "../../assets/css/admin.module.css";
 
-const QuickActions = ({ go }) => {
+const QuickActions = () => {
+  const navigate = useNavigate();
+
   const actions = [
-    { label: "مستخدم", icon: "👤", className: "indigo", path: "users.html" },
-    { label: "تقرير", icon: "📊", className: "", path: "reports.html" },
-    { label: "إعلان", icon: "📢", className: "", path: "announcements.html" },
-    { label: "الإعدادات", icon: "⚙️", className: "", path: "settings.html" },
+    { label: "مستخدم", icon: "👤", className: "indigo", path: "/UsersAdmin" },
+    { label: "تقرير", icon: "📊", className: "", path: "/Reports" },
+    { label: "إعلان", icon: "📢", className: "", path: "/Messages" },
+    { label: "الإعدادات", icon: "⚙️", className: "", path: "/Settings" },
   ];
 
   return (
@@ -18,7 +21,7 @@ const QuickActions = ({ go }) => {
           <button
             key={idx}
             className={`${styles["qa-btn"]} ${action.className}`}
-            onClick={() => go(action.path)}
+            onClick={() => navigate(action.path)}
           >
             <span className={styles["qa-icon"]}>{action.icon}</span>
             {action.label}

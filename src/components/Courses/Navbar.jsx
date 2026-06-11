@@ -1,46 +1,49 @@
 import React from "react";
+import { Link, useNavigate } from "react-router-dom";
 import styles from "../../assets/css/style.module.css";
 import '@fortawesome/fontawesome-free/css/all.min.css';
 
 export default function Navbar() {
+  const navigate = useNavigate();
+
   return (
     <nav>
-      <a href="#" className={styles["logo"]}>
-        <span className={styles["logo-box"]}>E</span> EVOLVE
-      </a>
+      <Link to="/index" className={styles["logo"]}>
+        <span className={styles["logo-box"]}>Z</span> ZED
+      </Link>
 
       <div className={styles["nav-links"]}>
-        <a href="#">
+        <Link to="/index">
           <i className="fas fa-home"></i> الرئيسية
-        </a>
+        </Link>
 
-        <a href="#" className={styles["cart-link"]}>
+        <Link to="/cart" className={styles["cart-link"]}>
           <i className="fas fa-shopping-cart"></i>
           <span id="cart-count">0</span>
-        </a>
+        </Link>
 
-        <a href="#">
+        <Link to="/Courses">
           <i className="fas fa-book"></i> الكورسات
-        </a>
+        </Link>
 
-        <a href="#">
+        <Link to="/Sparky">
           <i className="fas fa-robot"></i> المساعد الذكي
-        </a>
+        </Link>
 
         <button
-          onClick={() => (window.location.href = "voice.html")}
+          onClick={() => navigate("/VoicePage")}
           className={styles["voice-btn"]}
         >
           <i className="fas fa-microphone"></i> المساعد الصوتي
         </button>
 
-        <a href="#">
+        <Link to="/TeachersPage">
           <i className="fas fa-chalkboard-teacher"></i> المعلمون
-        </a>
+        </Link>
 
-        <a href="#" className={styles["get-started"]}>
+        <Link to="/Register" className={styles["get-started"]}>
           <i className="fas fa-user-plus"></i> ابدأ الآن
-        </a>
+        </Link>
       </div>
     </nav>
   );

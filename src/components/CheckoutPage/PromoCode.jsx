@@ -6,7 +6,7 @@ export default function PromoCode({ basePrice, setPromoDiscount }) {
   const [status, setStatus] = useState(""); // success | error | ""
 
   const PROMOS = {
-    EVOLVE20: 20,
+    ZED20: 20,
     SPARKY10: 10,
     FIRST50: 50,
   };
@@ -42,7 +42,7 @@ export default function PromoCode({ basePrice, setPromoDiscount }) {
         <div className={styles["promo-wrap"]}>
           <input
             type="text"
-            placeholder="مثال: EVOLVE20"
+            placeholder="مثال: ZED20"
             value={code}
             onChange={(e) => setCode(e.target.value)}
             style={{ textTransform: "uppercase" }}

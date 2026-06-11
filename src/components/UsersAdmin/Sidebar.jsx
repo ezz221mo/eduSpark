@@ -8,7 +8,7 @@ const Sidebar = () => {
         <div className={styles["logo-box"]}>E</div>
         <div>
           <span className={styles["logo-name"]}>
-            EVO<span>LVE</span>
+            ZED<span></span>
           </span>
           <span className={styles["admin-tag"]}>ADMIN</span>
         </div>
@@ -22,7 +22,7 @@ const Sidebar = () => {
           <span className="nav-badge red">7</span>
         </Link>
 
-        <Link to="/users" className={`${styles["nav-item"]} ${styles["active"]}`}>
+        <Link to="/UsersAdmin" className={`${styles["nav-item"]} ${styles["active"]}`}>
           <span className={styles["nav-icon"]}>👥</span> المستخدمون
         </Link>
 
@@ -42,20 +42,20 @@ const Sidebar = () => {
       <div className={styles["sidebar-section"]}>
         <div className={styles["sidebar-label"]}>الإدارة</div>
 
-        <Link to="reports" className={styles["nav-item"]}>
+        <Link to="/Reports" className={styles["nav-item"]}>
           <span className={styles["nav-icon"]}>📊</span> التقارير
         </Link>
 
-        <Link to="/payments" className={styles["nav-item"]}>
+        <Link to="/Payments" className={styles["nav-item"]}>
           <span className={styles["nav-icon"]}>💳</span> المدفوعات
           <span className="nav-badge orange">3</span>
         </Link>
 
-        <Link to="/course_approvals" className={styles["nav-item"]}>
+        <Link to="/CourseApprovalsPage" className={styles["nav-item"]}>
           <span className={styles["nav-icon"]}>✅</span> قبول الكورسات
         </Link>
 
-        <Link to="/schedule" className={styles["nav-item"]}>
+        <Link to="/Schedule" className={styles["nav-item"]}>
           <span className={styles["nav-icon"]}>📅</span> الجداول
         </Link>
       </div>
@@ -65,6 +65,9 @@ const Sidebar = () => {
 
         <Link to="/settings" className={styles["nav-item"]}>
           <span className={styles["nav-icon"]}>⚙️</span> الإعدادات
+        </Link>
+        <Link to="/AboutUs" className={styles["nav-item"]}>
+          <span className={styles["nav-icon"]}>ℹ️</span> عن المنصة
         </Link>
       </div>
 

@@ -6,8 +6,8 @@ const NavBar = () => {
   return (
     <nav>
       <a href="#" className={styles["logo"]}>
-        <span className={styles["logo-box"]}>E</span>
-        EVOLVE
+        <span className={styles["logo-box"]}>Z</span>
+        ZED
       </a>
 
     <div className={styles["nav-links"]}>

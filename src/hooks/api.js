@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://evolve.techcrafter.dev/api/v1";
+const API_BASE_URL = "https://zed.techcrafter.dev/api/v1";
 
 export const getToken = () => localStorage.getItem("accessToken");
 

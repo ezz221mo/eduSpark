@@ -1,21 +1,21 @@
 import styles from "../../assets/css/style.module.css"
 const footerLinks = [
   {
-    title: "Platform",
+    title: "المنصة",
     links: [
-      { label: "Courses", path: "/courses" },
-      { label: "Teachers", path: "/teachers" },
-      { label: "AI Assistant", path: "/sparky" },
-      { label: "Learning Path", path: "/learning-path" },
+      { label: "الدورات", path: "/courses" },
+      { label: "المعلمون", path: "/teachers" },
+      { label: "المساعد الذكي", path: "/sparky" },
+      { label: "مسار التعلم", path: "/learning-path" },
     ],
   },
   {
-    title: "Company",
+    title: "الشركة",
     links: [
-      { label: "Articles", path: "/articles" },
-      { label: "About Us", path: "/about" },
-      { label: "Success Stories", path: "/success" },
-      { label: "Contact", path: "/contact" },
+      { label: "المقالات", path: "/articles" },
+      { label: "من نحن", path: "/about" },
+      { label: "قصص النجاح", path: "/success" },
+      { label: "تواصل معنا", path: "/contact" },
     ],
   },
 ];
@@ -27,11 +27,11 @@ export default function Footer() {
         {/* Logo Section */}
         <div className={styles["footer-column"]}>
           <div className={styles["footer-logo"]}>
-            <span className={styles["footer-logo-icon"]}>E</span> EVOLVE
+            <span className={styles["footer-logo-icon"]}>Z</span> ZED
           </div>
 
           <p className={styles["footer-description"]}>
-            Making learning magical for the next generation of creators, scientists, and leaders through AI.
+            نجعل التعلم ساحراً للجيل القادم من المبدعين والعلماء والقادة من خلال الذكاء الاصطناعي.
           </p>
 
           <div className={styles["social-links"]}>
@@ -59,7 +59,7 @@ export default function Footer() {
 
         {/* Support */}
         <div className={styles["footer-column"]}>
-          <h4>Support</h4>
+          <h4>الدعم</h4>
 
           <ul className={styles["contact-info"]}>
             <li><i className="fas fa-envelope" /> hello@eduspark.com</li>
@@ -72,12 +72,12 @@ export default function Footer() {
 
       {/* Bottom */}
       <div className={styles["footer-bottom"]}>
-        <p>© 2026 EduSpark Platform. All rights reserved.</p>
+        <p>© 2026 منصة EduSpark. جميع الحقوق محفوظة.</p>
 
         <div className={styles["footer-bottom-links"]}>
-          <a href="/privacy">Privacy Policy</a>
-          <a href="/terms">Terms of Service</a>
-          <a href="/cookies">Cookie Policy</a>
+          <a href="/privacy">سياسة الخصوصية</a>
+          <a href="/terms">شروط الخدمة</a>
+          <a href="/cookies">سياسة ملفات تعريف الارتباط</a>
         </div>
       </div>
     </footer>

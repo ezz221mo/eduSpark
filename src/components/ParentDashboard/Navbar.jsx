@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import styles from "../../assets/css/ParentDashboard.module.css"
 
 const Navbar =()=>{
@@ -10,9 +11,9 @@ const Navbar =()=>{
   </a>
   <button className={styles["menu-toggle" ]}id="menuToggle">&#9776;</button>
   <div className={styles["nav-links"]} id="mainNav">
-    <a href="index.html" className={styles["active"]}><i className="fas fa-home"></i> الرئيسية</a>
-    <a href="courses.html"><i className="fas fa-book"></i> الكورسات</a>
-    <a href="sparky.html"><i className="fas fa-robot"></i> المساعد الذكي</a>
+    <Link to="/" className={styles["active"]}><i className="fas fa-home"></i> الرئيسية</Link>
+    <Link to="/Courses"><i className="fas fa-book"></i> الكورسات</Link>
+    <Link to="/Sparky"><i className="fas fa-robot"></i> المساعد الذكي</Link>
   </div>
   <div className={styles["nav-right"]}>
     <button className={styles["theme-btn"]} id="themeToggle"><i className="fas fa-moon"></i></button>

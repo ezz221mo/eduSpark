@@ -1,66 +1,74 @@
+import { Link, useLocation } from "react-router-dom";
 import "../../assets/css/courses-teacher.module.css";
 
 export default function Sidebar() {
+  const location = useLocation();
+  const isActive = (path) => location.pathname === path;
+
   return (
     <aside className="sidebar" id="sidebar">
 
-      <a href="index.html" className="sidebar-logo">
-        <div className="logo-box">E</div>
-        <span className="logo-name">EVO<span>LVE</span></span>
-      </a>
+      <Link to="/index" className="sidebar-logo">
+        <div className="logo-box">Z</div>
+        <span className="logo-name">Z<span>ED</span></span>
+      </Link>
 
-      {/* الرئيسية */}
       <div className="sidebar-section">
         <div className="sidebar-label">الرئيسية</div>
 
-        <button className="nav-item" onClick={() => window.location.href = "teacher_dashboard.html"}>
+        <Link to="/TeacherDashboard" className={`nav-item${isActive("/TeacherDashboard") ? " active" : ""}`}>
           <span className="nav-icon">🏠</span> لوحة التحكم
-        </button>
+        </Link>
 
-        <button className="nav-item active">
+        <Link to="/TeacherCourses" className={`nav-item${isActive("/TeacherCourses") ? " active" : ""}`}>
           <span className="nav-icon">📚</span> الكورسات
-        </button>
+        </Link>
 
-        <button className="nav-item" onClick={() => window.location.href = "students.html"}>
+        <Link to="/studentTeacher" className={`nav-item${isActive("/studentTeacher") ? " active" : ""}`}>
           <span className="nav-icon">👥</span> الطلاب
-        </button>
+        </Link>
 
-        <button className="nav-item" onClick={() => window.location.href = "schedule.html"}>
+        <Link to="#" className="nav-item">
           <span className="nav-icon">📅</span> الجدول الدراسي
-        </button>
+        </Link>
 
-        <button className="nav-item" onClick={() => window.location.href = "sparky.html"}>
+        <Link to="/Sparky" className={`nav-item${isActive("/Sparky") ? " active" : ""}`}>
           <span className="nav-icon">🤖</span> المساعد الذكي
-        </button>
+        </Link>
+
+        <Link to="/Schedule" className={`nav-item${isActive("/Schedule") ? " active" : ""}`}>
+          <span className="nav-icon">📅</span> الجدول الدراسي
+        </Link>
       </div>
 
-      {/* الأدوات */}
       <div className="sidebar-section">
         <div className="sidebar-label">الأدوات</div>
 
-        <button className="nav-item" onClick={() => window.location.href = "messages.html"}>
+        <Link to="/Messages" className={`nav-item${isActive("/Messages") ? " active" : ""}`}>
           <span className="nav-icon">💬</span>
           الرسائل <span className="nav-badge">5</span>
-        </button>
+        </Link>
 
-        <button className="nav-item" onClick={() => window.location.href = "library.html"}>
+        <Link to="/Library" className={`nav-item${isActive("/Library") ? " active" : ""}`}>
           <span className="nav-icon">📖</span> المكتبة
-        </button>
+        </Link>
 
-        <button className="nav-item" onClick={() => window.location.href = "settings.html"}>
+        <Link to="/Settings" className={`nav-item${isActive("/Settings") ? " active" : ""}`}>
           <span className="nav-icon">⚙️</span> الإعدادات
-        </button>
+        </Link>
+        <Link to="/AboutUs" className={`nav-item${isActive("/AboutUs") ? " active" : ""}`}>
+          <span className="nav-icon">ℹ️</span> عن المنصة
+        </Link>
       </div>
 
-      {/* profile */}
       <div className="sidebar-profile">
-        <a href="profile_teacher.html" className="profile-card">
+        <Link to="/TeacherPage" className="profile-card">
           <div className="p-avatar">م أ</div>
           <div>
             <div className="p-name">أ. محمد أحمد</div>
             <div className="p-role">معلم</div>
           </div>
-        </a>
+        </Link>
       </div>
 
     </aside>

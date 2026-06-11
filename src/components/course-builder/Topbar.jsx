@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import styles from "../../assets/css/course-builder.module.css"
 
 export default function Topbar({ toggleSidebar, toggleTheme, publishCurriculum }) {
@@ -23,8 +24,8 @@ export default function Topbar({ toggleSidebar, toggleTheme, publishCurriculum }
           color: "var(--muted)",
         }}
       >
-        <a
-          href="create-lesson.html"
+        <Link
+          to="/CreateLesson"
           style={{
             color: "var(--green)",
             textDecoration: "none",
@@ -32,7 +33,7 @@ export default function Topbar({ toggleSidebar, toggleTheme, publishCurriculum }
           }}
         >
           إنشاء كورس
-        </a>
+        </Link>
         <i className="fas fa-chevron-left" style={{ fontSize: "10px" }}></i>
         <span style={{ color: "var(--text)", fontWeight: "700" }}>
           منهج الكورس

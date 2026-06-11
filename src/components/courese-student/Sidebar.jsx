@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import styles from "../../assets/css/courese-student.module.css";
 
 export default function Sidebar({ lectures, currentIdx, setCurrentIdx, completedLectures }) {
@@ -23,7 +23,7 @@ export default function Sidebar({ lectures, currentIdx, setCurrentIdx, completed
       <a href="#" className={styles["cs-logo"]}>
         <div className={styles["logo-box"]}>E</div>
         <span className={styles["logo-name"]}>
-          EVO<span>LVE</span>
+          ZED<span></span>
         </span>
       </a>
 

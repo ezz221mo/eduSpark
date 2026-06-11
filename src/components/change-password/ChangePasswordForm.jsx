@@ -1,13 +1,13 @@
-import { useState } from "react";
 import axios from "axios";
+import { useState } from "react";
 
 import PasswordField from "./PasswordField";
 import PasswordStrength from "./PasswordStrength";
-import SecurityTip from "./SecurityTip";
 import Requirements from "./Requirements";
+import SecurityTip from "./SecurityTip";
 
-import { usePasswordValidation } from "../../hooks/usePasswordValidation";
 import styles from "../../assets/css/change-password.module.css";
+import { usePasswordValidation } from "../../hooks/usePasswordValidation";
 
 export default function ChangePasswordForm({ onSuccess }) {
   const [form, setForm] = useState({
@@ -44,7 +44,7 @@ export default function ChangePasswordForm({ onSuccess }) {
       const token = localStorage.getItem("access_token");
 
       const res = await axios.post(
-        "https://evolve.techcrafter.dev/api/v1/auth/change-password",
+        "https://zed.techcrafter.dev/api/v1/auth/change-password",
         {
           old_password: form.current.trim(),
           new_password: form.newPass.trim()

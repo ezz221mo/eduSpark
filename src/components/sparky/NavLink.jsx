@@ -1,38 +1,39 @@
-import styles from "../../assets/css/style.module.css"
+import { Link } from "react-router-dom";
+import styles from "../../assets/css/style.module.css";
+
 const NavLink = () => {
   return (
     <nav>
-      <a href="#" className={styles["logo"]}>
-        <span className={styles["logo-box"]}>E</span> EVOLVE
-      </a>
+      <Link to="/" className={styles["logo"]}>
+        <span className={styles["logo-box"]}>Z</span> ZED
+      </Link>
 
       <div className={styles["menu-toggle"]} id="mobile-menu">
         <i className="fas fa-bars"></i>
       </div>
 
       <div className={styles["nav-links"]}>
-        <a href="index.html">
+        <Link to="/">
           <i className="fas fa-home"></i> الرئيسية
-        </a>
+        </Link>
 
-        <a href="courses.html">
+        <Link to="/Courses">
           <i className="fas fa-book"></i> الكورسات
-        </a>
+        </Link>
 
-        <a href="sparky.html">
+        <Link to="/Sparky">
           <i className="fas fa-robot"></i> المساعد الذكي
-        </a>
+        </Link>
 
-        {/* زر بدل button + href */}
         <button className={styles["voice-btn"]}>
           <i className="fas fa-microphone"></i> المساعد الصوتي
         </button>
 
-        <a href="#">المعلمون</a>
+        <Link to="/TeachersPage">المعلمون</Link>
 
-        <a href="#" className={styles["get-started"]}>
+        <Link to="/Register" className={styles["get-started"]}>
           ابدأ الآن
-        </a>
+        </Link>
       </div>
     </nav>
   );

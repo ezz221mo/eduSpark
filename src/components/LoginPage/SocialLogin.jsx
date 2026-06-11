@@ -1,6 +1,6 @@
 import { useGoogleLogin } from "@react-oauth/google";
 import axios from "axios";
-import styles from "../../assets/css/sign.module.css"
+import styles from "../../assets/css/sign.module.css";
 export default function SocialLogin() {
   const login = useGoogleLogin({
     onSuccess: async (tokenResponse) => {
@@ -8,7 +8,7 @@ export default function SocialLogin() {
         const idToken = tokenResponse.access_token;
 
         const res = await axios.post(
-          "https://evolve.techcrafter.dev/api/v1/auth/social",
+          "https://zed.techcrafter.dev/api/v1/auth/social",
           {
             id_token: idToken,
             role: "Student"

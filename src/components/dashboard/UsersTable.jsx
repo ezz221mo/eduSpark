@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import styles from"../../assets/css/admin.module.css";
 
 const UsersTable = () => {
@@ -68,9 +69,9 @@ const UsersTable = () => {
     <div className={styles["card"]}>
       <div className={styles["card-header"]}>
         <span className={styles["card-title"]}>أحدث المستخدمين</span>
-        <a href="users.html" className={styles["card-link"]}>
+        <Link to="/UsersAdmin" className={styles["card-link"]}>
           عرض الكل
-        </a>
+        </Link>
       </div>
       <div className={styles["table-wrap"]}>
         <table>

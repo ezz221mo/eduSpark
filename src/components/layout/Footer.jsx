@@ -5,9 +5,9 @@ const Footer = () => {
     <footer>
       <div className={styles["footer-top"]}>
         <div>
-          <a href="index.html" className={styles["f-logo"]}>
-            <div className={styles["f-logo-box"]}>E</div>
-            <span className={styles["f-logo-name"]}>EVO<span>LVE</span></span>
+          <a href="/index" className={styles["f-logo"]}>
+            <div className={styles["f-logo-box"]}>Z</div>
+            <span className={styles["f-logo-name"]}>Z<span>ED</span></span>
           </a>
           <p className={styles["f-desc"]}>
             نجعل التعلم سحريًا للجيل القادم من المبدعين والعلماء والقادة بقوة الذكاء الاصطناعي.
@@ -23,9 +23,9 @@ const Footer = () => {
         <div className={styles["footer-col"]}>
           <h4>المنصة</h4>
           <ul>
-            <li><a href="courses.html">الدورات</a></li>
-            <li><a href="#">المعلمون</a></li>
-            <li><a href="sparky.html">المساعد الذكي</a></li>
+            <li><a href="/Courses">الدورات</a></li>
+            <li><a href="/TeachersPage">المعلمون</a></li>
+            <li><a href="/Sparky">المساعد الذكي</a></li>
             <li><a href="#">مسار التعلم</a></li>
           </ul>
         </div>
@@ -42,14 +42,14 @@ const Footer = () => {
 
         <div className={styles["footer-col"]}>
           <h4>الدعم</h4>
-          <div className={styles["ci-item"]}><i className="fas fa-envelope"></i> hello@evolve.com</div>
+          <div className={styles["ci-item"]}><i className="fas fa-envelope"></i> hello@zed.com</div>
           <div className={styles["ci-item"]}><i className="fas fa-phone"></i> +1 (555) 000-1234</div>
           <div className={styles["ci-item"]}><i className="fas fa-map-marker-alt"></i> وادي السيليكون، كاليفورنيا</div>
         </div>
       </div>
 
       <div className={styles["footer-bottom"]}>
-        <p>© 2025 EVOLVE. جميع الحقوق محفوظة.</p>
+        <p>© 2026 ZED. جميع الحقوق محفوظة.</p>
         <div className={styles["footer-links"]}>
           <a href="#">سياسة الخصوصية</a>
           <a href="#">شروط الخدمة</a>

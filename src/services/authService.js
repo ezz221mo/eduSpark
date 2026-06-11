@@ -33,7 +33,7 @@ export const signupUser = async (email, password, role) => {
 
 export const forgotPassword = async (email) => {
   const res = await axios.post(
-    "https://evolve.techcrafter.dev/api/v1/auth/forgot-password",
+    "https://zed.techcrafter.dev/api/v1/auth/forgot-password",
     {
       email: email.trim()
     }
