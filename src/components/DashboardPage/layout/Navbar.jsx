@@ -5,7 +5,7 @@ export default function Navbar() {
   return (
     <nav className={styles["navbar"]}>
       <Link to="/" className={styles["logo-wrap"]}>
-        <span className={styles["logo-box"]}>E</span> إيفولف
+        <span className={styles["logo-box"]}>E</span> ZED
       </Link>
 
       <button className={styles["menu-toggle"]} aria-label="فتح القائمة">
@@ -20,19 +20,19 @@ export default function Navbar() {
         </li>
 
         <li>
-          <Link to="/Courses">
+          <Link to="/courses">
             <i className="fas fa-book"></i> الكورسات
           </Link>
         </li>
 
         <li>
-          <Link to="/Sparky">
+          <Link to="/sparky">
             <i className="fas fa-robot"></i> مساعد الذكاء
           </Link>
         </li>
 
         <li>
-          <Link to="/VoicePage">
+          <Link to="/voice">
             <i className="fas fa-microphone"></i> المساعد الصوتي
           </Link>
         </li>
@@ -52,7 +52,7 @@ export default function Navbar() {
         <li>
           <button
             className={styles["nav-ask-sparky"]}
-            onClick={() => (window.location.href = "/Sparky")}
+            onClick={() => (window.location.href = "/sparky")}
           >
             🤖 اسأل سباركي
           </button>

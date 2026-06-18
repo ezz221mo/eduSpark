@@ -1,49 +1,32 @@
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 
 import AddUserModal from "../components/UsersAdmin/AddUserModal";
 import FiltersBar from "../components/UsersAdmin/FiltersBar";
-import Sidebar from "../components/UsersAdmin/Sidebar";
 import StatsMini from "../components/UsersAdmin/StatsMini";
 import Topbar from "../components/UsersAdmin/Topbar";
 import UsersTable from "../components/UsersAdmin/UsersTable";
 
 import styles from "../assets/css/users.module.css";
-import { getUsers } from "../services/userService";
+import { usersData } from "../data/usersData";
+import { useOutletContext } from "react-router-dom";
 
 export default function UsersAdmin() {
-  const [users, setUsers] = useState([]);
+  const [users, setUsers] = useState(usersData);
   const [search, setSearch] = useState("");
   const [role, setRole] = useState("");
   const [status, setStatus] = useState("");
-  const [open, setOpen] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
   const [theme, setTheme] = useState("light");
+  const { toggle: toggleSidebar } = useOutletContext();
 
-  // ✅ دالة واحدة فقط
-  const fetchUsers = async () => {
-    try {
-      setLoading(true);
-
-      const data = await getUsers({
-        page: 1,
-        page_size: 20,
-        role: role || undefined,
-        email_contains: search || undefined,
-        is_active: status === "" ? undefined : status === "active",
-        sort_by: "created_at",
-        sort_order: "desc",
-      });
-
-      setUsers(data.items || data);
-    } catch (err) {
-      console.log(err.response?.data);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const toggleSidebar = () => setSidebarOpen((prev) => !prev);
+  const filteredUsers = useMemo(() => {
+    return users.filter((u) => {
+      const matchSearch = !search || u.name.includes(search) || u.email.includes(search);
+      const matchRole = !role || u.role === role;
+      const matchStatus = !status || u.status === status;
+      return matchSearch && matchRole && matchStatus;
+    });
+  }, [users, search, role, status]);
 
   const toggleTheme = () => {
     const newTheme = theme === "light" ? "dark" : "light";
@@ -51,23 +34,13 @@ export default function UsersAdmin() {
     document.documentElement.setAttribute("data-theme", newTheme);
   };
 
-  // ✅ استدعاء البيانات
-  useEffect(() => {
-    console.log("MODAL STATE:", open);
-    fetchUsers();
-  }, [role, search, status, open]);
-
   return (
     <>
-      <div className={styles["sidebar-overlay"]} />
-
-      <Sidebar />
-
       <div className={styles["main"]}>
         <Topbar
           toggleSidebar={toggleSidebar}
           toggleTheme={toggleTheme}
-          onOpenModal={() => setOpen(true)}
+          onOpenModal={() => setModalOpen(true)}
         />
 
         <div className={styles["content"]}>
@@ -79,11 +52,7 @@ export default function UsersAdmin() {
             onStatusFilter={setStatus}
           />
 
-          {loading ? (
-            <p style={{ padding: 20 }}>جارٍ تحميل المستخدمين...</p>
-          ) : (
-            <UsersTable users={users} setUsers={setUsers} />
-          )}
+          <UsersTable users={filteredUsers} setUsers={setUsers} />
         </div>
 
         <footer
@@ -101,12 +70,9 @@ export default function UsersAdmin() {
       </div>
 
       <AddUserModal
-        isOpen={open}
-        onClose={() => setOpen(false)}
-        onAddUser={() => {
-          // مؤقتاً
-          console.log("add user");
-        }}
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        onAddUser={(newUser) => setUsers((prev) => [newUser, ...prev])}
       />
     </>
   );

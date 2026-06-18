@@ -1,17 +1,17 @@
 ﻿import { useState } from "react";
 import styles from "../assets/css/StudentsPage.module.css";
 import FiltersBar from "../components/studentAdmin/FiltersBar";
-import Sidebar from "../components/studentAdmin/Sidebar";
 import StatsMini from "../components/studentAdmin/StatsMini";
 import StudentsTable from "../components/studentAdmin/StudentsTable";
 import Topbar from "../components/studentAdmin/Topbar";
 import { students as initialStudents } from "../data/students";
+import { useOutletContext } from "react-router-dom";
 
 export default function StudentsPage() {
   const [data] = useState(initialStudents);
   const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const { open: openSidebar } = useOutletContext();
 
   const filtered = data.filter((s) => {
     const matchStatus = filter === "all" || s.status === filter;
@@ -23,18 +23,8 @@ export default function StudentsPage() {
 
   return (
     <>
-      <div
-        className={`sidebar-overlay ${isSidebarOpen ? "active" : ""}`}
-        onClick={() => setIsSidebarOpen(false)}
-      />
-
-      <Sidebar
-        isOpen={isSidebarOpen}
-        onClose={() => setIsSidebarOpen(false)}
-      />
-
       <div className={styles["main"]}>
-        <Topbar onMenuClick={() => setIsSidebarOpen(true)} />
+        <Topbar onMenuClick={openSidebar} />
 
         <div className={styles["content"]}>
           <StatsMini students={data} />

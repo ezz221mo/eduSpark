@@ -1,8 +1,7 @@
 import { useState } from "react";
 import styles from "../assets/css/admin.module.css";
-import Sidebar from "../components/layout/Sidebar";
 import Topbar from "../components/layout/Topbar";
-import { useSidebar } from "../hooks/useSidebar";
+import { useOutletContext } from "react-router-dom";
 
 const Section = ({ title, icon, children }) => (
   <div style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "var(--radius)", padding: 24, boxShadow: "var(--shadow)", marginBottom: 20 }}>
@@ -60,7 +59,7 @@ const Toggle = ({ label, desc, checked, onChange }) => (
 );
 
 export default function Settings() {
-  const { isOpen, toggleSidebar, closeSidebar } = useSidebar();
+  const { toggle: toggleSidebar } = useOutletContext();
   const [general, setGeneral] = useState({ siteName: "ZED", lang: "ar", timezone: "Asia/Riyadh" });
   const [notif, setNotif] = useState({ email: true, push: true, newUser: false, newCourse: true });
   const [sec, setSec] = useState({ twoFactor: false, sessionTimeout: "30", loginAlert: true });
@@ -73,8 +72,6 @@ export default function Settings() {
 
   return (
     <>
-      <Sidebar isOpen={isOpen} closeSidebar={closeSidebar} />
-
       <div className={styles["main"]}>
         <Topbar toggleSidebar={toggleSidebar} />
 

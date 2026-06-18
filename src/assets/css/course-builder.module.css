@@ -30,26 +30,6 @@
   --shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.6);
 }
-*,
-*::before,
-*::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-html {
-  scroll-behavior: smooth;
-}
-body {
-  font-family: "Cairo", sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  display: flex;
-  min-height: 100vh;
-  direction: rtl;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
 
 @keyframes fadeUp {
   from {

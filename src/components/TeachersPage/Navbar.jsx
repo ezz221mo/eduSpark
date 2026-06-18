@@ -4,9 +4,9 @@ import styles from "../../assets/css/style.module.css"
 
 const links = [
   { label: "الرئيسية", path: "/", icon: "fas fa-home" },
-  { label: "الصوت", path: "/VoicePage", icon: "fas fa-microphone" },
-  { label: "الدورات", path: "/Courses", icon: "fas fa-book" },
-  { label: "المساعد الذكي", path: "/Sparky", icon: "fas fa-robot" },
+  { label: "الصوت", path: "/voice", icon: "fas fa-microphone" },
+  { label: "الدورات", path: "/courses", icon: "fas fa-book" },
+  { label: "المساعد الذكي", path: "/sparky", icon: "fas fa-robot" },
   { label: "المعلمون", path: "/teachers" },
 ];
 
@@ -40,7 +40,7 @@ export default function Navbar() {
         {/* Special Button */}
         <button
           className={styles["voice-btn"]}
-          onClick={() => navigate("/VoicePage")}
+          onClick={() => navigate("/voice")}
         >
           <i className="fas fa-microphone"></i> المساعد الصوتي
         </button>

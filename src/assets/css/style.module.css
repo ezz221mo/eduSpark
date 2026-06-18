@@ -40,25 +40,6 @@
 }
 
        /* --- Global Styles --- */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-body{
-direction: rtl;
-text-align: right;
-}
-body {
-    background-color: var(--bg-main);
-    color: var(--text-main); /* تعديل: ليكون النص واضحاً حسب الثيم */
-    overflow-x: hidden;
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.6;
-    direction: rtl;
-    
-
-}
 
 /* --- Navbar --- */
 nav {
@@ -240,7 +221,7 @@ nav {
         .success-card {
             position: absolute;
             bottom: 30px;
-            left: -30px;
+            left: 10px;
             background: white;
             padding: 10px 25px;
             border-radius: 15px;
@@ -1025,6 +1006,28 @@ nav {
     color: var(--dark-green);
 }
 
+@media (max-width: 992px) {
+    .menu-toggle {
+        display: block;
+    }
+    .nav-links {
+        display: none;
+    }
+    .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        background: var(--bg-card, #fff);
+        padding: 16px 20px;
+        gap: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        z-index: 999;
+    }
+}
+
 
 
 
@@ -1275,8 +1278,6 @@ nav {
 
         /* Main Container */
         .container {
-
-            max-width: 900px;
             margin: 40px auto;
             padding: 0 20px;
         }
@@ -1579,7 +1580,6 @@ nav {
 
         /* Main Container */
         .container {
-            max-width: 800px;
             margin: 60px auto;
             padding: 0 20px;
             text-align: center;
@@ -1845,7 +1845,6 @@ nav {
        
         /* Main Container */
         .container {
-            max-width: 1200px;
             margin: 0 auto;
             padding: 40px 20px;
         }

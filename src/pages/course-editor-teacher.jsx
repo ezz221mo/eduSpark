@@ -1,12 +1,13 @@
-import { useState } from "react";
-import Sidebar from "../components/course-editor-teacher/Sidebar";
+import TeacherSidebar from "../components/layout/TeacherSidebar";
+import { useMobileMenu } from "../hooks/useMobileMenu";
 import Topbar from "../components/course-editor-teacher/Topbar";
 import StatsStrip from "../components/course-editor-teacher/StatsStrip";
 import SectionCard from "../components/course-editor-teacher/SectionCard";
-import useCourse from "../hooks/useCourse";
+
 import CourseHero from "../components/course-editor-teacher/CourseHero";
 import Footer from "../components/course-editor-teacher/Footer";
 import styles from "../assets/css/course-editor-teacher.module.css";
+import useCourses from "../hooks/useCourses";
 
 export default function CourseEdit() {
   const {
@@ -15,33 +16,15 @@ export default function CourseEdit() {
     assignments,
     addLecture,
     deleteItem
-  } = useCourse();
+  } = useCourses();
 
-  // حالة فتح/إغلاق السايدبار
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-
-  function openSidebar() {
-    setIsSidebarOpen(true);
-  }
-
-  function closeSidebar() {
-    setIsSidebarOpen(false);
-  }
+  const { isOpen: isSidebarOpen, open: openSidebar, close: closeSidebar } = useMobileMenu();
 
   return (
     <>
       <div className={styles["toast-container"]} id="toastC"></div>
 
-      {/* ✅ إصلاح onClick */}
-      <div
-        className={`sidebar-overlay ${isSidebarOpen ? "active" : ""}`}
-        onClick={closeSidebar}
-      ></div>
-
-      <Sidebar
-        isOpen={isSidebarOpen}
-        onClose={closeSidebar}
-      />
+      <TeacherSidebar isOpen={isSidebarOpen} onClose={closeSidebar} />
 
       <div className={styles["main"]}>
         <Topbar onMenuClick={openSidebar} />

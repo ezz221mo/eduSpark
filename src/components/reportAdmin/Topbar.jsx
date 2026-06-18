@@ -1,10 +1,6 @@
 import styles from "../../assets/css/ReportsPage.module.css"
 
-export default function Topbar() {
-  const toggleSidebar = () => {
-    document.getElementById("sidebar")?.classList.toggle("open");
-  };
-
+export default function Topbar({ onMenuClick }) {
   const toggleTheme = () => {
     const isDark = document.body.getAttribute("data-theme") === "dark";
     document.body.setAttribute("data-theme", isDark ? "" : "dark");
@@ -13,7 +9,7 @@ export default function Topbar() {
   return (
     <header className={styles["topbar"]}>
       <div className={styles["topbar-left"]}>
-        <button className={styles["hamburger"]} onClick={toggleSidebar}>
+        <button className={styles["hamburger"]} onClick={onMenuClick}>
           <span></span>
           <span></span>
           <span></span>

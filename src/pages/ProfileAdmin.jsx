@@ -1,8 +1,7 @@
 import { useState } from "react";
 import styles from "../assets/css/admin.module.css";
-import Sidebar from "../components/layout/Sidebar";
 import Topbar from "../components/layout/Topbar";
-import { useSidebar } from "../hooks/useSidebar";
+import { useOutletContext } from "react-router-dom";
 
 const stats = [
   { icon: "👥", label: "المستخدمون", value: "2,340" },
@@ -12,7 +11,7 @@ const stats = [
 ];
 
 export default function ProfileAdmin() {
-  const { isOpen, toggleSidebar, closeSidebar } = useSidebar();
+  const { toggle: toggleSidebar } = useOutletContext();
   const [editMode, setEditMode] = useState(false);
   const [form, setForm] = useState({
     name:  "أحمد الإداري",
@@ -27,8 +26,6 @@ export default function ProfileAdmin() {
 
   return (
     <>
-      <Sidebar isOpen={isOpen} closeSidebar={closeSidebar} />
-
       <div className={styles["main"]}>
         <Topbar toggleSidebar={toggleSidebar} />
 

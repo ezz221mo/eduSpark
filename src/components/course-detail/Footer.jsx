@@ -20,7 +20,7 @@ const Footer = () => {
           <ul>
             <li><a href="/courses">الكورسات</a></li>
             <li><a href="/teachers">المعلمون</a></li>
-            <li><a href="/Sparky">المساعد الذكي</a></li>
+            <li><a href="/sparky">المساعد الذكي</a></li>
           </ul>
         </div>
 

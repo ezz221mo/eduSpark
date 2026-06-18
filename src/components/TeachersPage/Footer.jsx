@@ -1,4 +1,4 @@
-import styles from "../../assets/css/style.module.css"
+import styles from "../../assets/css/style.module.css";
 const footerLinks = [
   {
     title: "المنصة",
@@ -62,7 +62,7 @@ export default function Footer() {
           <h4>الدعم</h4>
 
           <ul className={styles["contact-info"]}>
-            <li><i className="fas fa-envelope" /> hello@eduspark.com</li>
+            <li><i className="fas fa-envelope" /> hello@zed.com</li>
             <li><i className="fas fa-phone" /> +1 (555) 000-1234</li>
             <li><i className="fas fa-map-marker-alt" /> Silicon Valley, CA</li>
           </ul>
@@ -72,12 +72,12 @@ export default function Footer() {
 
       {/* Bottom */}
       <div className={styles["footer-bottom"]}>
-        <p>© 2026 منصة EduSpark. جميع الحقوق محفوظة.</p>
+        <p>© 2026 منصة Zed. جميع الحقوق محفوظة.</p>
 
         <div className={styles["footer-bottom-links"]}>
-          <a href="/privacy">سياسة الخصوصية</a>
-          <a href="/terms">شروط الخدمة</a>
-          <a href="/cookies">سياسة ملفات تعريف الارتباط</a>
+          <a href="/settings">سياسة الخصوصية</a>
+          <a href="/settings">شروط الخدمة</a>
+          <a href="/settings">سياسة ملفات تعريف الارتباط</a>
         </div>
       </div>
     </footer>

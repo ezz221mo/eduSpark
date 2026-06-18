@@ -8,24 +8,6 @@
             --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-                 width: calc(100vw - var(--sidebar-w));
-
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--primary-dark);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            direction: ltr; /* English Direction */
-            padding: 20px;
-        }
 
         /* Top Home Button */
         .back-home {

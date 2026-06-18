@@ -1,4 +1,4 @@
-import styles from "../../assets/css/TeacherPage.module.css"
+import styles from "../../assets/css/TeacherPage.module.css";
 export default function Footer() {
   const platformLinks = [
     "الدورات",
@@ -15,7 +15,7 @@ export default function Footer() {
   ];
 
   const supportInfo = [
-    { icon: "fas fa-envelope", text: "hello@eduspark.com" },
+    { icon: "fas fa-envelope", text: "hello@zed.com" },
     { icon: "fas fa-phone", text: "+966 55 000 1234" },
     { icon: "fas fa-map-marker-alt", text: "الرياض، المملكة العربية السعودية" },
   ];

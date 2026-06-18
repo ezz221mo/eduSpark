@@ -8,7 +8,7 @@ export default function Sidebar() {
   return (
     <>
       <aside className={styles["sidebar"]} id="sidebar">
-        <Link to="/index" className={styles["sidebar-logo"]}>
+        <Link to="/" className={styles["sidebar-logo"]}>
           <div className={styles["logo-box"]}>Z</div>
           <span className={styles["logo-name"]}>Z<span>ED</span></span>
         </Link>
@@ -27,21 +27,21 @@ export default function Sidebar() {
           <Link to="#" className={styles["nav-item"]}>
             <span className={styles["nav-icon"]}>📅</span> الجدول
           </Link>
-          <Link to="/Sparky" className={`${styles["nav-item"]} ${isActive("/Sparky") ? styles["active"] : ""}`}>
+          <Link to="/sparky" className={`${styles["nav-item"]} ${isActive("/sparky") ? styles["active"] : ""}`}>
             <span className={styles["nav-icon"]}>🤖</span> المساعد الذكي
           </Link>
-          <Link to="/Schedule" className={`${styles["nav-item"]} ${isActive("/Schedule") ? styles["active"] : ""}`}>
+          <Link to="/schedule" className={`${styles["nav-item"]} ${isActive("/schedule") ? styles["active"] : ""}`}>
             <span className={styles["nav-icon"]}>📅</span> الجدول
           </Link>
         </div>
 
         <div className={styles["sidebar-section"]}>
           <div className={styles["sidebar-label"]}>الأدوات</div>
-          <Link to="/Messages" className={`${styles["nav-item"]} ${isActive("/Messages") ? styles["active"] : ""}`}>
+          <Link to="/messages" className={`${styles["nav-item"]} ${isActive("/messages") ? styles["active"] : ""}`}>
             <span className={styles["nav-icon"]}>💬</span> الرسائل
             <span className={styles["nav-badge"]}>5</span>
           </Link>
-          <Link to="/Library" className={`${styles["nav-item"]} ${isActive("/Library") ? styles["active"] : ""}`}>
+          <Link to="/library" className={`${styles["nav-item"]} ${isActive("/library") ? styles["active"] : ""}`}>
             <span className={styles["nav-icon"]}>📖</span> المكتبة
           </Link>
           <Link to="/CreateLesson" className={`${styles["nav-item"]} ${isActive("/CreateLesson") ? styles["active"] : ""}`}>
@@ -50,7 +50,7 @@ export default function Sidebar() {
           <Link to="/courseBuilder" className="nav-item active">
             <span className={styles["nav-icon"]}>📐</span> منهج الكورس
           </Link>
-          <Link to="/Settings" className={`${styles["nav-item"]} ${isActive("/Settings") ? styles["active"] : ""}`}>
+          <Link to="/settings" className={`${styles["nav-item"]} ${isActive("/settings") ? styles["active"] : ""}`}>
             <span className={styles["nav-icon"]}>⚙️</span> الإعدادات
           </Link>
           <Link to="/AboutUs" className={`${styles["nav-item"]} ${isActive("/AboutUs") ? styles["active"] : ""}`}>

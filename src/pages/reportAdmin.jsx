@@ -1,37 +1,19 @@
-﻿import { useState } from "react";
-import styles from "../assets/css/ReportsPage.module.css";
+﻿import styles from "../assets/css/ReportsPage.module.css";
 import CoursesTable from "../components/reportAdmin/CoursesTable";
 import RevenueChart from "../components/reportAdmin/RevenueChart";
-import Sidebar from "../components/reportAdmin/Sidebar";
 import StatsCards from "../components/reportAdmin/StatsCards";
 import Topbar from "../components/reportAdmin/Topbar";
 import UsersChart from "../components/reportAdmin/UsersChart";
 import UsersGrowthChart from "../components/reportAdmin/UsersGrowthChart";
+import { useOutletContext } from "react-router-dom";
 
 export default function ReportsPage() {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-
-  function openSidebar() {
-    setIsSidebarOpen(true);
-  }
-
-  function closeSidebar() {
-    setIsSidebarOpen(false);
-  }
+  const { open } = useOutletContext();
 
   return (
     <>
-      {/* Overlay */}
-      <div
-        className={`sidebar-overlay ${isSidebarOpen ? "active" : ""}`}
-        onClick={closeSidebar}
-      ></div>
-
-      {/* Sidebar */}
-      <Sidebar isOpen={isSidebarOpen} onClose={closeSidebar} />
-
       <div className={styles["main"]}>
-        <Topbar onMenuClick={openSidebar} />
+        <Topbar onMenuClick={open} />
 
         <div className={styles["content"]}>
 

@@ -38,10 +38,10 @@ export default function Footer() {
         <div className={styles["footer-col"]}>
           <h4>المنصة</h4>
           <ul>
-            <li onClick={() => navigate("/Courses")}>الدورات</li>
+            <li onClick={() => navigate("/courses")}>الدورات</li>
             <li onClick={() => navigate("/students")}>الطلاب</li>
-            <li onClick={() => navigate("/Sparky")}>المساعد الذكي</li>
-            <li onClick={() => navigate("/Schedule")}>الجدول الدراسي</li>
+            <li onClick={() => navigate("/sparky")}>المساعد الذكي</li>
+            <li onClick={() => navigate("/schedule")}>الجدول الدراسي</li>
           </ul>
         </div>
 
@@ -52,7 +52,7 @@ export default function Footer() {
             <li>من نحن</li>
             <li>المدونة</li>
             <li>قصص النجاح</li>
-            <li onClick={() => navigate("/Messages")}>تواصل معنا</li>
+            <li onClick={() => navigate("/messages")}>تواصل معنا</li>
           </ul>
         </div>
 

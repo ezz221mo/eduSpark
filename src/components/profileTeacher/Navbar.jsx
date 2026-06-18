@@ -10,14 +10,14 @@ export default function Navbar({ onMenu }) {
 
       <ul className={styles["nav-links"]}>
         <li><Link to="/"><i className="fas fa-home" /> الرئيسية</Link></li>
-        <li><Link to="/Courses"><i className="fas fa-book" /> الدورات</Link></li>
+        <li><Link to="/courses"><i className="fas fa-book" /> الدورات</Link></li>
         <li>
-          <Link to="/Sparky">
+          <Link to="/sparky">
             <i className="fas fa-robot" /> المساعد الذكي{" "}
             <span className={styles["nav-badge"]}>جديد</span>
           </Link>
         </li>
-        <li><Link to="/VoicePage"><i className="fas fa-microphone" /> المساعد الصوتي</Link></li>
+        <li><Link to="/voice"><i className="fas fa-microphone" /> المساعد الصوتي</Link></li>
         <li>
           <Link to="/teachers" className={styles["active"]}>
             <i className="fas fa-chalkboard-teacher" /> المعلمون
@@ -27,7 +27,7 @@ export default function Navbar({ onMenu }) {
         <li>
           <button
             className={styles["nav-ask-sparky"]}
-            onClick={() => (window.location.href = "/Sparky")}
+            onClick={() => (window.location.href = "/sparky")}
           >
             🤖 اسأل سباركي
           </button>

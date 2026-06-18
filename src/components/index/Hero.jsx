@@ -22,7 +22,7 @@ const Hero = () => {
       </div>
 
       <div className={styles["hero-image"]}>
-        <img src="/images/2223.jpg" alt="students" />
+        <img src="/images/2223.avif" alt="students" />
         <div className={styles["success-card"]}>
                 <div className={styles["success-icon"]}>
                     <i className="fas fa-check"></i></div>

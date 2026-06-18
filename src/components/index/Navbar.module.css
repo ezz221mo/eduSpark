@@ -1,0 +1,125 @@
+/* ===== Navbar wrapper ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 5%;
+  background: var(--bg-card, #fff);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  direction: rtl;
+}
+
+/* ===== Logo ===== */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--text-main, #1a1a1a);
+  text-decoration: none;
+}
+
+.logoBox {
+  background: var(--primary-green, #2ecc71);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-weight: 800;
+}
+
+/* ===== Desktop nav links ===== */
+.navLinks {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.navLinks a {
+  text-decoration: none;
+  color: var(--text-muted, #555);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navLinks a:hover {
+  color: var(--primary-green, #2ecc71);
+}
+
+/* ===== Get Started button ===== */
+.getStarted {
+  background: var(--primary-green, #2ecc71) !important;
+  color: #fff !important;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.getStarted:hover {
+  background: var(--primary-green-dark, #27ae60) !important;
+  transform: translateY(-1px);
+}
+
+/* ===== Hamburger (hidden on desktop) ===== */
+.menuToggle {
+  display: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: var(--primary-green, #2ecc71);
+  padding: 4px 8px;
+  border-radius: 6px;
+  line-height: 1;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 992px) {
+  .menuToggle {
+    display: block;
+  }
+
+  .navLinks {
+    display: none;
+  }
+
+  .navLinksOpen {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    background: var(--bg-card, #ffffff);
+    padding: 12px 20px 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    z-index: 999;
+    border-top: 2px solid var(--primary-green, #89b084);
+  }
+
+  .navLinks a {
+    padding: 10px 0;
+    width: 100%;
+    border-bottom: 1px solid var(--border-color, #eee);
+    font-size: 15px;
+  }
+
+  .navLinks a:last-child {
+    border-bottom: none;
+  }
+
+  .getStarted {
+    margin-top: 8px;
+    text-align: center;
+    border-radius: 12px;
+  }
+}

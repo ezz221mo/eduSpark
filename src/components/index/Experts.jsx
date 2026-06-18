@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import ExpertCard from "./ExpertCard";
-import styles from "../../assets/css/style.module.css"
+import styles from "./Experts.module.css";
 
 const experts = [
   {
@@ -9,7 +9,7 @@ const experts = [
     rating: 4.9,
     courses: 15,
     students: 4820,
-    image: "https://via.placeholder.com/300x200",
+    image: "https://i.pravatar.cc/300?img=12",
   },
   {
     name: "د. أحمد علي",
@@ -17,15 +17,15 @@ const experts = [
     rating: 4.7,
     courses: 12,
     students: 3200,
-    image: "https://via.placeholder.com/300x200",
+    image: "https://i.pravatar.cc/300?img=12",
   },
   {
-    name: "د. سارة محمد",
+    name: "د. علي محمد",
     title: "خبيرة تعليم",
     rating: 4.9,
     courses: 18,
     students: 5400,
-    image: "https://via.placeholder.com/300x200",
+    image: "https://i.pravatar.cc/300?img=12",
   },
   {
     name: "د. خالد حسن",
@@ -33,7 +33,7 @@ const experts = [
     rating: 4.8,
     courses: 10,
     students: 4100,
-    image: "/image.png",
+    image: "https://i.pravatar.cc/300?img=12",
   },
 ];
 
@@ -41,16 +41,16 @@ const Experts = () => {
   const navigate = useNavigate();
 
   return (
-    <section className={styles["experts-section"]}>
+    <section className={styles.section}>
 
       <h2>تعلّم من الخبراء</h2>
 
-      <p className={styles["experts-subtitle"]}>
+      <p className={styles.subtitle}>
         معلمونا هم أفضل المتخصصين في مجالاتهم بخبرة عملية واسعة.
       </p>
 
       {/* Experts Grid */}
-      <div className={styles["experts-grid"]}>
+      <div className={styles.grid}>
         {experts.map((expert, index) => (
           <ExpertCard key={index} expert={expert} />
         ))}
@@ -58,7 +58,7 @@ const Experts = () => {
 
       {/* Button */}
       <button
-        className={styles["view-all-btn"]}
+        className={styles.viewAllBtn}
         onClick={() => navigate("/teachers")}
       >
         عرض جميع المعلمين

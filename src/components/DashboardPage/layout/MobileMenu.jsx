@@ -5,11 +5,11 @@ export default function MobileMenu() {
       <div className={styles["mobile-nav-overlay"]} id="mobileOverlay"></div>
 
       <ul className={styles["nav-links-mobile"]} id="navLinksMobile">
-        <li><a href="/index">الرئيسية</a></li>
-        <li><a href="/Courses">الكورسات</a></li>
-        <li><a href="/Sparky">مساعد الذكاء</a></li>
-        <li><a href="/VoicePage">المساعد الصوتي</a></li>
-        <li><a href="/TeachersPage">المعلمين</a></li>
+        <li><a href="/">الرئيسية</a></li>
+        <li><a href="/courses">الكورسات</a></li>
+        <li><a href="/sparky">مساعد الذكاء</a></li>
+        <li><a href="/voice">المساعد الصوتي</a></li>
+        <li><a href="/teachers">المعلمين</a></li>
         <li><a href="/UsersAdmin" className={styles["active"]}>لوحة التحكم</a></li>
       </ul>
     </>
