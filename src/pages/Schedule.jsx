@@ -1,7 +1,6 @@
-import { useState } from "react";
 import styles from "../assets/css/TeacherDashboard.module.css";
-import Sidebar from "../components/TeacherDashboard/Sidebar";
 import Topbar from "../components/TeacherDashboard/Topbar";
+import { useOutletContext } from "react-router-dom";
 
 const DAYS = ["الخميس", "الأربعاء", "الثلاثاء", "الاثنين", "الأحد"];
 const HOURS = ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00"];
@@ -27,14 +26,13 @@ const LEGEND = [
 ];
 
 export default function Schedule() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { toggle } = useOutletContext();
 
   return (
-    <div className={styles["app-layout"]}>
-      <Sidebar />
+    <>
 
       <div className={styles["main"]}>
-        <Topbar onToggleSidebar={() => setSidebarOpen((v) => !v)} />
+        <Topbar onToggleSidebar={toggle} />
 
         <div className={styles["content"]}>
           {/* Header */}
@@ -105,6 +103,6 @@ export default function Schedule() {
           © 2026 ZED. جميع الحقوق محفوظة.
         </footer>
       </div>
-    </div>
+    </>
   );
 }

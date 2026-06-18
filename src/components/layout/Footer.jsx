@@ -5,7 +5,7 @@ const Footer = () => {
     <footer>
       <div className={styles["footer-top"]}>
         <div>
-          <a href="/index" className={styles["f-logo"]}>
+          <a href="/" className={styles["f-logo"]}>
             <div className={styles["f-logo-box"]}>Z</div>
             <span className={styles["f-logo-name"]}>Z<span>ED</span></span>
           </a>
@@ -23,9 +23,9 @@ const Footer = () => {
         <div className={styles["footer-col"]}>
           <h4>المنصة</h4>
           <ul>
-            <li><a href="/Courses">الدورات</a></li>
+            <li><a href="/courses">الدورات</a></li>
             <li><a href="/TeachersPage">المعلمون</a></li>
-            <li><a href="/Sparky">المساعد الذكي</a></li>
+            <li><a href="/sparky">المساعد الذكي</a></li>
             <li><a href="#">مسار التعلم</a></li>
           </ul>
         </div>

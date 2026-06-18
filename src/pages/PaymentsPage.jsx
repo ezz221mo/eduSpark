@@ -1,4 +1,3 @@
-import Sidebar from "../components/layout/Sidebar";
 
 const PAYMENTS = [
   { id: "#PAY-001", user: "أحمد محمد", course: "رياضيات — الصف الأول", amount: "150 ريال", date: "2026-03-01", status: "مكتمل" },
@@ -12,10 +11,7 @@ const statusColor = { "مكتمل": "#10b981", "معلق": "#f59e0b", "مرفو�
 
 export default function PaymentsPage() {
   return (
-    <div style={{ display: "flex", minHeight: "100vh", background: "var(--bg, #f9f8f3)", fontFamily: "'Cairo', sans-serif" }}>
-      <Sidebar />
-
-      <div style={{ flex: 1, padding: "32px 28px" }}>
+    <div style={{ flex: 1, padding: "32px 28px", fontFamily: "'Cairo', sans-serif" }}>
         <div style={{ marginBottom: 28 }}>
           <h1 style={{ fontSize: 22, fontWeight: 900 }}>المدفوعات 💳</h1>
           <p style={{ fontSize: 13, color: "#6b7280", marginTop: 4 }}>إدارة وتتبع جميع المعاملات المالية</p>
@@ -64,6 +60,5 @@ export default function PaymentsPage() {
           </table>
         </div>
       </div>
-    </div>
   );
 }

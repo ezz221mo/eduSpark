@@ -2,8 +2,6 @@
 import { useState } from "react";
 import TeachersGrid from "../components/TeachersPage/TeachersGrid";
 import SearchFilter from "../components/TeachersPage/SearchFilter";
-import Navbar from "../components/TeachersPage/Navbar";
-import Footer from "../components/TeachersPage/Footer";
 import styles from "../assets/css/style.module.css"
 import { teachersData } from "../data/teachers";
 export default function TeachersPage() {
@@ -20,7 +18,6 @@ export default function TeachersPage() {
 
   return (
     <>
-    <Navbar />
     <div className={styles["container"]}>
       {/* Header */}
       <div className={styles["page-header"]}>
@@ -34,7 +31,6 @@ export default function TeachersPage() {
       {/* Grid */}
       <TeachersGrid teachers={filtered} />
     </div>
-    <Footer />
     </>
   );
 }

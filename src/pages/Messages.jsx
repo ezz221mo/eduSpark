@@ -1,6 +1,6 @@
 import { useState } from "react";
-import Sidebar from "../components/TeacherDashboard/Sidebar";
 import Topbar from "../components/TeacherDashboard/Topbar";
+import { useOutletContext } from "react-router-dom";
 import styles from "../assets/css/TeacherDashboard.module.css";
 
 const CONVERSATIONS = [
@@ -33,6 +33,7 @@ export default function Messages() {
   const [active, setActive] = useState(CONVERSATIONS[0]);
   const [input, setInput] = useState("");
   const [threads, setThreads] = useState(MESSAGES);
+  const { toggle } = useOutletContext();
 
   const send = () => {
     const text = input.trim();
@@ -46,10 +47,8 @@ export default function Messages() {
 
   return (
     <>
-      <Sidebar />
-
       <div className={styles["main"]}>
-        <Topbar onToggleSidebar={() => {}} />
+        <Topbar onToggleSidebar={toggle} />
 
         <div className={styles["content"]} style={{ padding: 0 }}>
           <div style={{ display: "grid", gridTemplateColumns: "300px 1fr", height: "calc(100vh - 66px - 57px)" }}>

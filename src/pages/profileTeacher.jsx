@@ -14,7 +14,7 @@ export default function TeacherPage() {
 
   return (
     <>
-      <Navbar onMenu={() => setMobileOpen(true)} />
+      {/* <Navbar onMenu={() => setMobileOpen(true)} /> */}
       <div className={styles["mobile-nav-overlay"]} id="mobileOverlay"></div>
 
       {/* <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} /> */}
@@ -29,7 +29,7 @@ export default function TeacherPage() {
         </main>
       </div>
 
-      <Footer />
+      {/* <Footer /> */}
     </>
   );
 }

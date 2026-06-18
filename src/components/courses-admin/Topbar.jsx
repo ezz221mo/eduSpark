@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import styles from "../../assets/css/courses-admin.module.css";
 
-const Topbar = () => {
+const Topbar = ({ onMenuClick }) => {
   const [theme, setTheme] = useState("");
 
   useEffect(() => {
@@ -12,16 +12,10 @@ const Topbar = () => {
     setTheme(prev => prev === "dark" ? "" : "dark");
   };
 
-  const toggleSidebar = () => {
-    ["sidebar","overlay","hamburger"].forEach(id => 
-      document.getElementById(id)?.classList.toggle("open")
-    );
-  };
-
   return (
     <header className={styles["topbar"]}>
       <div className={styles["topbar-left"]}>
-        <button className={styles["hamburger"]} id="hamburger" onClick={toggleSidebar}>
+        <button className={styles["hamburger"]} onClick={onMenuClick}>
           <span></span><span></span><span></span>
         </button>
         <span className={styles["page-title"]}>📚 إدارة الدورات</span>

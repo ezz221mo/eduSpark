@@ -13,7 +13,7 @@ import { user, courses, events, articles } from "../data/studentHome";
 export default function StudentHomePage() {
   return (
     <>
-      <NavBar />
+      {/* <NavBar /> */}
 
       <div className={styles["container"]}>
         <WelcomeSection user={user} />
@@ -30,7 +30,7 @@ export default function StudentHomePage() {
         <DiscoverSection />
       </div>
 
-      <Footer />
+      {/* <Footer /> */}
     </>
   );
 }

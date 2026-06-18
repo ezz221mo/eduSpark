@@ -28,22 +28,6 @@
   --muted: #9ca3af;
   --border: #1f2937;
 }
-*,
-*::before,
-*::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-body {
-  font-family: "Cairo", "Segoe UI", sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  display: flex;
-  min-height: 100vh;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
 @keyframes fadeUp {
   from {
     opacity: 0;

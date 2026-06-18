@@ -1,11 +1,11 @@
-import styles from "../../assets/css/style.module.css"
+import styles from "../../assets/css/style.module.css";
 const Footer = () => {
   return (
     <footer>
       <div className={styles["footer-container"]}>
         <div className={styles["footer-column"]}>
           <div className={styles["footer-logo"]}>
-            <span className={styles["footer-logo-icon"]}>E</span> EduSpark
+            <span className={styles["footer-logo-icon"]}>E</span> Zed
           </div>
 
           <p className={styles["footer-description"]}>
@@ -43,7 +43,7 @@ const Footer = () => {
         <div className={styles["footer-column"]}>
           <h4>الدعم الفني</h4>
           <ul className={styles["contact-info"]}>
-            <li><i className="fas fa-envelope"></i> hello@eduspark.com</li>
+            <li><i className="fas fa-envelope"></i> hello@zed.com</li>
             <li><i className="fas fa-phone"></i> +1 (555) 000-1234</li>
             <li><i className="fas fa-map-marker-alt"></i> سيليكون فالي، كاليفورنيا</li>
           </ul>
@@ -51,7 +51,7 @@ const Footer = () => {
       </div>
 
       <div className={styles["footer-bottom"]}>
-        <p>© 2026 EduSpark Platform. جميع الحقوق محفوظة.</p>
+        <p>© 2026 Zed Platform. جميع الحقوق محفوظة.</p>
 
         <div className={styles["footer-bottom-links"]}>
           <a href="#">سياسة الخصوصية</a>

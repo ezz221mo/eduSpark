@@ -29,27 +29,6 @@
   --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
 }
 
-*,
-*::before,
-*::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
-body {
-  font-family: "Cairo", "Segoe UI", sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  display: flex;
-  min-height: 100vh;
-  overflow-x: hidden;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
 
 @keyframes fadeUp {
   from {
@@ -288,8 +267,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-    width: calc(80vw - var(--sidebar-w));
-
+  width: calc(100vw - var(--sidebar-w));
 }
 
 .topbar {

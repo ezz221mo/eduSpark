@@ -1,8 +1,7 @@
 import { useState } from "react";
 import styles from "../assets/css/admin.module.css";
-import Sidebar from "../components/layout/Sidebar";
 import Topbar from "../components/layout/Topbar";
-import { useSidebar } from "../hooks/useSidebar";
+import { useOutletContext } from "react-router-dom";
 
 const LOGS = [
   { id: 1,  time: "2026-03-05 09:14", level: "info",    user: "أحمد الإداري",  action: "تسجيل دخول ناجح",                ip: "192.168.1.10" },
@@ -26,7 +25,7 @@ const levelColor = {
 const levelLabel = { info: "معلومات", warning: "تحذير", error: "خطأ" };
 
 export default function SystemLogs() {
-  const { isOpen, toggleSidebar, closeSidebar } = useSidebar();
+  const { toggle: toggleSidebar } = useOutletContext();
   const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
 
@@ -38,8 +37,6 @@ export default function SystemLogs() {
 
   return (
     <>
-      <Sidebar isOpen={isOpen} closeSidebar={closeSidebar} />
-
       <div className={styles["main"]}>
         <Topbar toggleSidebar={toggleSidebar} />
 

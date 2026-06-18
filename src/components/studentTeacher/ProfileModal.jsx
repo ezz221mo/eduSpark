@@ -115,7 +115,7 @@ export default function ProfileModal({
           <button
             className={styles["btn-submit"]}
             onClick={() =>
-              navigate(`/Messages?to=${encodeURIComponent(student.name)}`)
+              navigate(`/messages?to=${encodeURIComponent(student.name)}`)
             }
           >
             💬 مراسلة

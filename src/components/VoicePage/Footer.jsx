@@ -1,4 +1,4 @@
-import styles from "../../assets/css/style.module.css"
+import styles from "../../assets/css/style.module.css";
 const socialLinks = [
   { icon: "fab fa-instagram", url: "#" },
   { icon: "fab fa-twitter", url: "#" },
@@ -21,7 +21,7 @@ const companyLinks = [
 ];
 
 const supportInfo = [
-  { icon: "fas fa-envelope", text: "hello@eduspark.com" },
+  { icon: "fas fa-envelope", text: "hello@zed.com" },
   { icon: "fas fa-phone", text: "+1 (555) 000-1234" },
   { icon: "fas fa-map-marker-alt", text: "وادي السيليكون، كاليفورنيا" },
 ];
@@ -35,7 +35,7 @@ export default function Footer() {
         {/* Logo Section */}
         <div className={styles["footer-column"]}>
           <div className={styles["footer-logo"]}>
-            <span className={styles["footer-logo-icon"]}>E</span> إيفولف
+            <span className={styles["footer-logo-icon"]}>E</span> ZED
           </div>
 
           <p className={styles["footer-description"]}>
@@ -91,7 +91,7 @@ export default function Footer() {
 
       {/* Bottom */}
       <div className={styles["footer-bottom"]}>
-        <p>© 2026 منصة إيفولف. جميع الحقوق محفوظة.</p>
+        <p>© 2026 منصة ZED. جميع الحقوق محفوظة.</p>
 
         <div className={styles["footer-bottom-links"]}>
           <a href="#">سياسة الخصوصية</a>

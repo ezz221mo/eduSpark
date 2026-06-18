@@ -19,8 +19,8 @@ export default function Navbar() {
 
         <div className="nav-links">
           <a href="/"><FaHome /> الرئيسية</a>
-          <a href="/Courses"><FaBook /> الكورسات</a>
-          <a href="/Sparky"><FaRobot /> المساعد الذكي</a>
+          <a href="/courses"><FaBook /> الكورسات</a>
+          <a href="/sparky"><FaRobot /> المساعد الذكي</a>
           <a href="/TeachersPage">المعلمون</a>
           <button className="theme-toggle" onClick={toggleTheme}>
             <FaMoon />
@@ -44,10 +44,10 @@ export default function Navbar() {
             </button>
           </div>
           <a href="/" className="drawer-link">الرئيسية</a>
-          <a href="/Courses" className="drawer-link">الكورسات</a>
-          <a href="/Sparky" className="drawer-link">المساعد الذكي</a>
+          <a href="/courses" className="drawer-link">الكورسات</a>
+          <a href="/sparky" className="drawer-link">المساعد الذكي</a>
           <a href="/TeachersPage" className="drawer-link">المعلمون</a>
-          <a href="/Register" className="drawer-link drawer-cta">ابدأ الآن</a>
+          <a href="/register" className="drawer-link drawer-cta">ابدأ الآن</a>
         </div>
       )}
     </>

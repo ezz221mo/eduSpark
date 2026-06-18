@@ -1,6 +1,6 @@
 import { useState } from "react";
-import Sidebar from "../components/course-editor-teacher/Sidebar";
 import Topbar from "../components/layout/Topbar";
+import { useOutletContext } from "react-router-dom";
 import StatsBanner from "../components/courses-teacher/StatsBanner";
 import FiltersBar from "../components/courses-teacher/FiltersBar";
 import CoursesGrid from "../components/courses-teacher/CoursesGrid";
@@ -68,16 +68,7 @@ export default function TeacherCoursesPage() {
   const [showCreate, setShowCreate] = useState(false);
   const [toastMsg, setToastMsg] = useState(null);
 
-  // Sidebar state
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-
-  function openSidebar() {
-    setIsSidebarOpen(true);
-  }
-
-  function closeSidebar() {
-    setIsSidebarOpen(false);
-  }
+  const { open: openSidebar } = useOutletContext();
 
   const filteredCourses = courses.filter((c) => {
     const matchF = filter === "all" || c.subject === filter;
@@ -103,18 +94,6 @@ export default function TeacherCoursesPage() {
 
   return (
     <>
-      {/* Overlay */}
-      <div
-        className={`sidebar-overlay ${isSidebarOpen ? "active" : ""}`}
-        onClick={closeSidebar}
-      ></div>
-
-      {/* Sidebar */}
-      <Sidebar
-        isOpen={isSidebarOpen}
-        onClose={closeSidebar}
-      />
-
       <div className={styles["main"]}>
         <Topbar
           onCreate={() => setShowCreate(true)}

@@ -6,12 +6,12 @@ export default function NavBar() {
     <nav className={styles["nav-bar"]}>
       <div className={styles["logo"]}>
         <div className={styles["logo-icon"]}>E</div>
-        EduSpark
+        ZED
       </div>
 
       <ul className={styles["nav-links"]}>
         <li><Link to="/">🏠 Home</Link></li>
-        <li><Link to="/Courses">📚 Courses</Link></li>
+        <li><Link to="/courses">📚 Courses</Link></li>
         <li><a href="#articles">📰 Articles</a></li>
       </ul>
     </nav>

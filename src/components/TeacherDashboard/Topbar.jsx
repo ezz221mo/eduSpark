@@ -5,7 +5,7 @@ import { useState } from "react";
 const navItems = [
   { label: "الرئيسية",      icon: "🏠", path: "/TeacherDashboard" },
   { label: "الدورات",       icon: "📚", path: "/TeacherCourses" },
-  { label: "المساعد الذكي", icon: "🤖", path: "/Sparky" },
+  { label: "المساعد الذكي", icon: "🤖", path: "/sparky" },
   { label: "الطلاب",        icon: "🎓", path: "/studentTeacher" },
 ];
 
@@ -71,7 +71,7 @@ export default function Topbar({ onToggleSidebar }) {
         <button
           className={styles["icon-btn"]}
           title="الجدول الدراسي"
-          onClick={() => navigate("/Schedule")}
+          onClick={() => navigate("/schedule")}
         >
           📅
         </button>

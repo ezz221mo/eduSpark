@@ -33,7 +33,7 @@ export default function TeacherCourses() {
       {/* Header */}
       <div className={styles["card-header"]}>
         <h2>دوراتي</h2>
-        <Link className={styles["view-all"]} to="/Courses">
+        <Link className={styles["view-all"]} to="/courses">
           ← عرض الكل
         </Link>
       </div>

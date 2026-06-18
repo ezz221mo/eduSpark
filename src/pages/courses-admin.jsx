@@ -1,38 +1,18 @@
-﻿import { useState } from "react";
-import styles from "../assets/css/courses-admin.module.css";
+﻿import styles from "../assets/css/courses-admin.module.css";
 import CoursesGrid from "../components/courses-admin/CoursesGrid";
 import FiltersBar from "../components/courses-admin/FiltersBar";
-import Sidebar from "../components/courses-admin/Sidebar";
 import StatsMini from "../components/courses-admin/StatsMini";
 import Topbar from "../components/courses-admin/Topbar";
+import { useOutletContext } from "react-router-dom";
 
 const CoursesAdmin = () => {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-
-  function openSidebar() {
-    setIsSidebarOpen(true);
-  }
-
-  function closeSidebar() {
-    setIsSidebarOpen(false);
-  }
+  const { open } = useOutletContext();
 
   return (
     <>
-      {/* Overlay */}
-      <div
-        className={`sidebar-overlay ${isSidebarOpen ? "active" : ""}`}
-        onClick={closeSidebar}
-      ></div>
-
-      {/* Sidebar */}
-      <Sidebar
-        isOpen={isSidebarOpen}
-        onClose={closeSidebar}
-      />
 
       <div className={styles["main"]}>
-        <Topbar onMenuClick={openSidebar} />
+        <Topbar onMenuClick={open} />
 
         <div className={styles["content"]}>
           <StatsMini />

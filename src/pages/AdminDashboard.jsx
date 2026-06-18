@@ -1,5 +1,4 @@
 import Footer from "../components/layout/Footer";
-import Sidebar from "../components/layout/Sidebar";
 import Topbar from "../components/layout/Topbar";
 
 import ActivityFeed from "../components/dashboard/ActivityFeed";
@@ -11,18 +10,16 @@ import QuickActions from "../components/dashboard/QuickActions";
 import StatsRow from "../components/dashboard/StatsRow";
 import UsersTable from "../components/dashboard/UsersTable";
 
-import { useSidebar } from "../hooks/useSidebar";
-
 import { Fragment } from "react/jsx-runtime";
+import { useOutletContext } from "react-router-dom";
 import styles from "../assets/css/admin.module.css";
 export default function AdminDashboard() {
-  const { isOpen, toggleSidebar, closeSidebar } = useSidebar();
+  const { toggle } = useOutletContext();
   return (
     <Fragment>
-      <Sidebar isOpen={isOpen} closeSidebar={closeSidebar} />
 
       <div className={styles["main"]}>
-        <Topbar toggleSidebar={toggleSidebar} />
+        <Topbar toggleSidebar={toggle} />
 
         <div className={styles["content"]}>
           {/* Greeting */}

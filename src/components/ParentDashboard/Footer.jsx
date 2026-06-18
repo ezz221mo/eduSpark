@@ -8,7 +8,7 @@ const Footer = () => {
             <div className={styles["logo-box"]}>
               <i className="fas fa-book-open"></i>
             </div>
-            <span className={styles["logo-text"]}>EduSpark</span>
+            <span className={styles["logo-text"]}>ZED</span>
           </div>
 
           <p className={styles["footer-desc"]}>
@@ -48,7 +48,7 @@ const Footer = () => {
           <ul>
             <li>
               <i className="fas fa-envelope"></i>
-              <a href="mailto:hello@eduspark.com">hello@eduspark.com</a>
+              <a href="mailto:hello@zed.com">hello@zed.com</a>
             </li>
             <li>
               <i className="fas fa-phone"></i>
@@ -63,7 +63,7 @@ const Footer = () => {
       </div>
 
       <div className={styles["footer-bottom"]}>
-        <p>© 2026 EduSpark Platform. جميع الحقوق محفوظة</p>
+        <p>© 2026 Zed Platform. جميع الحقوق محفوظة</p>
         <div className={styles["footer-bottom-links"]}>
           <a href="#">سياسة الخصوصية</a>
           <a href="#">شروط الاستخدام</a>
