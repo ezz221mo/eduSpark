@@ -22,7 +22,7 @@ export const signupUser = async (email, password, role) => {
   params.append("password", password);
   params.append("role", role);
 
-  const response = await axios.post("/auth/signup", params, {
+  const response = await axios.post("/auth/register", params, {
     headers: {
       "Content-Type": "application/x-www-form-urlencoded",
     },

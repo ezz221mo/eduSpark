@@ -1,7 +1,7 @@
 import { useState } from "react";
 import styles from "../assets/css/TeacherDashboard.module.css";
-import Sidebar from "../components/TeacherDashboard/Sidebar";
 import Topbar from "../components/TeacherDashboard/Topbar";
+import { useOutletContext } from "react-router-dom";
 
 const RESOURCES = [
   { id: 1, type: "video",    title: "شرح المعادلات التفاضلية",    subject: "رياضيات", size: "245 MB", date: "2025-02-10", icon: "🎬" },
@@ -28,6 +28,7 @@ export default function Library() {
   const [subject, setSubject] = useState("الكل");
   const [type, setType]       = useState("الكل");
   const [search, setSearch]   = useState("");
+  const { toggle } = useOutletContext();
 
   const visible = RESOURCES.filter((r) => {
     const matchSubject = subject === "الكل" || r.subject === subject;
@@ -38,10 +39,8 @@ export default function Library() {
 
   return (
     <>
-      <Sidebar />
-
       <div className={styles["main"]}>
-        <Topbar onToggleSidebar={() => {}} />
+        <Topbar onToggleSidebar={toggle} />
 
         <div className={styles["content"]}>
           {/* Header */}

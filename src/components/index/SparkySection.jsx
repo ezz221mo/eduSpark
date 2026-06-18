@@ -29,7 +29,7 @@ const SparkySection = () => {
         </ul>
 
         <button
-          onClick={() => navigate("/Sparky")}
+          onClick={() => navigate("/sparky")}
           className="btn-gold"
         >
           جرّب المساعد الذكي مجاناً

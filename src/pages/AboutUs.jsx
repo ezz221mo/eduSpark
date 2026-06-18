@@ -1,8 +1,7 @@
-import Sidebar from "../components/layout/Sidebar";
-import Topbar from "../components/layout/Topbar";
-import Footer from "../components/layout/Footer";
-import { useSidebar } from "../hooks/useSidebar";
 import styles from "../assets/css/admin.module.css";
+import Footer from "../components/layout/Footer";
+import Topbar from "../components/layout/Topbar";
+import { useOutletContext } from "react-router-dom";
 
 const Card = ({ icon, title, children }) => (
   <div style={{
@@ -41,12 +40,10 @@ const stats = [
 ];
 
 export default function AboutUs() {
-  const { isOpen, toggleSidebar, closeSidebar } = useSidebar();
+  const { toggle: toggleSidebar } = useOutletContext();
 
   return (
     <div className={styles["app-layout"]}>
-      <Sidebar isOpen={isOpen} closeSidebar={closeSidebar} />
-
       <div className={styles["main"]}>
         <Topbar toggleSidebar={toggleSidebar} />
 
@@ -148,7 +145,7 @@ export default function AboutUs() {
           <Card icon="📬" title="تواصل معنا">
             <div style={{ display: "flex", flexWrap: "wrap", gap: 24 }}>
               {[
-                { icon: "✉️", label: "البريد الإلكتروني", value: "support@eduspark.com" },
+                { icon: "✉️", label: "البريد الإلكتروني", value: "support@zed.com" },
                 { icon: "📞", label: "الهاتف", value: "+966 50 000 0000" },
                 { icon: "📍", label: "العنوان", value: "الرياض، المملكة العربية السعودية" },
               ].map((c) => (

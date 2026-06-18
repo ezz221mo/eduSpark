@@ -8,12 +8,12 @@ export default function Navbar() {
 
   return (
     <nav>
-      <Link to="/index" className={styles["logo"]}>
+      <Link to="/" className={styles["logo"]}>
         <span className={styles["logo-box"]}>Z</span> ZED
       </Link>
 
       <div className={styles["nav-links"]}>
-        <Link to="/index">
+        <Link to="/">
           <i className="fas fa-home"></i> الرئيسية
         </Link>
 
@@ -22,16 +22,16 @@ export default function Navbar() {
           <span id="cart-count">0</span>
         </Link>
 
-        <Link to="/Courses">
+        <Link to="/courses">
           <i className="fas fa-book"></i> الكورسات
         </Link>
 
-        <Link to="/Sparky">
+        <Link to="/sparky">
           <i className="fas fa-robot"></i> المساعد الذكي
         </Link>
 
         <button
-          onClick={() => navigate("/VoicePage")}
+          onClick={() => navigate("/voice")}
           className={styles["voice-btn"]}
         >
           <i className="fas fa-microphone"></i> المساعد الصوتي
@@ -41,7 +41,7 @@ export default function Navbar() {
           <i className="fas fa-chalkboard-teacher"></i> المعلمون
         </Link>
 
-        <Link to="/Register" className={styles["get-started"]}>
+        <Link to="/register" className={styles["get-started"]}>
           <i className="fas fa-user-plus"></i> ابدأ الآن
         </Link>
       </div>

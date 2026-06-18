@@ -1,14 +1,15 @@
 ﻿import { useMemo, useState } from "react";
 import styles from "../assets/css/teacherAdmin.module.css";
-import Sidebar from "../components/layout/Sidebar";
 import FiltersBar from "../components/teacherAdmin/FiltersBar";
 import StatsMini from "../components/teacherAdmin/StatsMini";
 import TeachersGrid from "../components/teacherAdmin/TeachersGrid";
 import Topbar from "../components/teacherAdmin/Topbar";
 import { teachersData as initialTeachers } from "../data/teachers";
+import { useOutletContext } from "react-router-dom";
 
 
 export default function TeachersPage() {
+  const { open } = useOutletContext();
   const [teachers] = useState(initialTeachers);
 
   const [search, setSearch] = useState("");
@@ -33,12 +34,8 @@ export default function TeachersPage() {
   ];
 
   return (<>
-    <div className={styles["sidebar-overlay"]} id="overlay"></div>
-
-      <Sidebar />
-
       <div className={styles["main"]}>
-        <Topbar />
+        <Topbar onMenuClick={open} />
 <div className={styles["content"]}>
         <StatsMini stats={stats} />
 

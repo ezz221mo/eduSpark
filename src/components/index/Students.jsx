@@ -11,11 +11,11 @@ const students = [
     color: "pink",
   },
   {
-    name: "فاطمة محمد",
+    name: "علي محمد",
     city: "الإسكندرية، مصر",
     courses: 2,
     time: "منذ 4 ساعات",
-    image: "https://randomuser.me/api/portraits/women/45.jpg",
+    image: "https://randomuser.me/api/portraits/men/45.jpg",
     color: "purple",
   },
   {
@@ -35,11 +35,11 @@ const students = [
     color: "gray",
   },
   {
-    name: "سارة حسن",
+    name: "سيد حسن",
     city: "طنطا، مصر",
     courses: 2,
     time: "منذ 10 ساعات",
-    image: "https://randomuser.me/api/portraits/women/68.jpg",
+    image: "https://randomuser.me/api/portraits/men/68.jpg",
     color: "yellow",
   },
   {

@@ -1,0 +1,62 @@
+/* ===== Experts Section ===== */
+.section {
+  padding: 60px 8%;
+  background-color: var(--bg-cream, #f9f8f3);
+  text-align: center;
+}
+
+.section h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-dark, #333d33);
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: var(--text-gray, #6b7280);
+  font-size: 15px;
+  margin-bottom: 40px;
+}
+
+/* ===== Grid — 4 cols desktop → 2 cols mobile ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 992px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: repeat(1, 1fr);
+    gap: 12px;
+  }
+
+  .section {
+    padding: 40px 4%;
+  }
+}
+
+/* ===== View All Button ===== */
+.viewAllBtn {
+  background: var(--primary-green, #89b084);
+  color: #fff;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.viewAllBtn:hover {
+  background: var(--primary-green-dark, #6e9b73);
+  transform: translateY(-2px);
+}

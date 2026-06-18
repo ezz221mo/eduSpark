@@ -6,9 +6,9 @@ const QuickActions = () => {
 
   const actions = [
     { label: "مستخدم", icon: "👤", className: "indigo", path: "/UsersAdmin" },
-    { label: "تقرير", icon: "📊", className: "", path: "/Reports" },
-    { label: "إعلان", icon: "📢", className: "", path: "/Messages" },
-    { label: "الإعدادات", icon: "⚙️", className: "", path: "/Settings" },
+    { label: "تقرير", icon: "📊", className: "", path: "/reports" },
+    { label: "إعلان", icon: "📢", className: "", path: "/messages" },
+    { label: "الإعدادات", icon: "⚙️", className: "", path: "/settings" },
   ];
 
   return (

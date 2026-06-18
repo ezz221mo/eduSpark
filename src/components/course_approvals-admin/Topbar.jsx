@@ -1,7 +1,7 @@
 import styles from "../../assets/css/CourseApprovalsPage.module.css";
 import { useState } from "react";
 
-export default function Topbar({ onToggleSidebar }) {
+export default function Topbar({ onMenuClick }) {
   const [dark, setDark] = useState(false);
 
   const toggleTheme = () => {
@@ -18,7 +18,7 @@ export default function Topbar({ onToggleSidebar }) {
           
           <button
             className={styles["hamburger"]}
-            onClick={onToggleSidebar}
+            onClick={onMenuClick}
           >
             <span></span>
             <span></span>

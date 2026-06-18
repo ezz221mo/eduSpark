@@ -1,8 +1,6 @@
 import React, { useEffect, useState } from "react";
-import Navbar from "../components/Courses/Navbar";
 import CourseFilters from "../components/Courses/CourseFilters";
 import CourseCard from "../components/Courses/CourseCard";
-import Footer from "../components/layout/Footer";
 import styles from "../assets/css/style.module.css";
 
 import { getCourses } from "../services/coursesApi";
@@ -53,8 +51,6 @@ export default function Courses() {
 
   return (
     <>
-      <Navbar />
-
       <div className={styles.container}>
         <div className={styles["page-header"]}>
           <h1>استكشف الكورسات</h1>
@@ -81,8 +77,6 @@ export default function Courses() {
           </div>
         )}
       </div>
-
-      <Footer />
     </>
   );
 }

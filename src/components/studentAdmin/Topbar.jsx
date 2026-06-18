@@ -1,7 +1,7 @@
 import styles from "../../assets/css/StudentsPage.module.css"
 
 export default function Topbar({
-  onToggleSidebar,
+  onMenuClick,
   onToggleTheme,
   title = "🎓 إدارة الطلاب"
 }) {
@@ -14,7 +14,7 @@ export default function Topbar({
 
         <button
           className={styles["hamburger"]}
-          onClick={onToggleSidebar}
+          onClick={onMenuClick}
         >
           <span></span>
           <span></span>

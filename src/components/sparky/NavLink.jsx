@@ -17,11 +17,11 @@ const NavLink = () => {
           <i className="fas fa-home"></i> الرئيسية
         </Link>
 
-        <Link to="/Courses">
+        <Link to="/courses">
           <i className="fas fa-book"></i> الكورسات
         </Link>
 
-        <Link to="/Sparky">
+        <Link to="/sparky">
           <i className="fas fa-robot"></i> المساعد الذكي
         </Link>
 

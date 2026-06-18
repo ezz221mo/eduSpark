@@ -1,8 +1,5 @@
-// pages/TeacherDashboard.jsx
-import { useState } from "react";
-
-import Sidebar from "../components/TeacherDashboard/Sidebar";
 import Topbar from "../components/TeacherDashboard/Topbar";
+import { useOutletContext } from "react-router-dom";
 import Footer from "../components/TeacherDashboard/Footer";
 
 import Greeting from "../components/TeacherDashboard/Greeting";
@@ -16,24 +13,13 @@ import QuickActions from "../components/TeacherDashboard/QuickActions";
 import styles from "../assets/css/TeacherDashboard.module.css";
 
 export default function TeacherDashboard() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { toggle } = useOutletContext();
 
   return (
     <>
-      {/* Overlay */}
-      <div
-        className={`sidebar-overlay ${sidebarOpen ? "open" : ""}`}
-        onClick={() => setSidebarOpen(false)}
-      />
-
-      {/* Sidebar */}
-      <Sidebar
-        open={sidebarOpen}
-        onClose={() => setSidebarOpen(false)}
-      />
 
       <div className={styles["main"]}>
-        <Topbar onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
+        <Topbar onToggleSidebar={toggle} />
 
         <div className={styles["content"]}>
           <Greeting />

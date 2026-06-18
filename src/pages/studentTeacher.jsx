@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 
-import Sidebar from "../components/studentTeacher/Sidebar";
 import Topbar from "../components/studentTeacher/Topbar";
+import { useOutletContext } from "react-router-dom";
 import FiltersBar from "../components/studentTeacher/FiltersBar";
 import StudentsTable from "../components/studentTeacher/StudentsTable";
 import StudentsCards from "../components/studentTeacher/StudentsCards";
@@ -21,8 +21,7 @@ export default function StudentTeacher() {
   const [riskFilter, setRiskFilter] = useState("all");
   const [view, setView] = useState("table");
 
-  // ===== Sidebar =====
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { open: openSidebar } = useOutletContext();
 
   // ===== Profile Modal =====
   const [selectedStudent, setSelectedStudent] = useState(null);
@@ -58,32 +57,9 @@ export default function StudentTeacher() {
     setIsProfileOpen(false);
   }
 
-  // ===== Sidebar =====
-  function openSidebar() {
-    setSidebarOpen(true);
-  }
-
-  function closeSidebar() {
-    setSidebarOpen(false);
-  }
-
   return (
     <>
-      {/* Sidebar Overlay */}
-      <div
-        className={`${styles["sidebar-overlay"]} ${sidebarOpen ? styles["open"] : ""}`}
-        onClick={closeSidebar}
-      />
-
-      {/* Sidebar */}
-      <Sidebar
-        isOpen={sidebarOpen}
-        onClose={closeSidebar}
-      />
-
       <div className={styles["main"]}>
-
-        {/* Topbar */}
         <Topbar onMenuClick={openSidebar} />
 
         <div className={styles["content"]}>

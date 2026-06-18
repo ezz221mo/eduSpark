@@ -2,9 +2,9 @@ import { Link } from "react-router-dom";
 import styles from "../../assets/css/TeacherDashboard.module.css";
 
 const platformLinks = [
-  { label: "الدورات", path: "/Courses" },
+  { label: "الدورات", path: "/courses" },
   { label: "المعلمون", path: "/teachers" },
-  { label: "المساعد الذكي", path: "/Sparky" },
+  { label: "المساعد الذكي", path: "/sparky" },
   { label: "مسار التعلم", path: "/TeacherDashboard" },
 ];
 
@@ -90,9 +90,9 @@ export default function Footer() {
         <p>© 2026 ZED. جميع الحقوق محفوظة.</p>
 
         <div className={styles["footer-links"]}>
-          <Link to="/privacy">سياسة الخصوصية</Link>
-          <Link to="/terms">شروط الخدمة</Link>
-          <Link to="/cookies">سياسة ملفات تعريف الارتباط</Link>
+          <Link to="/settings">سياسة الخصوصية</Link>
+          <Link to="/settings">شروط الخدمة</Link>
+          <Link to="/settings">سياسة ملفات تعريف الارتباط</Link>
         </div>
       </div>
     </footer>

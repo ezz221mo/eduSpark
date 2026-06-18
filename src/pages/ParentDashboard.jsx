@@ -12,7 +12,7 @@ import styles from "../assets/css/ParentDashboard.module.css"
 const ParentDashboard = () => {
   return (
     <>
-      <Navbar />
+      {/* <Navbar /> */}
 
       <main className={styles["main-content"]}>
         <div className={styles["content-wrapper"]}>
@@ -34,7 +34,7 @@ const ParentDashboard = () => {
         </div>
       </main>
 
-      <Footer />
+      {/* <Footer /> */}
     </>
   );
 };

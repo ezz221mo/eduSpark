@@ -1,4 +1,4 @@
-import styles from "../../assets/css/student-style.module.css"
+import styles from "../../assets/css/student-style.module.css";
 
 export default function Footer() {
   return (
@@ -9,7 +9,7 @@ export default function Footer() {
         <div className={styles["footer-section"]}>
           <div className="logo footer-logo">
             <div className="logo-icon">E</div>
-            EduSpark
+            Zed
           </div>
 
           <p className={styles["footer-description"]}>
@@ -50,7 +50,7 @@ export default function Footer() {
           <h4>Support</h4>
           <ul>
             <li><a href="#">Help Center</a></li>
-            <li><a href="#">hello@eduspark.com</a></li>
+            <li><a href="#">hello@zed.com</a></li>
             <li><a href="#">+1 (800) 555-1234</a></li>
             <li><a href="#">Silicon Valley, CA</a></li>
           </ul>
@@ -60,7 +60,7 @@ export default function Footer() {
 
       {/* Bottom */}
       <div className={styles["footer-bottom"]}>
-        <p>© 2026 EduSpark Platform. All rights reserved</p>
+        <p>© 2026 Zed Platform. All rights reserved</p>
 
         <div className={styles["footer-links"]}>
           <a href="#">Privacy Policy</a>

@@ -28,10 +28,10 @@ const Footer = () => {
         <div className={styles["footer-col"]}>
           <h4>المنصة</h4>
           <ul>
-            <li><button onClick={() => navigate('/Courses')}>الدورات</button></li>
-            <li><button onClick={() => navigate('/StudentsPage')}>الطلاب</button></li>
-            <li><button onClick={() => navigate('/Sparky')}>المساعد الذكي</button></li>
-            <li><button onClick={() => navigate('/Schedule')}>الجدول الدراسي</button></li>
+            <li><button onClick={() => navigate('/courses')}>الدورات</button></li>
+            <li><button onClick={() => navigate('/students')}>الطلاب</button></li>
+            <li><button onClick={() => navigate('/sparky')}>المساعد الذكي</button></li>
+            <li><button onClick={() => navigate('/schedule')}>الجدول الدراسي</button></li>
           </ul>
         </div>
 
@@ -41,7 +41,7 @@ const Footer = () => {
             <li><a href="#">من نحن</a></li>
             <li><a href="#">المدونة</a></li>
             <li><a href="#">قصص النجاح</a></li>
-            <li><button onClick={() => navigate('/Messages')}>تواصل معنا</button></li>
+            <li><button onClick={() => navigate('/messages')}>تواصل معنا</button></li>
           </ul>
         </div>
 
