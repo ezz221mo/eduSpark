@@ -34,17 +34,15 @@ const Footer = () => {
           <h4>الشركة</h4>
           <ul>
             <li><a href="#">المقالات</a></li>
-            <li><a href="#">من نحن</a></li>
-            <li><a href="#">قصص النجاح</a></li>
             <li><a href="#">تواصل معنا</a></li>
           </ul>
         </div>
 
         <div className={styles["footer-col"]}>
           <h4>الدعم</h4>
-          <div className={styles["ci-item"]}><i className="fas fa-envelope"></i> hello@zed.com</div>
-          <div className={styles["ci-item"]}><i className="fas fa-phone"></i> +1 (555) 000-1234</div>
-          <div className={styles["ci-item"]}><i className="fas fa-map-marker-alt"></i> وادي السيليكون، كاليفورنيا</div>
+          <div className={styles["ci-item"]}><i className="fas fa-envelope"></i> Zed@info.xom</div>
+          <div className={styles["ci-item"]}><i className="fas fa-phone"></i> +20 100 123 4567</div>
+          <div className={styles["ci-item"]}><i className="fas fa-map-marker-alt"></i> 6th of October City, Cairo, Egypt</div>
         </div>
       </div>
 
