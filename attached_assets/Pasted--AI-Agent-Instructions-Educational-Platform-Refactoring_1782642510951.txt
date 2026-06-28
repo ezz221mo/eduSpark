@@ -1,0 +1,277 @@
+# AI Agent Instructions – Educational Platform Refactoring & Authentication
+
+You are a **Senior Frontend Architect & React Engineer**.
+
+Your task is to **refactor and improve the existing educational platform only**. Do **NOT** rebuild the project from scratch. Preserve the current architecture, technologies, folder structure, naming conventions, and business logic whenever possible.
+
+---
+
+# General Rules
+
+* Do NOT add any backend.
+* Do NOT create APIs.
+* Do NOT replace the existing framework.
+* Do NOT migrate to Next.js or any other framework.
+* Do NOT change the project structure unless absolutely necessary.
+* Keep all existing functionality working.
+* Fix bugs instead of rewriting features.
+
+---
+
+# CSS & UI
+
+## Tailwind
+
+If the project already uses **Tailwind CSS**, upgrade it to **Tailwind CSS v4**.
+
+Requirements:
+
+* Use the new Tailwind v4 setup.
+* No `tailwind.config.js`.
+* No PostCSS configuration.
+* Only import Tailwind inside `index.css` using the new v4 syntax.
+* Remove all deprecated configuration files.
+
+If the project **does not use Tailwind**, **DO NOT install it**.
+
+Instead:
+
+* Keep the project using Vanilla CSS / existing CSS.
+* Improve and organize the existing styles.
+
+---
+
+## UI Improvements
+
+Fix every broken or inconsistent UI element, including:
+
+* spacing
+* responsive layouts
+* typography
+* colors
+* buttons
+* forms
+* cards
+* tables
+* modals
+* inputs
+* overflow issues
+* alignment
+* dark/light mode consistency (if available)
+
+Remove duplicate or unused CSS.
+
+---
+
+## Animation
+
+Use **Framer Motion** for all animations.
+
+If another animation library exists, migrate animations to Framer Motion whenever possible.
+
+Do NOT introduce additional animation libraries.
+
+---
+
+# Navigation
+
+Fix all navigation issues.
+
+### Header
+
+Implement:
+
+* Open / Close functionality for the main menu.
+* Responsive mobile menu.
+
+### Sidebar
+
+Implement:
+
+* Open / Close toggle.
+* Responsive behavior.
+* Active route highlighting.
+
+---
+
+# Routing
+
+Inspect every route.
+
+If a navigation item:
+
+* points to a page that exists → connect it correctly.
+* has a page but isn't linked → connect it.
+* points to a non-existent page → remove it completely.
+
+Apply this to:
+
+* Header
+* Sidebar
+* Footer
+* Buttons
+* Cards
+* CTA sections
+* Internal links
+
+Remove every dead link.
+
+---
+
+# Authentication & Authorization
+
+Implement a complete Role-Based Authentication (RBAC).
+
+Roles:
+
+1. Guest
+2. Student
+3. Parent
+4. Teacher
+5. Admin
+
+Use protected routes and role-based permissions.
+
+---
+
+## Guest
+
+Guest can:
+
+* Browse Courses.
+* Browse Teachers.
+
+Guest cannot:
+
+* Purchase courses.
+* Follow teachers.
+* Enroll.
+* Access dashboards.
+* Access profile.
+
+When trying to perform any restricted action, redirect to Login.
+
+---
+
+## Student
+
+Student can access:
+
+* Student Dashboard
+* Student Profile
+* Courses
+* Teachers
+* AI Page
+
+Student cannot:
+
+* Add courses
+* Edit courses
+* Delete courses
+* Access Teacher Dashboard
+* Access Parent Dashboard
+* Access Admin Dashboard
+
+---
+
+## Parent
+
+Parent can access:
+
+* Parent Dashboard
+* Courses
+* Teachers
+* Child progress pages
+* Child learning reports
+
+Parent cannot:
+
+* Manage platform
+* Manage teachers
+* Create/Edit/Delete courses
+
+---
+
+## Teacher
+
+Teacher can access:
+
+* Teacher Dashboard
+* Teacher Profile
+* Courses
+
+Teacher permissions:
+
+* Create course
+* Edit own course
+* Delete own course
+* Manage own lessons
+* Manage own students (if already supported)
+
+Teacher cannot:
+
+* Access Admin Dashboard
+* Manage other teachers
+* Manage platform users
+
+---
+
+## Admin
+
+Admin has full access.
+
+Admin can:
+
+* View all users
+* Manage users
+* Approve courses
+* Reject courses
+* Delete any course
+* Access every dashboard
+* Manage platform settings (if available)
+
+---
+
+# Route Protection
+
+Protect every page according to its role.
+
+Unauthorized users must:
+
+* be redirected to Login (Guest)
+* or Unauthorized / Access Denied page (logged-in users without permission)
+
+---
+
+# Code Quality
+
+While making these changes:
+
+* Remove unused components.
+* Remove unused imports.
+* Remove dead code.
+* Fix TypeScript/JavaScript warnings.
+* Keep components reusable.
+* Improve maintainability.
+* Avoid duplicated logic.
+
+---
+
+# Final Requirement
+
+Do **NOT** stop after implementing only the requested features.
+
+Carefully inspect the entire project and proactively fix any additional issues you discover, including:
+
+* broken UI
+* inconsistent UX
+* navigation issues
+* responsiveness problems
+* accessibility improvements
+* component consistency
+* styling bugs
+* routing bugs
+* state management issues
+* code organization
+
+Preserve the existing technologies and architecture while delivering a cleaner, more stable, production-ready educational platform.

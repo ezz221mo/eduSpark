@@ -59,7 +59,8 @@ const Toggle = ({ label, desc, checked, onChange }) => (
 );
 
 export default function Settings() {
-  const { toggle: toggleSidebar } = useOutletContext();
+  const ctx = useOutletContext() || {};
+  const toggleSidebar = ctx.toggle || (() => {});
   const [general, setGeneral] = useState({ siteName: "ZED", lang: "ar", timezone: "Asia/Riyadh" });
   const [notif, setNotif] = useState({ email: true, push: true, newUser: false, newCourse: true });
   const [sec, setSec] = useState({ twoFactor: false, sessionTimeout: "30", loginAlert: true });

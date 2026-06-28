@@ -1,0 +1,2 @@
+- [ZED Auth System](zed-auth.md) — localStorage-based RBAC with 5 roles; npm install needs --legacy-peer-deps; real API at zed.techcrafter.dev
+- [ZED Route Architecture](zed-routes.md) — settings lives in TeacherLayout (TEACHER|ADMIN); AdminLayout for admin-only pages; duplicate-path pitfall documented

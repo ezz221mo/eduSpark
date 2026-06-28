@@ -2,109 +2,86 @@ import { useState } from "react";
 import styles from "../../assets/css/regestir.module.css";
 import { signupUser } from "../../services/authService";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 
-export default function StudentForm({ onBack, onSubmit }) {
+export default function StudentForm({ onBack }) {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const [loading, setLoading] = useState(false);
-
+  const [error, setError] = useState("");
   const [form, setForm] = useState({
-    email: "",
-    password: "",
-    confirmPassword: ""
+    firstName: "", lastName: "", email: "", birthdate: "",
+    grade: "", password: "", confirmPassword: "",
   });
 
   function handleChange(e) {
     const { name, value } = e.target;
-
-    setForm((prev) => ({
-      ...prev,
-      [name]: value
-    }));
+    setForm((prev) => ({ ...prev, [name]: value }));
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
-
     if (form.password !== form.confirmPassword) {
-      alert("كلمات المرور غير متطابقة");
+      setError("كلمات المرور غير متطابقة");
       return;
     }
-
     setLoading(true);
-
+    setError("");
     try {
-      const data = await signupUser(
-        form.email,
-        form.password,
-        "Student"
-      );
-
-      localStorage.setItem("access_token", data.access_token);
-      localStorage.setItem("refresh_token", data.refresh_token);
-
-      navigate("/");
-
-    } catch (error) {
-      alert(error?.detail || "فشل إنشاء الحساب");
-      console.log("FULL ERROR:", error.response?.data);
+      const data = await signupUser(form.email, form.password, "Student");
+      const redirectTo = login({
+        ...data,
+        role: "student",
+        name: `${form.firstName} ${form.lastName}`.trim(),
+        email: form.email,
+      });
+      navigate(redirectTo, { replace: true });
+    } catch (err) {
+      setError(err?.response?.data?.detail || "فشل إنشاء الحساب");
     } finally {
       setLoading(false);
     }
-
-    // إذا بدك تحافظ على onSubmit الخارجي
-    if (onSubmit) onSubmit(e);
   }
 
   return (
     <form className="auth-form register-form" onSubmit={handleSubmit}>
-
-      {/* Header */}
       <div className={styles["form-header"]}>
         <button type="button" className={styles["back-btn"]} onClick={onBack}>
-          <i className="fas fa-arrow-left"></i>
+          <i className="fas fa-arrow-right"></i>
         </button>
-
-        <h3>
-          <i className="fas fa-user-graduate"></i> تسجيل طالب
-        </h3>
+        <h3><i className="fas fa-user-graduate"></i> تسجيل طالب</h3>
       </div>
 
-      {/* Names */}
+      {error && (
+        <div style={{ background: "#fee2e2", border: "1px solid #fca5a5", color: "#dc2626", padding: "10px 14px", borderRadius: 10, fontSize: 13, fontWeight: 600, marginBottom: 12 }}>
+          ⚠️ {error}
+        </div>
+      )}
+
       <div className={styles["form-row"]}>
         <div className={styles["form-group"]}>
           <label>الاسم الأول</label>
-          <input type="text" placeholder="أدخل الاسم الأول" required />
+          <input type="text" name="firstName" placeholder="أدخل الاسم الأول" value={form.firstName} onChange={handleChange} required />
         </div>
-
         <div className={styles["form-group"]}>
           <label>الاسم الأخير</label>
-          <input type="text" placeholder="أدخل الاسم الأخير" required />
+          <input type="text" name="lastName" placeholder="أدخل الاسم الأخير" value={form.lastName} onChange={handleChange} required />
         </div>
       </div>
 
-      {/* Email */}
       <div className={styles["form-group"]}>
         <label>البريد الإلكتروني</label>
-        <input
-          type="email"
-          name="email"
-          placeholder="example@email.com"
-          value={form.email}
-          onChange={handleChange}
-          required
-        />
+        <input type="email" name="email" placeholder="example@email.com" value={form.email} onChange={handleChange} required />
       </div>
 
-      {/* Birth + Grade */}
       <div className={styles["form-row"]}>
         <div className={styles["form-group"]}>
           <label>تاريخ الميلاد</label>
-          <input type="date" required />
+          <input type="date" name="birthdate" value={form.birthdate} onChange={handleChange} required />
         </div>
-
         <div className={styles["form-group"]}>
           <label>المرحلة الدراسية</label>
-          <select required>
+          <select name="grade" value={form.grade} onChange={handleChange} required>
             <option value="">اختر المرحلة</option>
             <option value="primary">الابتدائية</option>
             <option value="middle">الإعدادية</option>
@@ -114,56 +91,35 @@ export default function StudentForm({ onBack, onSubmit }) {
         </div>
       </div>
 
-      {/* Interests */}
       <div className={styles["form-group"]}>
         <label>المجالات المفضلة</label>
-
         <div className={styles["interests-tags"]}>
-          {["البرمجة", "التصميم", "اللغات", "العلوم", "الرياضيات", "الفنون"].map(
-            (item) => (
-              <label key={item} className={styles["tag-checkbox"]}>
-                <input type="checkbox" />
-                <span>{item}</span>
-              </label>
-            )
-          )}
+          {["البرمجة", "التصميم", "اللغات", "العلوم", "الرياضيات", "الفنون"].map((item) => (
+            <label key={item} className={styles["tag-checkbox"]}>
+              <input type="checkbox" /> <span>{item}</span>
+            </label>
+          ))}
         </div>
       </div>
 
-      {/* Password */}
       <div className={styles["form-group"]}>
         <label>كلمة المرور</label>
-        <input
-          type="password"
-          name="password"
-          value={form.password}
-          onChange={handleChange}
-          required
-        />
+        <input type="password" name="password" value={form.password} onChange={handleChange} required />
       </div>
 
       <div className={styles["form-group"]}>
         <label>تأكيد كلمة المرور</label>
-        <input
-          type="password"
-          name="confirmPassword"
-          value={form.confirmPassword}
-          onChange={handleChange}
-          required
-        />
+        <input type="password" name="confirmPassword" value={form.confirmPassword} onChange={handleChange} required />
       </div>
 
-      {/* Terms */}
       <label className={styles["checkbox-container"]}>
-        <input type="checkbox" name="terms" required />
+        <input type="checkbox" required />
         <span>أوافق على الشروط والأحكام</span>
       </label>
 
-      {/* Submit */}
       <button type="submit" className={styles["btn-submit"]} disabled={loading}>
         {loading ? "جاري إنشاء الحساب..." : "إنشاء الحساب"}
       </button>
-
     </form>
   );
 }

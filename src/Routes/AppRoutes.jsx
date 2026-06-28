@@ -1,16 +1,17 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+
 import MainLayout from "../components/layout/MainLayout";
 import AdminLayout from "../components/layout/AdminLayout";
 import TeacherLayout from "../components/layout/TeacherLayout";
+import ProtectedRoute from "../components/auth/ProtectedRoute";
 
 import AdminDashboard from "../pages/AdminDashboard";
 import Cart from "../pages/Cart";
 import ChangePassword from "../pages/ChangePassword";
 import CourseApprovalsPage from "../pages/course_approvals-admin";
 import CourseStudent from "../pages/Courese-student";
-import CourseDetail from "../pages/Course-detail";
 import CourseBuilder from "../pages/CourseBuilder";
-import CourseEdit from "../pages/course-editor-teacher";
 import TeacherCoursesPage from "../pages/courses-teacher";
 import CoursesAdmin from "../pages/courses-admin";
 import Courses from "../pages/Courses";
@@ -18,10 +19,9 @@ import CreateLesson from "../pages/create-lesson";
 import DashboardPage from "../pages/DashboardPage";
 import ForgotPassword from "../pages/ForgotPassword";
 import IndexPage from "../pages/indexPage";
-// import RolePage from "../pages/RolePage";
 import ParentDashboard from "../pages/ParentDashboard";
 import CheckoutPage from "../pages/CheckoutPage";
-import TeacherPage from "../pages/profileTeacher";
+import TeacherProfilePage from "../pages/profileTeacher";
 import RegisterPage from "../pages/Register";
 import ReportsPage from "../pages/reportAdmin";
 import LoginPage from "../pages/LoginPage";
@@ -42,82 +42,152 @@ import UsersAdmin from "../pages/UsersAdmin";
 import PaymentsPage from "../pages/PaymentsPage";
 import VoicePage from "../pages/VoicePage";
 import AboutUs from "../pages/AboutUs";
-// import Users from "../pages/Users";
-// import Courses from "../pages/Courses";
+import CourseDetail from "../pages/Course-detail";
+import CourseEdit from "../pages/course-editor-teacher";
+import UnauthorizedPage from "../pages/UnauthorizedPage";
+import NotFoundPage from "../pages/NotFoundPage";
+
+const { STUDENT, PARENT, TEACHER, ADMIN } = {
+  STUDENT: "student",
+  PARENT: "parent",
+  TEACHER: "teacher",
+  ADMIN: "admin",
+};
+
+function RedirectByRole() {
+  const { role, isAuthenticated } = useAuth();
+  if (!isAuthenticated) return <Navigate to="/" replace />;
+  const map = {
+    student: "/StudentHome",
+    parent: "/ParentDashboard",
+    teacher: "/TeacherDashboard",
+    admin: "/AdminDashboard",
+  };
+  return <Navigate to={map[role] || "/"} replace />;
+}
 
 export default function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
+
+        {/* ── Public (MainLayout) ── */}
         <Route element={<MainLayout />}>
-          <Route path="/"             element={<IndexPage />} />
-          <Route path="/voice"        element={<VoicePage />} />
-          <Route path="/courses"      element={<Courses />}/>
-          <Route path="/sparky"       element={<Sparky />} />
-          <Route path="/voice"        element={<VoicePage/>}/>
-          <Route path="/teachers"     element={<TeachersPage />} />
-          <Route path="/DashboardPage" element={<DashboardPage />} />
-          <Route path="/TeachersPage" element={<TeachersPage />} />
-          <Route path="/TeacherPage" element={<TeacherPage />} />
+          <Route path="/"           element={<IndexPage />} />
+          <Route path="/courses"    element={<Courses />} />
+          <Route path="/teachers"   element={<TeachersPage />} />
+          <Route path="/teacher/:id" element={<TeacherProfilePage />} />
+          <Route path="/voice"      element={<VoicePage />} />
+          <Route path="/about"      element={<AboutUs />} />
+          <Route path="/course-detail/:id" element={<CourseDetail />} />
+          <Route path="/course-detail" element={<CourseDetail />} />
 
-          <Route path="/cart" element={<Cart/>} />
-          <Route path="/ParentDashboard" element={<ParentDashboard />} />
-          <Route path="/CheckoutPage" element={<CheckoutPage />} />
-          <Route path="/StudentHome" element={<StudentHomePage />} />
-          <Route path="/CourseStudent" element={<CourseStudent />}/>
-          <Route path="/CourseDetail" element={<CourseStudent />} />
+          {/* Student-protected under main layout */}
+          <Route path="/DashboardPage" element={
+            <ProtectedRoute roles={[STUDENT]}>
+              <DashboardPage />
+            </ProtectedRoute>
+          } />
+          <Route path="/StudentHome" element={
+            <ProtectedRoute roles={[STUDENT]}>
+              <StudentHomePage />
+            </ProtectedRoute>
+          } />
+          <Route path="/CourseStudent" element={
+            <ProtectedRoute roles={[STUDENT, TEACHER, ADMIN]}>
+              <CourseStudent />
+            </ProtectedRoute>
+          } />
+          <Route path="/cart" element={
+            <ProtectedRoute roles={[STUDENT]}>
+              <Cart />
+            </ProtectedRoute>
+          } />
+          <Route path="/CheckoutPage" element={
+            <ProtectedRoute roles={[STUDENT]}>
+              <CheckoutPage />
+            </ProtectedRoute>
+          } />
+          <Route path="/sparky" element={
+            <ProtectedRoute roles={[STUDENT, TEACHER, ADMIN]}>
+              <Sparky />
+            </ProtectedRoute>
+          } />
+
+          {/* Parent */}
+          <Route path="/ParentDashboard" element={
+            <ProtectedRoute roles={[PARENT, ADMIN]}>
+              <ParentDashboard />
+            </ProtectedRoute>
+          } />
         </Route>
 
-
-        {/* auth */}
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path="/ChangePassword" element={<ChangePassword/>} />
+        {/* ── Auth Routes ── */}
+        <Route path="/login"          element={<LoginPage />} />
+        <Route path="/register"       element={<RegisterPage />} />
         <Route path="/ForgotPassword" element={<ForgotPassword />} />
-        <Route path="/login" element={<LoginPage />} />
+        <Route path="/ChangePassword" element={<ChangePassword />} />
 
-        {/* admin */}
-        <Route element={<AdminLayout />}>
-          <Route path="/AdminDashboard" element={<AdminDashboard />} />
-          <Route path="/CoursesAdmin" element={<CoursesAdmin />} />
-          <Route path="/students" element={<StudentsPage />} />
+        {/* ── Admin Layout ── */}
+        <Route element={
+          <ProtectedRoute roles={[ADMIN]}>
+            <AdminLayout />
+          </ProtectedRoute>
+        }>
+          <Route path="/AdminDashboard"      element={<AdminDashboard />} />
+          <Route path="/CoursesAdmin"        element={<CoursesAdmin />} />
+          <Route path="/students"            element={<StudentsPage />} />
           <Route path="/CourseApprovalsPage" element={<CourseApprovalsPage />} />
-          <Route path="/Reports" element={<ReportsPage />} />
-          <Route path="/reports" element={<ReportsPage />} />
-          <Route path="/TeachersAdmin" element={<TeacherAdminPage />} />
-          <Route path="/ProfileAdmin" element={<ProfileAdmin />} />
-          <Route path="/SystemLogs" element={<SystemLogs />} />
-          <Route path="/payments" element={<PaymentsPage />} />
-          <Route path="/Settings" element={<Settings />} />
-          <Route path="/settings" element={<Settings />} />
-          <Route path="/users" element={<UsersAdmin />} />
-          <Route path="/UsersAdmin" element={<UsersAdmin />} />
-          <Route path="/AboutUs" element={<AboutUs />} />
+          <Route path="/reports"             element={<ReportsPage />} />
+          <Route path="/TeachersAdmin"       element={<TeacherAdminPage />} />
+          <Route path="/ProfileAdmin"        element={<ProfileAdmin />} />
+          <Route path="/SystemLogs"          element={<SystemLogs />} />
+          <Route path="/payments"            element={<PaymentsPage />} />
+          <Route path="/users"               element={<UsersAdmin />} />
+          <Route path="/AboutUs"             element={<AboutUs />} />
         </Route>
 
-        {/* teacher */}
-        <Route element={<TeacherLayout />}>
-          <Route path="/TeacherCourses" element={<TeacherCoursesPage />}/>
-          <Route path="/schedule" element={<Schedule />} />
+        {/* ── Teacher Layout ── */}
+        <Route element={
+          <ProtectedRoute roles={[TEACHER, ADMIN]}>
+            <TeacherLayout />
+          </ProtectedRoute>
+        }>
           <Route path="/TeacherDashboard" element={<TeacherDashboard />} />
-          <Route path="/dashboard"     element={<TeacherDashboard />} />
-          <Route path="/assignments"   element={<TeacherDashboard />} />
-          <Route path="/learning-path" element={<TeacherDashboard />} />
-          <Route path="/messages"      element={<Messages />} />
-          <Route path="/library"       element={<Library />} />
-          <Route path="/studentTeacher" element={<StudentTeacher />} />
+          <Route path="/TeacherCourses"   element={<TeacherCoursesPage />} />
+          <Route path="/studentTeacher"   element={<StudentTeacher />} />
+          <Route path="/schedule"         element={<Schedule />} />
+          <Route path="/messages"         element={<Messages />} />
+          <Route path="/library"          element={<Library />} />
+          <Route path="/settings"         element={<Settings />} />
         </Route>
-        <Route path="/courseBuilder" element={<CourseBuilder />} />
-        <Route path="/CreateLesson" element={<CreateLesson />} />
-        <Route path="/profile"       element={<TeacherPage />} />
 
-      {/* all */}
-        {/* not found */}
-        <Route path="/course-detail" element={<CourseStudent />} />
-        {/* <Route path="/CourseEdit" element={<CourseEdit />} /> */}
-        {/* <Route path="/CourseDetail" element={<CourseDetail />} /> */}
-        {/* <Route path="/course-detail" element={<CourseDetail />} /> */}
-        {/* <Route path="/RolePage" element={<RolePage />} /> */}
+        {/* ── Teacher standalone routes ── */}
+        <Route path="/courseBuilder" element={
+          <ProtectedRoute roles={[TEACHER, ADMIN]}>
+            <CourseBuilder />
+          </ProtectedRoute>
+        } />
+        <Route path="/CreateLesson" element={
+          <ProtectedRoute roles={[TEACHER, ADMIN]}>
+            <CreateLesson />
+          </ProtectedRoute>
+        } />
+        <Route path="/CourseEdit" element={
+          <ProtectedRoute roles={[TEACHER, ADMIN]}>
+            <CourseEdit />
+          </ProtectedRoute>
+        } />
+        <Route path="/profile" element={
+          <ProtectedRoute roles={[TEACHER, ADMIN]}>
+            <TeacherProfilePage />
+          </ProtectedRoute>
+        } />
 
+        {/* ── Utility ── */}
+        <Route path="/unauthorized" element={<UnauthorizedPage />} />
+        <Route path="/dashboard"    element={<RedirectByRole />} />
+        <Route path="*"             element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   );

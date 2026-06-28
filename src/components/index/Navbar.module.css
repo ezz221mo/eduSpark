@@ -24,7 +24,7 @@
 }
 
 .logoBox {
-  background: var(--primary-green, #2ecc71);
+  background: var(--primary-green, #89b084);
   color: #fff;
   padding: 4px 10px;
   border-radius: 4px;
@@ -34,7 +34,7 @@
 /* ===== Desktop nav links ===== */
 .navLinks {
   display: flex;
-  gap: 25px;
+  gap: 20px;
   align-items: center;
 }
 
@@ -50,12 +50,12 @@
 }
 
 .navLinks a:hover {
-  color: var(--primary-green, #2ecc71);
+  color: var(--primary-green, #89b084);
 }
 
 /* ===== Get Started button ===== */
 .getStarted {
-  background: var(--primary-green, #2ecc71) !important;
+  background: var(--primary-green, #89b084) !important;
   color: #fff !important;
   padding: 8px 18px;
   border-radius: 20px;
@@ -65,8 +65,50 @@
 }
 
 .getStarted:hover {
-  background: var(--primary-green-dark, #27ae60) !important;
+  background: #6e9b73 !important;
   transform: translateY(-1px);
+}
+
+/* ===== User menu button ===== */
+.userMenuBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--soft, #eef3ee);
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 25px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text, #2d3436);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.userMenuBtn:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #dc2626;
+}
+
+.userAvatar {
+  width: 26px;
+  height: 26px;
+  background: linear-gradient(135deg, #89b084, #6e9b73);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.userLabel {
+  font-size: 13px;
 }
 
 /* ===== Hamburger (hidden on desktop) ===== */
@@ -74,10 +116,17 @@
   display: none;
   font-size: 22px;
   cursor: pointer;
-  color: var(--primary-green, #2ecc71);
+  color: var(--primary-green, #89b084);
   padding: 4px 8px;
   border-radius: 6px;
   line-height: 1;
+  background: none;
+  border: none;
+}
+
+/* ===== Mobile overlay ===== */
+.mobileOverlay {
+  display: none;
 }
 
 /* ===== Mobile ===== */
@@ -106,20 +155,37 @@
     border-top: 2px solid var(--primary-green, #89b084);
   }
 
-  .navLinks a {
-    padding: 10px 0;
+  .navLinksOpen a,
+  .navLinksOpen .userMenuBtn {
+    padding: 12px 0;
     width: 100%;
     border-bottom: 1px solid var(--border-color, #eee);
     font-size: 15px;
+    border-radius: 0;
+    background: none;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    justify-content: flex-start;
   }
 
-  .navLinks a:last-child {
+  .navLinksOpen a:last-child,
+  .navLinksOpen .userMenuBtn:last-child {
     border-bottom: none;
   }
 
   .getStarted {
     margin-top: 8px;
     text-align: center;
-    border-radius: 12px;
+    border-radius: 12px !important;
+    background: var(--primary-green, #89b084) !important;
+  }
+
+  .mobileOverlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 998;
   }
 }
