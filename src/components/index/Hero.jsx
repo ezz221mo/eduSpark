@@ -1,78 +1,85 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useAuth } from "../../context/AuthContext";
-import styles from "../../assets/css/style.module.css";
+import s from "../../assets/css/home.module.css";
 
 const Hero = () => {
   const { isAuthenticated } = useAuth();
 
   return (
-    <section className={styles["hero"]}>
+    <section className={s.hero}>
       <motion.div
-        className={styles["hero-content"]}
-        initial={{ opacity: 0, x: 40 }}
+        className={s.heroContent}
+        initial={{ opacity: 0, x: 50 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.7, ease: "easeOut" }}
       >
         <motion.span
-          className={styles["ai-badge"]}
-          initial={{ opacity: 0, y: -10 }}
+          className={s.aiBadge}
+          initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.5 }}
+          transition={{ delay: 0.1, duration: 0.5 }}
         >
           ✨ تعلّم مدعوم بالذكاء الاصطناعي
         </motion.span>
 
         <motion.h1
-          initial={{ opacity: 0, y: 20 }}
+          className={s.heroTitle}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.6 }}
+          transition={{ delay: 0.25, duration: 0.6 }}
         >
-          طوّر مستقبل طفلك <span>بالذكاء الاصطناعي</span>
+          طوّر مستقبل طفلك{" "}
+          <span className={s.heroTitleAccent}>بالذكاء الاصطناعي</span>
         </motion.h1>
 
         <motion.p
+          className={s.heroSubtitle}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.5, duration: 0.5 }}
+          transition={{ delay: 0.45, duration: 0.55 }}
         >
-          أول منصة تعليمية في العالم تنمو مع طفلك.
+          أول منصة تعليمية في العالم تنمو مع طفلك وتتكيّف مع أسلوبه في التعلم.
         </motion.p>
 
         <motion.div
-          className={styles["hero-btns"]}
+          className={s.heroButtons}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 0.5 }}
         >
-          <Link to="/courses" className="btn-main">ابدأ التعلم</Link>
-          {isAuthenticated ? (
-            <Link to="/sparky" className="btn-outline">تحدث مع سباركي</Link>
-          ) : (
-            <Link to="/register" className="btn-outline">تحدث مع سباركي</Link>
-          )}
+          <Link to="/courses" className={s.btnPrimary}>
+            ابدأ التعلم الآن
+          </Link>
+          <Link
+            to={isAuthenticated ? "/sparky" : "/register"}
+            className={s.btnSecondary}
+          >
+            <i className="fas fa-robot"></i> تحدث مع سباركي
+          </Link>
         </motion.div>
       </motion.div>
 
       <motion.div
-        className={styles["hero-image"]}
-        initial={{ opacity: 0, scale: 0.95 }}
+        className={s.heroImage}
+        initial={{ opacity: 0, scale: 0.93 }}
         animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.2, duration: 0.8, ease: "easeOut" }}
+        transition={{ delay: 0.15, duration: 0.75, ease: "easeOut" }}
       >
-        <img src="/images/2223.avif" alt="students" />
+        <img src="/images/2223.avif" alt="طلاب يتعلمون" className={s.heroImg} />
+
         <motion.div
-          className={styles["success-card"]}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.9, duration: 0.5 }}
+          className={s.successCard}
+          initial={{ opacity: 0, y: 20, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ delay: 0.9, duration: 0.5, type: "spring", stiffness: 200 }}
         >
-          <div className={styles["success-icon"]}>
+          <div className={s.successIcon}>
             <i className="fas fa-check"></i>
           </div>
-          <div>
+          <div className={s.successText}>
             <strong>أحسنت!</strong>
-            <p style={{ fontSize: "12px", color: "gray" }}>تم إنهاء الدرس</p>
+            <span>تم إنهاء الدرس بنجاح</span>
           </div>
         </motion.div>
       </motion.div>

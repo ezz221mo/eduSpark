@@ -1,78 +1,110 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import styles from "../../assets/css/style.module.css";
+import s from "../../assets/css/home.module.css";
 
 const statsData = [
-  { value: "98%",    label: "نسبة الرضا",    icon: "fa-arrow-trend-up", color: "green" },
-  { value: "5,000+", label: "شهادة صادرة",   icon: "fa-award",         color: "pink" },
-  { value: "1000+",  label: "كورس تعليمي",   icon: "fa-book-open",     color: "purple" },
-  { value: "20,000+",label: "طالب نشط",      icon: "fa-users",         color: "violet" },
+  { value: "98%",     label: "نسبة الرضا",      icon: "fa-arrow-trend-up", colorClass: "statGreen" },
+  { value: "5,000+",  label: "شهادة صادرة",     icon: "fa-award",          colorClass: "statPink" },
+  { value: "1,000+",  label: "كورس تعليمي",     icon: "fa-book-open",      colorClass: "statPurple" },
+  { value: "20,000+", label: "طالب نشط",         icon: "fa-users",          colorClass: "statViolet" },
 ];
 
 const categoriesData = [
-  { title: "التطوير الشخصي",       courses: "120 كورس متاح", icon: "fa-medal",        color: "green" },
-  { title: "اللغات والأدب",         courses: "150 كورس متاح", icon: "fa-people-group", color: "pink" },
-  { title: "البرمجة والتكنولوجيا", courses: "180 كورس متاح", icon: "fa-video",        color: "purple" },
-  { title: "العلوم والرياضيات",    courses: "250 كورس متاح", icon: "fa-book",         color: "violet" },
+  { title: "التطوير الشخصي",        courses: "120 كورس", icon: "fa-medal",        colorClass: "catGreen" },
+  { title: "اللغات والأدب",          courses: "150 كورس", icon: "fa-language",     colorClass: "catPink" },
+  { title: "البرمجة والتكنولوجيا",  courses: "180 كورس", icon: "fa-laptop-code",  colorClass: "catPurple" },
+  { title: "العلوم والرياضيات",     courses: "250 كورس", icon: "fa-flask",        colorClass: "catViolet" },
 ];
 
 const Stats = () => (
-  <section className={styles["stats-section"]}>
-    <motion.div
-      className={styles["section-title"]}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-    >
-      <h2>أرقامنا تتحدث عنّا</h2>
-      <p>انضم إلى مجتمعنا المتنامي من المتعلمين والمحترفين</p>
-    </motion.div>
+  <section className={s.statsSection}>
+    <div className={s.sectionHeader}>
+      <motion.span
+        className={s.sectionBadge}
+        initial={{ opacity: 0, y: -10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.4 }}
+      >
+        📊 أرقامنا
+      </motion.span>
+      <motion.h2
+        className={s.sectionTitle}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.1, duration: 0.5 }}
+      >
+        أرقامنا تتحدث عنّا
+      </motion.h2>
+      <motion.p
+        className={s.sectionSubtitle}
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.2, duration: 0.5 }}
+      >
+        انضم إلى مجتمعنا المتنامي من المتعلمين والمحترفين حول العالم
+      </motion.p>
+    </div>
 
-    <div className={styles["stats"]}>
+    <div className={s.statsGrid}>
       {statsData.map((item, i) => (
         <motion.div
           key={i}
-          className={`stat-card ${item.color}`}
-          initial={{ opacity: 0, scale: 0.85 }}
+          className={`${s.statCard} ${s[item.colorClass]}`}
+          initial={{ opacity: 0, scale: 0.88 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ delay: i * 0.1, duration: 0.5 }}
-          whileHover={{ scale: 1.05 }}
+          whileHover={{ scale: 1.04 }}
         >
-          <i className={`fa-solid ${item.icon} icon`}></i>
-          <h2>{item.value}</h2>
-          <p>{item.label}</p>
+          <div className={s.statIcon}>
+            <i className={`fa-solid ${item.icon}`}></i>
+          </div>
+          <div className={s.statValue}>{item.value}</div>
+          <div className={s.statLabel}>{item.label}</div>
         </motion.div>
       ))}
     </div>
 
-    <motion.div
-      className={styles["section-title"]}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
-    >
-      <h2>استكشف المجالات التعليمية</h2>
-      <p>اختر من بين مجموعة واسعة من المجالات التعليمية المصممة لتلبية احتياجاتك</p>
-    </motion.div>
+    <div className={s.sectionHeader} style={{ marginBottom: 32 }}>
+      <motion.h2
+        className={s.sectionTitle}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+      >
+        استكشف المجالات التعليمية
+      </motion.h2>
+      <motion.p
+        className={s.sectionSubtitle}
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.15, duration: 0.5 }}
+      >
+        اختر من بين مجموعة واسعة من المجالات المصممة لتلبية كل احتياجاتك
+      </motion.p>
+    </div>
 
-    <div className={styles["categories"]}>
+    <div className={s.categoriesGrid}>
       {categoriesData.map((cat, i) => (
         <motion.div
           key={i}
-          className={`category-card ${cat.color}`}
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: i * 0.1, duration: 0.5 }}
-          whileHover={{ translateY: -4 }}
+          whileHover={{ y: -6 }}
         >
-          <Link to="/courses" style={{ textDecoration: "none", color: "inherit", display: "contents" }}>
-            <i className={`fa-solid ${cat.icon} cat-icon`}></i>
-            <h3>{cat.title}</h3>
-            <span>{cat.courses}</span>
+          <Link to="/courses" className={`${s.categoryCard} ${s[cat.colorClass]}`}>
+            <div className={s.catIcon}>
+              <i className={`fa-solid ${cat.icon}`}></i>
+            </div>
+            <div className={s.categoryTitle}>{cat.title}</div>
+            <div className={s.categoryCourses}>{cat.courses}</div>
           </Link>
         </motion.div>
       ))}

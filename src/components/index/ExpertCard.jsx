@@ -1,46 +1,32 @@
-import "../../assets/css/style.module.css"
-const ExpertCard = ({ expert }) => {
-  return (
-    <div className="expert-card">
+import { useNavigate } from "react-router-dom";
+import s from "./ExpertCard.module.css";
 
-      {/* Rating */}
-      <div className="rating-badge">
+const ExpertCard = ({ expert }) => {
+  const navigate = useNavigate();
+
+  return (
+    <div className={s.card} onClick={() => navigate("/teachers")}>
+      <div className={s.ratingBadge}>
         {expert.rating} <i className="fas fa-star"></i>
       </div>
 
-      {/* Image */}
-      <img
-        src={expert.image}
-        alt={expert.name}
-        className="expert-img"
-      />
+      <img src={expert.image} alt={expert.name} className={s.img} />
 
-      {/* Name */}
-      <h3>{expert.name}</h3>
+      <h3 className={s.name}>{expert.name}</h3>
+      <span className={s.title}>{expert.title}</span>
 
-      {/* Title */}
-      <span className="expert-title">
-        {expert.title}
-      </span>
-
-      {/* Stats */}
-      <div className="expert-stats">
+      <div className={s.stats}>
         <span>
           <i className="fas fa-book-open"></i>
           {expert.courses} كورس
         </span>
-
         <span>
           <i className="fas fa-users"></i>
-          {expert.students.toLocaleString()}
+          {expert.students.toLocaleString()} طالب
         </span>
       </div>
 
-      {/* Button */}
-      <button className="view-profile-btn">
-        عرض الملف الشخصي
-      </button>
-
+      <button className={s.profileBtn}>عرض الملف الشخصي</button>
     </div>
   );
 };

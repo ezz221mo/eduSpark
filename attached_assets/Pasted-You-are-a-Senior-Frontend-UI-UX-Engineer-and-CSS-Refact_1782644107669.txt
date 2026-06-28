@@ -1,0 +1,194 @@
+You are a Senior Frontend UI/UX Engineer and CSS Refactoring Expert.
+
+Your task is to completely review and improve the Home page UI.
+
+## Before writing ANY code
+
+DO NOT start editing immediately.
+
+First, perform a complete audit of the Home page.
+
+### Step 1 — Analyze the current implementation
+
+- Read the entire Home page source code.
+- Read every component used inside the Home page.
+- Read all related CSS/Tailwind files.
+- Check global styles.
+- Check animations.
+- Check responsive styles.
+- Check spacing system.
+- Check typography.
+- Check layout structure.
+- Check reusable UI components used on the page.
+
+Do NOT skip any imported component.
+
+---
+
+### Step 2 — Visual inspection
+
+Run the project locally.
+
+Take screenshots of:
+
+- Desktop
+- Tablet
+- Mobile
+
+Inspect every section visually.
+
+Look for:
+
+- Broken spacing
+- Wrong margins
+- Wrong padding
+- Misaligned elements
+- Poor typography
+- Inconsistent colors
+- Weak hierarchy
+- Bad button styles
+- Bad card styles
+- Sections that feel empty
+- Sections that feel crowded
+- Responsive issues
+- Overflow issues
+- Alignment issues
+- Animation problems
+- Hover effects
+- Scroll behavior
+- Visual inconsistencies
+
+Treat this like a professional UI audit.
+
+---
+
+### Step 3 — Review your own code
+
+Before modifying anything:
+
+Review the implementation as if another developer wrote it.
+
+Question every decision.
+
+Ask yourself:
+
+- Can this layout be cleaner?
+- Can spacing be more consistent?
+- Can colors look more modern?
+- Can animations feel smoother?
+- Can typography be improved?
+- Can responsiveness be improved?
+- Can accessibility be improved?
+- Can visual hierarchy be improved?
+- Can the page look more premium?
+
+Only after completing this review should you start editing.
+
+---
+
+## Refactoring Goals
+
+Improve every visual aspect of the Home page including:
+
+- Colors
+- Backgrounds
+- Gradients
+- Shadows
+- Borders
+- Border radius
+- Typography
+- Font sizes
+- Font weights
+- Line heights
+- Spacing
+- Margins
+- Padding
+- Grid
+- Flex layouts
+- Alignment
+- Section spacing
+- Cards
+- Buttons
+- Icons
+- Hero section
+- CTA sections
+- Statistics
+- Features
+- Testimonials (if present)
+- Footer spacing
+- Header spacing
+- Mobile layout
+- Tablet layout
+- Desktop layout
+- Hover effects
+- Focus states
+- Animations
+- Scroll animations
+- Transitions
+- Loading states (if applicable)
+
+Everything should feel polished and production-ready.
+
+---
+
+## Design Requirements
+
+The design should be:
+
+- Modern
+- Clean
+- Premium
+- Consistent
+- Professional
+- Minimal
+- Accessible
+- Responsive
+- Smooth
+
+Maintain one consistent design language across the entire page.
+
+---
+
+## Technical Requirements
+
+- Keep the existing tech stack.
+- Do NOT introduce new frameworks.
+- Reuse existing components whenever possible.
+- Refactor instead of rewriting unless absolutely necessary.
+- Remove duplicated styles.
+- Remove unused CSS.
+- Improve maintainability.
+- Improve readability.
+- Keep performance in mind.
+
+---
+
+## If necessary
+
+If improving the UI requires:
+
+- creating new components,
+- creating new CSS/Tailwind files,
+- creating utility files,
+- restructuring folders,
+- splitting large components,
+- or adding reusable UI elements,
+
+you are allowed to do so.
+
+Create any additional files only when they improve code quality and maintainability.
+
+---
+
+## Final Verification
+
+Before considering the task complete:
+
+1. Review all modified files.
+2. Re-run the application.
+3. Take fresh screenshots (Desktop, Tablet, Mobile).
+4. Compare the before and after.
+5. Fix any remaining visual issues.
+6. Ensure there are no layout bugs, CSS conflicts, responsiveness issues, or console errors.
+
+Do not stop until the Home page looks polished, visually consistent, and production-ready.
