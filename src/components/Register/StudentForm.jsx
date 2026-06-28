@@ -4,7 +4,7 @@ import { signupUser } from "../../services/authService";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
-import { validatePassword, validateEmail, mapApiError } from "../../utils/authValidation";
+import { validatePassword, validateEmail, validateAdminEmail, validateAge, mapApiError } from "../../utils/authValidation";
 import PasswordField from "../common/PasswordField";
 
 export default function StudentForm({ onBack }) {
@@ -14,7 +14,7 @@ export default function StudentForm({ onBack }) {
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
     firstName: "", lastName: "", email: "", birthdate: "",
-    grade: "", password: "", confirmPassword: "",
+    password: "", confirmPassword: "",
   });
 
   function handleChange(e) {
@@ -25,13 +25,19 @@ export default function StudentForm({ onBack }) {
   async function handleSubmit(e) {
     e.preventDefault();
 
-    if (!form.firstName.trim() || !form.lastName.trim() || !form.email.trim() || !form.password || !form.confirmPassword) {
+    if (!form.firstName.trim() || !form.lastName.trim() || !form.email.trim() || !form.birthdate || !form.password || !form.confirmPassword) {
       addToast("يرجى ملء جميع الحقول المطلوبة.", "warning");
       return;
     }
 
+    const adminErr = validateAdminEmail(form.email);
+    if (adminErr) { addToast(adminErr, "warning"); return; }
+
     const emailErr = validateEmail(form.email);
     if (emailErr) { addToast(emailErr, "warning"); return; }
+
+    const ageErr = validateAge(form.birthdate);
+    if (ageErr) { addToast(ageErr, "warning"); return; }
 
     const passErr = validatePassword(form.password);
     if (passErr) { addToast(passErr, "warning"); return; }
@@ -43,12 +49,17 @@ export default function StudentForm({ onBack }) {
 
     setLoading(true);
     try {
-      const data = await signupUser(form.email, form.password, "Student");
+      const fullName = `${form.firstName} ${form.lastName}`.trim();
+      const data = await signupUser(form.email, form.password, "Student", {
+        name: fullName,
+        birthdate: form.birthdate,
+      });
       const redirectTo = login({
         ...data,
         role: "student",
-        name: `${form.firstName} ${form.lastName}`.trim(),
+        name: fullName,
         email: form.email,
+        birthdate: form.birthdate,
       });
       navigate(redirectTo, { replace: true });
     } catch (err) {
@@ -80,24 +91,12 @@ export default function StudentForm({ onBack }) {
 
       <div className={styles["form-group"]}>
         <label>البريد الإلكتروني</label>
-        <input type="email" name="email" placeholder="example@email.com" value={form.email} onChange={handleChange} required />
+        <input type="email" name="email" placeholder="example@email.com" value={form.email} onChange={handleChange} required autoComplete="email" />
       </div>
 
-      <div className={styles["form-row"]}>
-        <div className={styles["form-group"]}>
-          <label>تاريخ الميلاد</label>
-          <input type="date" name="birthdate" value={form.birthdate} onChange={handleChange} required />
-        </div>
-        <div className={styles["form-group"]}>
-          <label>المرحلة الدراسية</label>
-          <select name="grade" value={form.grade} onChange={handleChange} required>
-            <option value="">اختر المرحلة</option>
-            <option value="primary">الابتدائية</option>
-            <option value="middle">الإعدادية</option>
-            <option value="secondary">الثانوية</option>
-            <option value="university">الجامعة</option>
-          </select>
-        </div>
+      <div className={styles["form-group"]}>
+        <label>تاريخ الميلاد</label>
+        <input type="date" name="birthdate" value={form.birthdate} onChange={handleChange} required />
       </div>
 
       <div className={styles["form-group"]}>

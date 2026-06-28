@@ -1,2 +1,3 @@
 - [ZED Auth System](zed-auth.md) — localStorage-based RBAC with 5 roles; npm install needs --legacy-peer-deps; real API at zed.techcrafter.dev
 - [ZED Route Architecture](zed-routes.md) — settings lives in TeacherLayout (TEACHER|ADMIN); AdminLayout for admin-only pages; duplicate-path pitfall documented
+- [ZED Mock User Store](zed-mock-store.md) — mockUserStore.js in localStorage (key: zed_mock_users); admin hardcoded (ezz78356@gmail.com / Ezzabc123321); signupUser accepts 4th arg extraData; passwords stored in plain text (mock-only acceptable)

@@ -1,0 +1,124 @@
+Implement the following changes carefully without breaking the existing project structure.
+
+# 1. Admin Account
+
+Create a single fixed Admin account.
+
+Credentials:
+
+Email:
+`ezz78356@gmail.com`
+
+Password:
+`Ezzabc123321`
+
+Requirements:
+
+* This is the only Admin account.
+* It must always open the Admin Dashboard.
+* No Student, Parent, or Teacher can register or log in using this email.
+* If someone tries to register with this email, show:
+
+  * "This email is reserved for the administrator."
+
+---
+
+# 2. Parent - Add Children
+
+Allow a Parent to link multiple children.
+
+Requirements:
+
+* Parent enters the student's email.
+* Search only among Student accounts.
+* If the email belongs to a Student:
+
+  * Allow linking the child.
+* If the email belongs to a Teacher, Parent, or Admin:
+
+  * Show "Invalid student email."
+* If no Student exists:
+
+  * Show "Student account not found."
+* A Parent can link multiple students.
+
+---
+
+# 3. Dashboard Improvements
+
+Update all dashboards (Student, Teacher, Parent).
+
+Replace placeholder data with real user information.
+
+Display items such as:
+
+* Full Name
+* Email
+* Date of Birth
+* Account Type
+* Registration Date (if available)
+
+Remove dummy values like:
+
+* About
+* Category
+* Sample text
+* Placeholder information
+
+Each account type should have its own unique icon:
+
+* Student icon
+* Teacher icon
+* Parent icon
+* Admin icon
+
+(No profile image is required.)
+
+---
+
+# 4. Strong Validation System
+
+Implement professional validation.
+
+Examples:
+
+* This email is already registered.
+* Incorrect password.
+* Password must contain at least 8 characters.
+* Password must include at least one English letter.
+* Password must include at least one number.
+* Password cannot contain only Arabic characters.
+* Please enter a valid email address.
+* Please complete all required fields.
+
+Display all errors using modern Toast/Notification messages.
+
+Do NOT use browser alerts.
+
+---
+
+# 5. Registration Form
+
+Remove the Education Level field completely.
+
+(Delete Primary, Preparatory, Secondary, University.)
+
+Keep only Date of Birth.
+
+Validation:
+
+* Minimum age: 8 years.
+* Maximum age: 100 years.
+
+Reject any age outside this range with a clear notification.
+
+---
+
+After completing everything:
+
+* Review all authentication flows.
+* Test Admin, Student, Teacher, and Parent accounts.
+* Test Parent linking multiple students.
+* Verify all validation messages.
+* Ensure dashboards display real user data.
+* Ensure there are no UI bugs, console errors, or broken routes.

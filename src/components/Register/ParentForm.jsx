@@ -4,7 +4,7 @@ import { signupUser } from "../../services/authService";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
-import { validatePassword, validateEmail, mapApiError } from "../../utils/authValidation";
+import { validatePassword, validateEmail, validateAdminEmail, mapApiError } from "../../utils/authValidation";
 import PasswordField from "../common/PasswordField";
 
 export default function ParentForm({ onBack }) {
@@ -30,6 +30,9 @@ export default function ParentForm({ onBack }) {
       return;
     }
 
+    const adminErr = validateAdminEmail(form.email);
+    if (adminErr) { addToast(adminErr, "warning"); return; }
+
     const emailErr = validateEmail(form.email);
     if (emailErr) { addToast(emailErr, "warning"); return; }
 
@@ -43,11 +46,14 @@ export default function ParentForm({ onBack }) {
 
     setLoading(true);
     try {
-      const data = await signupUser(form.email, form.password, "Parent");
+      const fullName = `${form.firstName} ${form.lastName}`.trim();
+      const data = await signupUser(form.email, form.password, "Parent", {
+        name: fullName,
+      });
       const redirectTo = login({
         ...data,
         role: "parent",
-        name: `${form.firstName} ${form.lastName}`.trim(),
+        name: fullName,
         email: form.email,
       });
       navigate(redirectTo, { replace: true });
@@ -80,7 +86,7 @@ export default function ParentForm({ onBack }) {
 
       <div className={styles["form-group"]}>
         <label>البريد الإلكتروني</label>
-        <input type="email" name="email" value={form.email} onChange={handleChange} required />
+        <input type="email" name="email" value={form.email} onChange={handleChange} required autoComplete="email" />
       </div>
 
       <div className={styles["form-group"]}>

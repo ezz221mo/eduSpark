@@ -21,10 +21,10 @@ export const loginUser = async (userName, password) => {
 };
 
 /**
- * Register
+ * Register — extraData is stored in mock mode (name, birthdate, etc.)
  */
-export const signupUser = async (email, password, role) => {
-  if (USE_MOCK) return mockSignupUser(email, password, role);
+export const signupUser = async (email, password, role, extraData = {}) => {
+  if (USE_MOCK) return mockSignupUser(email, password, role, extraData);
 
   const params = new URLSearchParams();
   params.append("email", email);
