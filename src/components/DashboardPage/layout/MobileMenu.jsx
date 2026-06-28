@@ -1,16 +1,30 @@
-import styles from "../../../assets/css/dashboard.module.css"
+import { Link, useLocation } from "react-router-dom";
+import styles from "../../../assets/css/dashboard.module.css";
+
+const mobileLinks = [
+  { to: "/",              icon: "fa-home",       label: "الرئيسية"      },
+  { to: "/courses",       icon: "fa-book",       label: "الكورسات"      },
+  { to: "/sparky",        icon: "fa-robot",      label: "مساعد الذكاء"  },
+  { to: "/voice",         icon: "fa-microphone", label: "المساعد الصوتي" },
+  { to: "/DashboardPage", icon: "fa-chart-bar",  label: "لوحة التحكم"   },
+];
+
 export default function MobileMenu() {
+  const location = useLocation();
   return (
     <>
       <div className={styles["mobile-nav-overlay"]} id="mobileOverlay"></div>
-
       <ul className={styles["nav-links-mobile"]} id="navLinksMobile">
-        <li><a href="/">الرئيسية</a></li>
-        <li><a href="/courses">الكورسات</a></li>
-        <li><a href="/sparky">مساعد الذكاء</a></li>
-        <li><a href="/voice">المساعد الصوتي</a></li>
-        <li><a href="/teachers">المعلمين</a></li>
-        <li><a href="/UsersAdmin" className={styles["active"]}>لوحة التحكم</a></li>
+        {mobileLinks.map((item) => (
+          <li key={item.to}>
+            <Link
+              to={item.to}
+              className={location.pathname === item.to ? styles["active"] : ""}
+            >
+              <i className={`fas ${item.icon}`}></i> {item.label}
+            </Link>
+          </li>
+        ))}
       </ul>
     </>
   );

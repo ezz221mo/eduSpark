@@ -5,25 +5,22 @@ import DashboardTab from "../components/DashboardPage/tabs/DashboardTab";
 import CoursesTab from "../components/DashboardPage/tabs/CoursesTab";
 import AchievementsTab from "../components/DashboardPage/tabs/AchievementsTab";
 
-import styles from "../assets/css/dashboard.module.css"
+import styles from "../assets/css/dashboard.module.css";
+
 export default function DashboardPage() {
   const [activeTab, setActiveTab] = useState("dashboard");
 
   const renderTab = () => {
     switch (activeTab) {
-      case "dashboard":
-        return <DashboardTab />;
-      case "courses":
-        return <CoursesTab />;
-      case "achievements":
-        return <AchievementsTab />;
-      default:
-        return <DashboardTab />;
+      case "dashboard":    return <DashboardTab />;
+      case "courses":      return <CoursesTab />;
+      case "achievements": return <AchievementsTab />;
+      default:             return <DashboardTab />;
     }
   };
 
   return (
-    <DashboardLayout>
+    <DashboardLayout activeTab={activeTab} setActiveTab={setActiveTab}>
       {renderTab()}
     </DashboardLayout>
   );
