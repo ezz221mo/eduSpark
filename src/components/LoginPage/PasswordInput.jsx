@@ -17,6 +17,7 @@ export default function PasswordInput({ value, onChange }) {
           placeholder="••••••••"
           value={value}
           onChange={onChange}
+          autoComplete="current-password"
           required
         />
 

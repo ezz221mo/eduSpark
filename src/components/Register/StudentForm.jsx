@@ -3,12 +3,15 @@ import styles from "../../assets/css/regestir.module.css";
 import { signupUser } from "../../services/authService";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import { useToast } from "../../context/ToastContext";
+import { validatePassword, validateEmail, mapApiError } from "../../utils/authValidation";
+import PasswordField from "../common/PasswordField";
 
 export default function StudentForm({ onBack }) {
   const navigate = useNavigate();
   const { login } = useAuth();
+  const { addToast } = useToast();
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
   const [form, setForm] = useState({
     firstName: "", lastName: "", email: "", birthdate: "",
     grade: "", password: "", confirmPassword: "",
@@ -21,12 +24,24 @@ export default function StudentForm({ onBack }) {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    if (form.password !== form.confirmPassword) {
-      setError("كلمات المرور غير متطابقة");
+
+    if (!form.firstName.trim() || !form.lastName.trim() || !form.email.trim() || !form.password || !form.confirmPassword) {
+      addToast("يرجى ملء جميع الحقول المطلوبة.", "warning");
       return;
     }
+
+    const emailErr = validateEmail(form.email);
+    if (emailErr) { addToast(emailErr, "warning"); return; }
+
+    const passErr = validatePassword(form.password);
+    if (passErr) { addToast(passErr, "warning"); return; }
+
+    if (form.password !== form.confirmPassword) {
+      addToast("كلمات المرور غير متطابقة.", "warning");
+      return;
+    }
+
     setLoading(true);
-    setError("");
     try {
       const data = await signupUser(form.email, form.password, "Student");
       const redirectTo = login({
@@ -37,26 +52,20 @@ export default function StudentForm({ onBack }) {
       });
       navigate(redirectTo, { replace: true });
     } catch (err) {
-      setError(err?.response?.data?.detail || "فشل إنشاء الحساب");
+      addToast(mapApiError(err), "error");
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <form className="auth-form register-form" onSubmit={handleSubmit}>
+    <form className="auth-form register-form" onSubmit={handleSubmit} noValidate>
       <div className={styles["form-header"]}>
         <button type="button" className={styles["back-btn"]} onClick={onBack}>
           <i className="fas fa-arrow-right"></i>
         </button>
         <h3><i className="fas fa-user-graduate"></i> تسجيل طالب</h3>
       </div>
-
-      {error && (
-        <div style={{ background: "#fee2e2", border: "1px solid #fca5a5", color: "#dc2626", padding: "10px 14px", borderRadius: 10, fontSize: 13, fontWeight: 600, marginBottom: 12 }}>
-          ⚠️ {error}
-        </div>
-      )}
 
       <div className={styles["form-row"]}>
         <div className={styles["form-group"]}>
@@ -102,15 +111,21 @@ export default function StudentForm({ onBack }) {
         </div>
       </div>
 
-      <div className={styles["form-group"]}>
-        <label>كلمة المرور</label>
-        <input type="password" name="password" value={form.password} onChange={handleChange} required />
-      </div>
+      <PasswordField
+        label="كلمة المرور"
+        name="password"
+        value={form.password}
+        onChange={handleChange}
+        className={styles["form-group"]}
+      />
 
-      <div className={styles["form-group"]}>
-        <label>تأكيد كلمة المرور</label>
-        <input type="password" name="confirmPassword" value={form.confirmPassword} onChange={handleChange} required />
-      </div>
+      <PasswordField
+        label="تأكيد كلمة المرور"
+        name="confirmPassword"
+        value={form.confirmPassword}
+        onChange={handleChange}
+        className={styles["form-group"]}
+      />
 
       <label className={styles["checkbox-container"]}>
         <input type="checkbox" required />
