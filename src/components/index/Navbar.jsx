@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "../../context/AuthContext";
 import styles from "./Navbar.module.css";
@@ -18,8 +18,24 @@ const ROLE_LABEL = {
   admin: "المسؤول",
 };
 
+const NavLink = ({ to, icon, children, onClick }) => {
+  const { pathname } = useLocation();
+  const isActive = pathname === to || (to !== "/" && pathname.startsWith(to));
+  return (
+    <Link
+      to={to}
+      className={`${isActive ? styles.active : ""}`}
+      onClick={onClick}
+    >
+      {icon && <i className={`fas ${icon}`}></i>}
+      {children}
+    </Link>
+  );
+};
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { isAuthenticated, user, role, logout } = useAuth();
   const navigate = useNavigate();
   const close = () => setIsOpen(false);
@@ -30,14 +46,25 @@ const Navbar = () => {
     navigate("/");
   };
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const dashboardPath = ROLE_DASHBOARD[role];
 
   return (
-    <nav className={styles.navbar}>
+    <nav className={`${styles.navbar} ${scrolled ? styles.navbarScrolled : ""}`}>
+      {/* Logo */}
       <Link to="/" className={styles.logo} onClick={close}>
-        <span className={styles.logoBox}>Z</span> ZED
+        <span className={styles.logoBox}>Z</span>
+        <span className={styles.logoText}>
+          Z<em>ED</em>
+        </span>
       </Link>
 
+      {/* Hamburger */}
       <button
         className={styles.menuToggle}
         onClick={() => setIsOpen((v) => !v)}
@@ -47,62 +74,68 @@ const Navbar = () => {
         <i className={isOpen ? "fas fa-times" : "fas fa-bars"}></i>
       </button>
 
+      {/* Nav links */}
       <div className={isOpen ? styles.navLinksOpen : styles.navLinks}>
-        <Link to="/" onClick={close}>
-          <i className="fas fa-home"></i> الرئيسية
-        </Link>
-        <Link to="/courses" onClick={close}>
-          <i className="fas fa-book"></i> الكورسات
-        </Link>
-        <Link to="/teachers" onClick={close}>
-          <i className="fas fa-chalkboard-teacher"></i> المعلمون
-        </Link>
-        <Link to="/voice" onClick={close}>
-          <i className="fas fa-microphone"></i> الصوت
-        </Link>
+        <NavLink to="/" icon="fa-home" onClick={close}>الرئيسية</NavLink>
+        <NavLink to="/courses" icon="fa-book-open" onClick={close}>الكورسات</NavLink>
+        <NavLink to="/teachers" icon="fa-chalkboard-teacher" onClick={close}>المعلمون</NavLink>
+        <NavLink to="/about" icon="fa-circle-info" onClick={close}>عن ZED</NavLink>
+        <NavLink to="/voice" icon="fa-microphone" onClick={close}>الصوت</NavLink>
 
         {isAuthenticated && (
-          <Link to="/sparky" onClick={close}>
-            <i className="fas fa-robot"></i> المساعد الذكي
-          </Link>
+          <NavLink to="/sparky" icon="fa-robot" onClick={close}>
+            المساعد الذكي
+          </NavLink>
         )}
 
         {isAuthenticated && role === "student" && (
-          <Link to="/cart" onClick={close}>
-            <i className="fas fa-shopping-cart"></i> السلة
-          </Link>
+          <NavLink to="/cart" icon="fa-shopping-cart" onClick={close}>
+            السلة
+          </NavLink>
         )}
 
         {isAuthenticated ? (
           <>
             {dashboardPath && (
-              <Link to={dashboardPath} onClick={close}>
-                <i className="fas fa-tachometer-alt"></i> لوحة التحكم
-              </Link>
+              <NavLink
+                to={dashboardPath}
+                icon="fa-gauge-high"
+                onClick={close}
+              >
+                لوحة التحكم
+              </NavLink>
             )}
-            <button
-              className={styles.userMenuBtn}
-              onClick={handleLogout}
-            >
+            <button className={styles.userMenuBtn} onClick={handleLogout}>
               <span className={styles.userAvatar}>
-                {user?.name?.[0] || user?.email?.[0] || ROLE_LABEL[role]?.[0] || "Z"}
+                {user?.name?.[0] ||
+                  user?.email?.[0] ||
+                  ROLE_LABEL[role]?.[0] ||
+                  "Z"}
               </span>
               <span className={styles.userLabel}>{ROLE_LABEL[role]}</span>
-              <i className="fas fa-sign-out-alt" style={{ fontSize: 12, opacity: 0.7 }}></i>
+              <i
+                className="fas fa-right-from-bracket"
+                style={{ fontSize: 11, opacity: 0.6 }}
+              ></i>
             </button>
           </>
         ) : (
           <>
-            <Link to="/login" onClick={close}>
-              <i className="fas fa-sign-in-alt"></i> تسجيل الدخول
-            </Link>
-            <Link to="/register" className={styles.getStarted} onClick={close}>
+            <NavLink to="/login" icon="fa-right-to-bracket" onClick={close}>
+              تسجيل الدخول
+            </NavLink>
+            <Link
+              to="/register"
+              className={styles.getStarted}
+              onClick={close}
+            >
               ابدأ الآن
             </Link>
           </>
         )}
       </div>
 
+      {/* Mobile backdrop */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -110,6 +143,7 @@ const Navbar = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
             onClick={close}
           />
         )}

@@ -1,88 +1,151 @@
-/* ===== Navbar wrapper ===== */
+/* ===================================================
+   Navbar — ZED Public Header
+   Premium · Sticky · RTL · Active links · Responsive
+   =================================================== */
+
+/* ── Wrapper ── */
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 5%;
+  padding: 0 6%;
+  height: 68px;
   background: var(--bg-card, #fff);
   position: sticky;
   top: 0;
   z-index: 1000;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   direction: rtl;
+  transition: box-shadow 0.3s ease, border-bottom 0.3s ease;
+  border-bottom: 1px solid transparent;
 }
 
-/* ===== Logo ===== */
+.navbarScrolled {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  border-bottom-color: var(--border-color, #f0f0f0);
+}
+
+/* ── Logo ── */
 .logo {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-weight: 700;
-  font-size: 18px;
+  font-weight: 800;
+  font-size: 20px;
   color: var(--text-main, #1a1a1a);
   text-decoration: none;
+  flex-shrink: 0;
+  letter-spacing: -0.5px;
+  transition: opacity 0.2s;
 }
+
+.logo:hover { opacity: 0.85; }
 
 .logoBox {
-  background: var(--primary-green, #89b084);
+  background: linear-gradient(135deg, #89b084, #6e9b73);
   color: #fff;
-  padding: 4px 10px;
-  border-radius: 4px;
-  font-weight: 800;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 18px;
+  box-shadow: 0 4px 12px rgba(137, 176, 132, 0.35);
 }
 
-/* ===== Desktop nav links ===== */
+.logoText em {
+  color: var(--primary-green, #89b084);
+  font-style: normal;
+}
+
+/* ── Desktop nav links container ── */
 .navLinks {
   display: flex;
-  gap: 20px;
+  gap: 4px;
   align-items: center;
 }
 
+/* ── Nav link base ── */
 .navLinks a {
   text-decoration: none;
-  color: var(--text-muted, #555);
+  color: var(--text-muted, #6b7280);
   font-size: 14px;
-  font-weight: 500;
-  transition: color 0.2s ease;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   gap: 6px;
+  transition: color 0.2s ease, background 0.2s ease;
+  white-space: nowrap;
+  position: relative;
 }
 
 .navLinks a:hover {
   color: var(--primary-green, #89b084);
+  background: rgba(137, 176, 132, 0.08);
 }
 
-/* ===== Get Started button ===== */
+/* ── Active link ── */
+.navLinks a.active {
+  color: var(--primary-green, #89b084);
+  background: rgba(137, 176, 132, 0.10);
+  font-weight: 700;
+}
+
+.navLinks a.active::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  right: 14px;
+  left: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--primary-green, #89b084);
+}
+
+/* ── Get Started CTA ── */
 .getStarted {
-  background: var(--primary-green, #89b084) !important;
+  background: linear-gradient(135deg, #89b084, #6e9b73) !important;
   color: #fff !important;
-  padding: 8px 18px;
-  border-radius: 20px;
-  font-weight: 600;
+  padding: 9px 22px !important;
+  border-radius: 100px !important;
+  font-weight: 700 !important;
   white-space: nowrap;
-  transition: background 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 16px rgba(137, 176, 132, 0.35);
+  transition: all 0.25s ease !important;
 }
 
 .getStarted:hover {
-  background: #6e9b73 !important;
-  transform: translateY(-1px);
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 22px rgba(137, 176, 132, 0.45) !important;
+  background: none !important;
+  background: linear-gradient(135deg, #96bc91, #79a87e) !important;
 }
 
-/* ===== User menu button ===== */
+.getStarted.active {
+  background: linear-gradient(135deg, #7aaa75, #5e8b65) !important;
+}
+
+.getStarted.active::after {
+  display: none;
+}
+
+/* ── User menu button ── */
 .userMenuBtn {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: var(--soft, #eef3ee);
-  border: 1px solid var(--border, #e5e7eb);
-  border-radius: 25px;
-  padding: 6px 14px;
+  background: var(--bg-soft, #eef3ee);
+  border: 1.5px solid rgba(137, 176, 132, 0.25);
+  border-radius: 100px;
+  padding: 6px 16px 6px 10px;
   cursor: pointer;
   font-family: inherit;
   font-size: 13px;
   font-weight: 600;
-  color: var(--text, #2d3436);
+  color: var(--text-main, #1a1a1a);
   transition: all 0.2s;
   white-space: nowrap;
 }
@@ -94,98 +157,147 @@
 }
 
 .userAvatar {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   background: linear-gradient(135deg, #89b084, #6e9b73);
   color: #fff;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
   flex-shrink: 0;
 }
 
-.userLabel {
-  font-size: 13px;
+.userLabel { font-size: 13px; font-weight: 600; }
+
+/* ── Dashboard link ── */
+.dashLink {
+  background: var(--bg-soft, #eef3ee) !important;
+  color: var(--primary-green-dark, #6e9b73) !important;
+  border: 1px solid rgba(137, 176, 132, 0.3) !important;
 }
 
-/* ===== Hamburger (hidden on desktop) ===== */
+.dashLink:hover {
+  background: rgba(137, 176, 132, 0.15) !important;
+}
+
+.dashLink.active {
+  background: rgba(137, 176, 132, 0.2) !important;
+}
+
+/* ── Hamburger ── */
 .menuToggle {
   display: none;
-  font-size: 22px;
+  font-size: 20px;
   cursor: pointer;
-  color: var(--primary-green, #89b084);
-  padding: 4px 8px;
-  border-radius: 6px;
-  line-height: 1;
-  background: none;
-  border: none;
+  color: var(--text-main, #1a1a1a);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-soft, #f5f5f5);
+  border: 1px solid var(--border-color, #e5e7eb);
+  transition: background 0.2s;
 }
 
-/* ===== Mobile overlay ===== */
+.menuToggle:hover { background: rgba(137, 176, 132, 0.12); }
+
+/* ── Mobile overlay ── */
 .mobileOverlay {
   display: none;
 }
 
-/* ===== Mobile ===== */
+/* ===================================================
+   MOBILE
+   =================================================== */
 @media (max-width: 992px) {
   .menuToggle {
-    display: block;
+    display: flex;
   }
 
   .navLinks {
     display: none;
   }
 
+  /* Mobile drawer */
   .navLinksOpen {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 0;
     position: absolute;
     top: 100%;
     right: 0;
     left: 0;
-    background: var(--bg-card, #ffffff);
-    padding: 12px 20px 20px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    background: var(--bg-card, #fff);
+    padding: 8px 20px 20px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
     z-index: 999;
     border-top: 2px solid var(--primary-green, #89b084);
+    animation: slideDown 0.22s ease;
   }
 
-  .navLinksOpen a,
-  .navLinksOpen .userMenuBtn {
-    padding: 12px 0;
-    width: 100%;
-    border-bottom: 1px solid var(--border-color, #eee);
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .navLinksOpen a {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-color, #f0f0f0);
     font-size: 15px;
     border-radius: 0;
     background: none;
-    border-left: none;
-    border-right: none;
-    border-top: none;
+    color: var(--text-muted, #555);
     justify-content: flex-start;
   }
 
-  .navLinksOpen a:last-child,
-  .navLinksOpen .userMenuBtn:last-child {
+  .navLinksOpen a:last-of-type {
     border-bottom: none;
   }
 
-  .getStarted {
-    margin-top: 8px;
+  .navLinksOpen a.active {
+    color: var(--primary-green, #89b084);
+    background: none;
+  }
+
+  .navLinksOpen a.active::after {
+    display: none;
+  }
+
+  .navLinksOpen .getStarted {
+    margin-top: 12px;
     text-align: center;
+    justify-content: center;
     border-radius: 12px !important;
-    background: var(--primary-green, #89b084) !important;
+    border: none;
+    width: 100%;
+  }
+
+  .navLinksOpen .userMenuBtn {
+    margin-top: 8px;
+    width: 100%;
+    justify-content: flex-start;
+    border-radius: 12px;
+    padding: 12px 16px;
+    border-bottom: none;
   }
 
   .mobileOverlay {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.3);
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(2px);
     z-index: 998;
   }
+}
+
+@media (max-width: 480px) {
+  .navbar { padding: 0 4%; height: 60px; }
+  .logoBox { width: 32px; height: 32px; font-size: 16px; }
+  .logo { font-size: 18px; }
 }

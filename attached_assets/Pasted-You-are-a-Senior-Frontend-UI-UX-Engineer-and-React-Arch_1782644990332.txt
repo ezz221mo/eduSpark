@@ -1,0 +1,136 @@
+You are a Senior Frontend UI/UX Engineer and React Architect.
+
+Your task is to improve the website header and create a professional "About Us" page.
+
+IMPORTANT:
+Do not change the existing tech stack or introduce new frameworks. Reuse existing components and follow the current project architecture.
+
+====================================================
+TASK 1 — Redesign the Header
+====================================================
+
+Completely review the current Header component.
+
+Improve it by making it look modern, clean, and professional.
+
+Review and improve:
+
+- Layout
+- Alignment
+- Spacing
+- Margins
+- Padding
+- Typography
+- Logo positioning
+- Navigation links
+- Active link styling
+- Hover effects
+- Button styling
+- Responsive behavior
+- Mobile menu
+- Shadows
+- Borders
+- Colors
+- Animations
+- Sticky header behavior (if appropriate)
+- Transition effects
+- Accessibility
+
+The header should feel polished and premium while remaining consistent with the rest of the website.
+
+Do not overcrowd the navigation.
+
+====================================================
+TASK 2 — Create an About Us Page
+====================================================
+
+Create a complete About Us page.
+
+The page should match the existing design system and feel like part of the same application.
+
+Suggested sections:
+
+• Hero Section
+    - Company title
+    - Short introduction
+    - Professional background
+
+• Our Story
+    - Why the platform was created
+    - Mission
+    - Vision
+
+• What We Offer
+    - Main services
+    - Platform advantages
+    - Key features
+
+• Why Choose Us
+    - Trust
+    - Quality
+    - Speed
+    - Security
+    - Support
+
+• Statistics Section (optional)
+
+• Team Section (optional placeholders)
+
+• Contact CTA
+    - Encourage users to contact or book through the platform.
+
+Use clean layouts, smooth spacing, attractive cards, subtle animations, and responsive design.
+
+====================================================
+TASK 3 — Footer Integration
+====================================================
+
+Add a new navigation link called:
+
+About Us
+
+inside the Footer.
+
+When the user clicks it, they should be navigated to the new About Us page using the existing routing system.
+
+If the Footer already contains navigation groups, place it in the most appropriate group.
+
+====================================================
+TASK 4 — Routing
+====================================================
+
+Register the new route correctly.
+
+Verify that:
+
+- The page loads correctly.
+- Navigation works.
+- Browser refresh works.
+- No routing errors exist.
+
+====================================================
+TASK 5 — Quality Review
+====================================================
+
+Before making changes:
+
+- Review all related components.
+- Review the routing structure.
+- Review the Footer implementation.
+- Review the Header implementation.
+- Understand the project's design language.
+
+After implementation:
+
+- Run the project.
+- Test Desktop, Tablet, and Mobile layouts.
+- Verify responsiveness.
+- Verify spacing consistency.
+- Verify colors.
+- Verify animations.
+- Verify accessibility.
+- Verify there are no console errors.
+
+If additional reusable components, utility files, or styles are needed to improve maintainability, you may create them.
+
+The final result should look production-ready, visually consistent, and fully integrated with the rest of the website.
