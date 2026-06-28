@@ -1,44 +1,50 @@
-import axios from "../api/axios";
+import axiosInstance from "../api/axios";
+import { USE_MOCK } from "../config/apiConfig";
+import { mockLoginUser, mockSignupUser, mockForgotPassword } from "./mockAuthService";
 
+/**
+ * Login
+ * Toggle USE_MOCK in src/config/apiConfig.js to switch between real and mock.
+ */
 export const loginUser = async (userName, password) => {
-  const params = new URLSearchParams();
+  if (USE_MOCK) return mockLoginUser(userName, password);
 
+  const params = new URLSearchParams();
   params.append("grant_type", "password");
-  params.append("username", userName); // API عندك يستخدم username
+  params.append("username", userName);
   params.append("password", password);
 
-  const response = await axios.post("/auth/login", params, {
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
+  const response = await axiosInstance.post("/auth/login", params, {
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
   });
-
   return response.data;
 };
-export const signupUser = async (email, password, role) => {
-  const params = new URLSearchParams();
 
+/**
+ * Register
+ */
+export const signupUser = async (email, password, role) => {
+  if (USE_MOCK) return mockSignupUser(email, password, role);
+
+  const params = new URLSearchParams();
   params.append("email", email);
   params.append("password", password);
   params.append("role", role);
 
-  const response = await axios.post("/auth/register", params, {
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
+  const response = await axiosInstance.post("/auth/register", params, {
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
   });
-
   return response.data;
 };
 
+/**
+ * Forgot Password
+ */
 export const forgotPassword = async (email) => {
-  const res = await axios.post(
-    "https://zed.techcrafter.dev/api/v1/auth/forgot-password",
-    {
-      email: email.trim()
-    }
-  );
+  if (USE_MOCK) return mockForgotPassword(email);
 
+  const res = await axiosInstance.post("/auth/forgot-password", {
+    email: email.trim(),
+  });
   return res.data;
 };
-
